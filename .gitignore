@@ -1,0 +1,40 @@
+# Secrets & remote sync credentials (NEVER commit)
+.env
+.env.*
+
+# Python bytecode & caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Raw / cached large datasets & checkpoints
+data/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.pt
+*.pth
+*.ply
+*.obj
+*.glb
+*.mp4
+*.nii
+*.nii.gz
+
+# Manuscript & rendered media (kept locally, not published in this code repository)
+paper/
+
+# Large intermediate exports (regenerate with scripts/export_qualitative.py), renders & per-shard logs
+outputs/qualitative/*.npz
+outputs/real_world_eval/*.npz
+outputs/real_world_eval/*.png
+outputs/audit/*.png
+outputs/hq_renders/
+outputs/sequences/
+outputs/_old_v2/
+outputs/**/run*.log
+outputs/**/all_runs.shard*.jsonl
+outputs/**/_partial.jsonl
+outputs/*.log

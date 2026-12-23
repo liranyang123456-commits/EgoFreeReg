@@ -1,0 +1,45 @@
+{
+  "ego_only": {
+    "max_raycast_barycentric_err_mm": 1.9000029568419215e-12,
+    "rgb_sha256_16": "2a897534d0dca042",
+    "rig_motion_span_mm": 0.0,
+    "def_motion_span_mm": 0.0,
+    "cam_motion_span_mm": 1348.3869590375862,
+    "mean_visible_rig_pct": 36.58504476040021,
+    "mean_visible_def_pct": 40.95839714139867
+  },
+  "rigid_only": {
+    "max_raycast_barycentric_err_mm": 1.2825180334272385e-12,
+    "rgb_sha256_16": "54cfcc7c04b99b32",
+    "rig_motion_span_mm": 230.0919578720201,
+    "def_motion_span_mm": 0.0,
+    "cam_motion_span_mm": 0.0,
+    "mean_visible_rig_pct": 30.68062137967351,
+    "mean_visible_def_pct": 43.797856049004594
+  },
+  "deform_only": {
+    "max_raycast_barycentric_err_mm": 1.2825180334272385e-12,
+    "rgb_sha256_16": "73eb01eed094fdd4",
+    "rig_motion_span_mm": 0.0,
+    "def_motion_span_mm": 192.30354995420583,
+    "cam_motion_span_mm": 0.0,
+    "mean_visible_rig_pct": 35.07109004739337,
+    "mean_visible_def_pct": 46.98825931597754
+  },
+  "coupled_full": {
+    "max_raycast_barycentric_err_mm": 1.9000029568419215e-12,
+    "rgb_sha256_16": "96520cf1f57ec7e3",
+    "rig_motion_span_mm": 230.0919578720201,
+    "def_motion_span_mm": 192.30354995420583,
+    "cam_motion_span_mm": 1348.3869590375862,
+    "mean_visible_rig_pct": 37.69747235387046,
+    "mean_visible_def_pct": 44.372128637059724
+  },
+  "surgical_track_b_coupled": {
+    "max_raycast_barycentric_err_mm": 1.9748438260743945e-13,
+    "rgb_sha256_16": "8d10fc22dee7e24f",
+    "rig_tool_motion_mm": 45.724830241067195,
+    "def_4dct_organ_motion_mm": 24.38977139387303,
+    "cam_motion_span_mm": 139.26283211725823
+  }
+}

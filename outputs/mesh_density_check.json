@@ -1,0 +1,37 @@
+{
+ "sequence": "TrackB_c3vd_desc_t4_a_down_L1",
+ "records": [
+  {
+   "subdivisions": 0,
+   "num_vertices": 50,
+   "branch_a_add_mm": 32.28804554815344,
+   "branch_b_add_mm": 8.482689747839368,
+   "routed_add_mm": 8.482689747839368,
+   "routed_branch_a_frames": 0
+  },
+  {
+   "subdivisions": 1,
+   "num_vertices": 182,
+   "branch_a_add_mm": 4.305881119684546,
+   "branch_b_add_mm": 9.450233346557358,
+   "routed_add_mm": 9.552326616071879,
+   "routed_branch_a_frames": 5
+  },
+  {
+   "subdivisions": 2,
+   "num_vertices": 710,
+   "branch_a_add_mm": 3.2356685760940778,
+   "branch_b_add_mm": 4.964613759375668,
+   "routed_add_mm": 3.2356685760940778,
+   "routed_branch_a_frames": 17
+  },
+  {
+   "subdivisions": 3,
+   "num_vertices": 2822,
+   "branch_a_add_mm": 1.6832574811192191,
+   "branch_b_add_mm": 3.1416085845504886,
+   "routed_add_mm": 1.6832574811192191,
+   "routed_branch_a_frames": 17
+  }
+ ]
+}
