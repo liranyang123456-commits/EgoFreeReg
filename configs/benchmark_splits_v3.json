@@ -1,0 +1,103 @@
+{
+  "schema_version": "3.0",
+  "description": "Entity-disjoint dev/test_holdout splits for EgoFreeAR-Bench v2 (42 sequences) plus prospective stress_v3 and real-world sequence roles.",
+  "split_policy": {
+    "unit": "connected_component_of(bg_scene, rig_ycb_asset, deform_mesh_or_ct_patient)",
+    "note": "v2 hyperparameters were historically tuned on the full 42-sequence v2 suite, so v2 test_holdout is a retrospective entity-disjoint holdout. New v3 tuning MUST use only v2 dev (plus stress_v3 dev subsets if any); stress_v3 unseen-asset/regime sequences serve as the prospective benchmark.",
+    "shared_procedural_assets": [
+      "surgical_grasper_3d (shared across all Track-B/C sequences in v2; diversified with unseen YCB objects and tool subdivisions in stress_v3)"
+    ]
+  },
+  "v2_entity_splits": {
+    "dev": {
+      "role": "Hyperparameter tuning, ablations, and regression checks",
+      "expected_count": 16,
+      "bg_scenes": [
+        "scene0707_00",
+        "c3vd_desc_t4_a_down"
+      ],
+      "rig_assets": [
+        "003_cracker_box",
+        "surgical_grasper_3d"
+      ],
+      "def_assets_or_patients": [
+        "armchair",
+        "4dct_P107",
+        "lungct_case001",
+        "simple_muscle"
+      ],
+      "scene_ids": [
+        "scene0707_00__003_cracker_box__armchair",
+        "scene0707_00__ego_only",
+        "scene0707_00__rigid_only",
+        "scene0707_00__deform_only",
+        "c3vd_desc_t4_a_down__4dct_P107",
+        "c3vd_desc_t4_a_down__lungct_case001",
+        "c3vd_desc_t4_a_down__simple_muscle"
+      ]
+    },
+    "test_holdout": {
+      "role": "Frozen-parameter evaluation only (retrospective entity-disjoint holdout of v2)",
+      "expected_count": 26,
+      "bg_scenes": [
+        "scene0708_00",
+        "scene0709_00",
+        "c3vd_sigmoid_t2_a",
+        "c3vd_trans_t2_a"
+      ],
+      "rig_assets": [
+        "004_sugar_box",
+        "006_mustard_bottle",
+        "surgical_grasper_3d"
+      ],
+      "def_assets_or_patients": [
+        "avocado",
+        "fox",
+        "4dct_P112",
+        "4dct_P113",
+        "4dct_P113_deep",
+        "lungct_case002",
+        "lungct_case003"
+      ],
+      "scene_ids": [
+        "scene0708_00__004_sugar_box__avocado",
+        "scene0708_00__ego_only",
+        "scene0708_00__rigid_only",
+        "scene0708_00__deform_only",
+        "scene0709_00__006_mustard_bottle__fox",
+        "c3vd_sigmoid_t2_a__4dct_P112",
+        "c3vd_sigmoid_t2_a__lungct_case002",
+        "c3vd_sigmoid_t2_a__4dct_P113_deep",
+        "c3vd_trans_t2_a__4dct_P113",
+        "c3vd_trans_t2_a__lungct_case003"
+      ]
+    }
+  },
+  "stress_v3_regimes": {
+    "sequence_file": "outputs/sequences/stress_v3.npz",
+    "unseen_ycb_assets": [
+      "011_banana",
+      "021_bleach_cleanser",
+      "035_power_drill"
+    ],
+    "regimes": {
+      "Stress_Degenerate_Plane": "Planar/corridor low-texture backgrounds that drive Fisher min_eig down (validates observability gate and ORB recovery)",
+      "Stress_Rapid_Recovery": "Textured indoor rooms with L3 jitter, 2x frame skip (large inter-frame rotation), and directional motion blur (validates wide-baseline recovery and consensus guard)",
+      "Stress_Coarse_Mesh": "Identical surgical scene and rigid instrument at 50 / 182 / 710 vertices (validates mesh-discretization invariance)",
+      "Stress_Intermittent_Deform": "Deform -> frozen deformed -> deform target schedule with static and agile cameras (validates shape memory and router hysteresis)",
+      "Stress_Mild_vs_Large_Deform": "Sub-millimeter (0.4 mm) respiratory organ vs. large (6 mm) warp inside procedural lumen (validates Track-B-like precision without over-fitting)",
+      "Stress_Counterfactual_Unseen": "Unseen room + 035_power_drill + procedural deformable object for ego_only (L2) and rigid_only (L0) (validates rotational covariance floor and false-deform suppression)"
+    },
+    "noise_ladder": [
+      {"name": "clean", "depth_rel_sigma": 0.0, "dropout": 0.0, "mask_jitter_px": 0},
+      {"name": "low", "depth_rel_sigma": 0.0025, "dropout": 0.01, "mask_jitter_px": 0},
+      {"name": "mid", "depth_rel_sigma": 0.005, "dropout": 0.02, "mask_jitter_px": 1},
+      {"name": "high", "depth_rel_sigma": 0.01, "dropout": 0.05, "mask_jitter_px": 2}
+    ]
+  },
+  "real_world_roles": {
+    "tum_xyz": {"role": "legacy_v2_ref", "path": "data/_extracted/tum_xyz/rgbd_dataset_freiburg3_walking_xyz", "note": "Already evaluated in v2 main paper"},
+    "tum_rpy": {"role": "stress_real_dev", "path": "data/_extracted/tum_rpy/rgbd_dataset_freiburg3_walking_rpy", "note": "Aggressive rotation + walking pedestrians"},
+    "bonn_balloon": {"role": "test_real_holdout", "path": "data/_extracted/bonn_balloon/rgbd_bonn_balloon", "note": "Non-person moving dynamic object (unseen category)"}
+  }
+}

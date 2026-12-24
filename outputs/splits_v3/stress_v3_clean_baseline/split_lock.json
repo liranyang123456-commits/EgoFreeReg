@@ -1,0 +1,31 @@
+{
+  "split": "all",
+  "split_file": "configs/benchmark_splits_v3.json",
+  "sequences_file": "outputs/sequences/stress_v3.npz",
+  "sensor_noise": "clean",
+  "noise_params": {
+    "depth_rel_sigma": 0.0,
+    "dropout": 0.0,
+    "mask_jitter_px": 0
+  },
+  "num_total": 14,
+  "num_selected": 2,
+  "methods": [
+    "egofreereg_full",
+    "egofreereg_v3",
+    "egofreereg_no_fisher",
+    "egofreereg_no_orb",
+    "egofreereg_shape_memory",
+    "egofreereg_no_router_all_rigid",
+    "egofreereg_no_router_all_nrr"
+  ],
+  "config_hashes": {
+    "egofreereg_full": "cb2367bb775e",
+    "egofreereg_v3": "d1a52b47eb14",
+    "egofreereg_no_fisher": "6f59809c33ba",
+    "egofreereg_no_orb": "a220ba042ab8",
+    "egofreereg_shape_memory": "60b0298ddce4",
+    "egofreereg_no_router_all_rigid": "6e177dd77885",
+    "egofreereg_no_router_all_nrr": "aafce78441cf"
+  }
+}

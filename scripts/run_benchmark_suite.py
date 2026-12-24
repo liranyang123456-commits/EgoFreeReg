@@ -26,6 +26,12 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from egofreereg.eval.metrics import evaluate_sequence_predictions
+from egofreereg.eval.splits import (
+    assign_v2_split,
+    config_hash,
+    load_split_manifest,
+    save_lockfile,
+)
 from egofreereg.methods.pipeline import FIXED_ANCHOR_SWEEP, METHOD_CONFIGS, run_method_on_sequence
 from egofreereg.sim.asset_loader import (
     build_surgical_tool_mesh,
@@ -87,6 +93,15 @@ EGO_LEVELS = [
     "L2_agile_zoom_sparse",
     "L3_rapid_headturn_jitter",
 ]
+
+NOISE_PRESETS: dict[str, tuple[float, float, int]] = {
+    "none": (0.0, 0.0, 0),
+    "clean": (0.0, 0.0, 0),
+    "low": (0.0025, 0.01, 0),
+    "noisy": (0.005, 0.02, 1),
+    "mid": (0.005, 0.02, 1),
+    "high": (0.01, 0.05, 2),
+}
 
 
 def _sequence_properties(seq: dict) -> dict:
@@ -335,8 +350,12 @@ def main():
     parser.add_argument("--methods", type=str, default="all",
                         help="'all', 'core' (without the fixed-anchor sweep), or a comma-separated list")
     parser.add_argument("--exclude", type=str, default="", help="comma-separated methods to leave out")
-    parser.add_argument("--sensor_noise", type=str, default="none", choices=["none", "noisy"],
-                        help="'noisy': 0.5%% multiplicative depth noise, 2%% depth dropout, +-1 px mask jitter")
+    parser.add_argument("--sensor_noise", type=str, default="none", choices=list(NOISE_PRESETS.keys()),
+                        help="noise preset: none/clean, low (0.25%%), noisy/mid (0.5%%, 2%% drop, +-1px), high (1%%, 5%% drop, +-2px)")
+    parser.add_argument("--split", type=str, default="all", choices=["all", "dev", "test_holdout"],
+                        help="entity-disjoint v2 split filter ('all' keeps every sequence including stress suites)")
+    parser.add_argument("--split_file", type=str, default="configs/benchmark_splits_v3.json",
+                        help="path to split manifest JSON")
     parser.add_argument("--shard", type=str, default="0/1",
                         help="'i/n': run only sequences with index %% n == i and write all_runs.shard<i>of<n>.jsonl")
     parser.add_argument("--only", type=str, default="",
@@ -360,6 +379,8 @@ def main():
 
     excluded = {m.strip() for m in args.exclude.split(",") if m.strip()}
     methods = [m for m in methods if m not in excluded]
+    noise_sigma, noise_drop, noise_jitter = NOISE_PRESETS[args.sensor_noise]
+    split_manifest = load_split_manifest(ROOT / args.split_file) if (ROOT / args.split_file).exists() else None
 
     out_dir = ROOT / args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -372,7 +393,7 @@ def main():
             records.extend(json.loads(line) for line in f.read_text(encoding="utf-8").splitlines() if line.strip())
         track_order = {"TrackA_General_AR": 0, "TrackA_Counterfactual": 1, "TrackB_Surgical_AR": 2, "TrackC_Medical_LargeDeform": 3}
         method_order = {m: i for i, m in enumerate(ALL_METHODS)}
-        records.sort(key=lambda r: (track_order[r["track"]], r["scene_id"], r["ego_level"], r["twin_mode"],
+        records.sort(key=lambda r: (track_order.get(r["track"], 99), r["track"], r["scene_id"], r["ego_level"], r["twin_mode"],
                                     method_order.get(r["method"], len(method_order))))
         with (out_dir / "all_runs.jsonl").open("w", encoding="utf-8") as f_out:
             for r in records:
@@ -398,30 +419,63 @@ def main():
     if args.render_only:
         return
 
+    def _resolve_split_tag(sc: dict) -> str:
+        if "split" in sc:
+            return str(sc["split"])
+        if split_manifest is not None and not sc["track"].startswith("Stress_"):
+            try:
+                return assign_v2_split(sc["scene_id"], split_manifest)
+            except KeyError:
+                return "unassigned"
+        return "stress"
+
     scen_meta = []
     for i, sc in enumerate(scenarios):
+        sc["_split_tag"] = _resolve_split_tag(sc)
         meta = {k: sc[k] for k in ("track", "scene_id", "ego_level", "twin_mode")}
+        meta["split"] = sc["_split_tag"]
         meta.update(_sequence_properties(sc["seq"]))
         scen_meta.append(meta)
-        if args.sensor_noise == "noisy":
-            sc["seq"] = apply_sensor_noise(sc["seq"], seed=7000 + i)
+        if noise_sigma > 0.0 or noise_drop > 0.0 or noise_jitter > 0:
+            sc["seq"] = apply_sensor_noise(
+                sc["seq"],
+                depth_rel_sigma=noise_sigma,
+                dropout=noise_drop,
+                mask_jitter_px=noise_jitter,
+                seed=7000 + i,
+            )
     if shard_i == 0:
         (out_dir / "scenarios.json").write_text(json.dumps(scen_meta, indent=2), encoding="utf-8")
 
     keep = [s.strip() for s in args.only.split(",") if s.strip()]
     selected = []
     for i, sc in enumerate(scenarios):
+        if args.split != "all" and sc["_split_tag"] != args.split:
+            continue
         tag = f"{sc['track']}|{sc['scene_id']}|{sc['ego_level']}"
         if i % shard_n == shard_i and (not keep or any(k in tag for k in keep)):
             selected.append(sc)
     all_scenarios = scenarios
     scenarios = selected
-    print(f"[Benchmark] Shard {shard_i}/{shard_n}: {len(scenarios)} of {len(all_scenarios)} sequences", flush=True)
+    if shard_i == 0:
+        save_lockfile(out_dir, {
+            "split": args.split,
+            "split_file": args.split_file,
+            "sequences_file": args.sequences,
+            "sensor_noise": args.sensor_noise,
+            "noise_params": {"depth_rel_sigma": noise_sigma, "dropout": noise_drop, "mask_jitter_px": noise_jitter},
+            "num_total": len(all_scenarios),
+            "num_selected": len(scenarios),
+            "methods": methods,
+            "config_hashes": {m: config_hash(METHOD_CONFIGS[m]) for m in methods},
+        })
+    print(f"[Benchmark] Split={args.split} Shard {shard_i}/{shard_n}: {len(scenarios)} of {len(all_scenarios)} sequences", flush=True)
 
     # Warm-up: load models / CUDA kernels once so that the first timed run is not penalised.
-    for m_name in ("egofreereg_full", "egofreereg_mono_da2", "oareg_neural_nrr"):
-        if m_name in methods:
-            run_method_on_sequence(all_scenarios[0]["seq"], method_name=m_name)
+    if scenarios:
+        for m_name in ("egofreereg_full", "egofreereg_mono_da2", "oareg_neural_nrr"):
+            if m_name in methods:
+                run_method_on_sequence(scenarios[0]["seq"], method_name=m_name)
 
     all_records = []
     with jsonl_path.open("w", encoding="utf-8") as f_out:
@@ -449,11 +503,13 @@ def main():
                     "scene_id": sc["scene_id"],
                     "ego_level": sc["ego_level"],
                     "twin_mode": sc["twin_mode"],
+                    "split": sc["_split_tag"],
                     "method": m_name,
+                    "config_hash": config_hash(METHOD_CONFIGS[m_name]),
                     "sensor_noise": args.sensor_noise,
-                    "num_frames": args.num_frames,
+                    "num_frames": int(sc["seq"]["rgb"].shape[0]),
                     "runtime_sec": round(elapsed, 4),
-                    "fps": round(args.num_frames / max(elapsed, 1e-6), 3),
+                    "fps": round(int(sc["seq"]["rgb"].shape[0]) / max(elapsed, 1e-6), 3),
                     **metrics,
                     "diag_sigma_ego_trans_mm_median": float(np.median(sig)) if sig.size else None,
                     "diag_sigma_ego_trans_mm_max": float(np.max(sig)) if sig.size else None,

@@ -1,0 +1,94 @@
+{
+  "TrackC_lungct_case001_L1.npz": {
+    "egofreereg_v5_bal": {
+      "config_hash": "9c623052806e",
+      "ATE": 5.32,
+      "ADD": 1.74,
+      "EPE": 4.08,
+      "Spur": 0.0,
+      "Rtr": 100.0,
+      "bBr": 0,
+      "bBd": 17,
+      "sec": 16.25
+    },
+    "egofreereg_v6_s2only": {
+      "config_hash": "2f3ad8042714",
+      "ATE": 5.32,
+      "ADD": 1.74,
+      "EPE": 4.08,
+      "Spur": 0.0,
+      "Rtr": 100.0,
+      "bBr": 0,
+      "bBd": 17,
+      "sec": 18.45
+    },
+    "egofreereg_v6_s3only": {
+      "config_hash": "8c44dc75aed2",
+      "ATE": 5.32,
+      "ADD": 1.74,
+      "EPE": 4.06,
+      "Spur": 0.0,
+      "Rtr": 100.0,
+      "bBr": 0,
+      "bBd": 17,
+      "sec": 16.75
+    },
+    "egofreereg_v6": {
+      "config_hash": "ac3732f5ac01",
+      "ATE": 5.32,
+      "ADD": 1.74,
+      "EPE": 4.04,
+      "Spur": 0.0,
+      "Rtr": 100.0,
+      "bBr": 0,
+      "bBd": 17,
+      "sec": 18.38
+    }
+  },
+  "TrackC_simple_muscle_L1.npz": {
+    "egofreereg_v5_bal": {
+      "config_hash": "9c623052806e",
+      "ATE": 4.46,
+      "ADD": 1.63,
+      "EPE": 6.99,
+      "Spur": 0.0,
+      "Rtr": 100.0,
+      "bBr": 0,
+      "bBd": 17,
+      "sec": 14.78
+    },
+    "egofreereg_v6_s2only": {
+      "config_hash": "2f3ad8042714",
+      "ATE": 4.46,
+      "ADD": 1.63,
+      "EPE": 7.04,
+      "Spur": 0.0,
+      "Rtr": 100.0,
+      "bBr": 0,
+      "bBd": 17,
+      "sec": 15.43
+    },
+    "egofreereg_v6_s3only": {
+      "config_hash": "8c44dc75aed2",
+      "ATE": 4.46,
+      "ADD": 1.63,
+      "EPE": 6.64,
+      "Spur": 0.0,
+      "Rtr": 100.0,
+      "bBr": 0,
+      "bBd": 17,
+      "sec": 14.88
+    },
+    "egofreereg_v6": {
+      "config_hash": "ac3732f5ac01",
+      "ATE": 4.46,
+      "ADD": 1.63,
+      "EPE": 6.64,
+      "Spur": 0.0,
+      "Rtr": 100.0,
+      "bBr": 0,
+      "bBd": 17,
+      "sec": 15.72
+    }
+  }
+}

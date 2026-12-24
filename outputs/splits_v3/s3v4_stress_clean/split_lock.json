@@ -1,0 +1,23 @@
+{
+  "split": "all",
+  "split_file": "configs/benchmark_splits_v3.json",
+  "sequences_file": "outputs/sequences/stress_v3.npz",
+  "sensor_noise": "clean",
+  "noise_params": {
+    "depth_rel_sigma": 0.0,
+    "dropout": 0.0,
+    "mask_jitter_px": 0
+  },
+  "num_total": 14,
+  "num_selected": 2,
+  "methods": [
+    "egofreereg_s1s2v4",
+    "egofreereg_s1s2s3v4_no_ms",
+    "egofreereg_s1s2s3v4"
+  ],
+  "config_hashes": {
+    "egofreereg_s1s2v4": "a5453cc8baba",
+    "egofreereg_s1s2s3v4_no_ms": "38f84bd5fdc8",
+    "egofreereg_s1s2s3v4": "656fbe75419c"
+  }
+}

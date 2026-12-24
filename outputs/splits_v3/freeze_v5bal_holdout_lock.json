@@ -1,0 +1,57 @@
+{
+  "frozen_at_utc": "2026-12-23T23:25:06.839635+00:00",
+  "git_head": "00b8b3875286a5b8ea81bc01bfe33767600a3e86",
+  "target_split": "test_holdout",
+  "expected_holdout_count": 26,
+  "noise_levels": [
+    "clean",
+    "low",
+    "mid",
+    "high"
+  ],
+  "frozen_methods": [
+    "egofreereg_full",
+    "egofreereg_v3",
+    "egofreereg_s1s2s3v4",
+    "egofreereg_v5",
+    "egofreereg_v5_bal_s2only",
+    "egofreereg_v5_bal"
+  ],
+  "config_hashes": {
+    "egofreereg_full": "fdf71ee6b843",
+    "egofreereg_v3": "32c2c87da17e",
+    "egofreereg_s1s2s3v4": "b9a9f1589eec",
+    "egofreereg_v5": "89eb3461d5d4",
+    "egofreereg_v5_bal_s2only": "a94577afd0c2",
+    "egofreereg_v5_bal": "241edeca6c5c"
+  },
+  "file_sha256_16": {
+    "configs/benchmark_splits_v3.json": "874060be9bea4918",
+    "egofreereg/eval/splits.py": "7c490b6041d0c6ae",
+    "egofreereg/eval/metrics.py": "cc7d211f36fd54b5",
+    "egofreereg/methods/pipeline.py": "78464126fc5312d8",
+    "egofreereg/methods/stage1_ego_decouple.py": "73679df8fbb428bc",
+    "egofreereg/methods/stage2_strain_router.py": "39f60ee8967064fe",
+    "egofreereg/methods/stage3_dual_reg.py": "299ea26fdc52ead9",
+    "egofreereg/methods/extended_sota.py": "942528e8df54632c",
+    "egofreereg/methods/external_sota.py": "c8f1bcced37b7b23",
+    "scripts/run_benchmark_suite.py": "512b18f30f637823"
+  },
+  "file_md5": {
+    "egofreereg/methods/stage2_strain_router.py": "7e1e7df3881d936711c635c570b7847a",
+    "egofreereg/methods/pipeline.py": "ec8c2fab1c12831559ffbce0d1ad85e0"
+  },
+  "nullspace_policy": "diverse+tip (2 shift-deduped top p2tri candidates + 2 tip-aligned seeds, 140 pts k_tri=6, ns_cond_thresh=400.0, ns_z_trig=0.85, disc_floor_frac=0.0010)",
+  "disjoint_check_manifest": {
+    "scene_id_overlap": [],
+    "bg_scene_overlap": [],
+    "rig_asset_overlap_unexpected": [],
+    "rig_asset_shared_documented": [
+      "surgical_grasper_3d"
+    ],
+    "def_entity_overlap": [],
+    "def_patient_overlap": [],
+    "ok": true
+  },
+  "note": "One-shot frozen blind test on v2 entity-disjoint test_holdout (26 seqs across Tracks A/CF/B/C). Code was frozen prior to running or inspecting any test_holdout output."
+}

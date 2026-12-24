@@ -1,0 +1,21 @@
+{
+  "split": "dev",
+  "split_file": "configs/benchmark_splits_v3.json",
+  "sequences_file": "outputs/sequences/benchmark.npz",
+  "sensor_noise": "low",
+  "noise_params": {
+    "depth_rel_sigma": 0.0025,
+    "dropout": 0.01,
+    "mask_jitter_px": 0
+  },
+  "num_total": 27,
+  "num_selected": 2,
+  "methods": [
+    "egofreereg_v5_bal_s2only",
+    "egofreereg_v5_bal"
+  ],
+  "config_hashes": {
+    "egofreereg_v5_bal_s2only": "a94577afd0c2",
+    "egofreereg_v5_bal": "241edeca6c5c"
+  }
+}

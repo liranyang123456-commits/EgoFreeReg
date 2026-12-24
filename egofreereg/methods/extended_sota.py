@@ -30,6 +30,30 @@ import torch
 _THIRD_PARTY_ROOT = Path(
     os.environ.get("EGOFREEREG_THIRD_PARTY", "/data/ego_free_view_reg/third_party")
 )
+_OAREG_MOD_CACHE: tuple | None = None
+
+
+def _load_oareg_symbols(oareg_dir: Path):
+    """Load official OAReg `Siren` and `barycenter_kneighbors_graph` without polluting `sys.modules['model']`
+    (which collides with DeformationPyramid's `model.nets` package)."""
+    global _OAREG_MOD_CACHE
+    if _OAREG_MOD_CACHE is not None:
+        return _OAREG_MOD_CACHE
+    import importlib.util
+
+    def _load(mod_name: str, file_path: Path):
+        spec = importlib.util.spec_from_file_location(mod_name, str(file_path))
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load {file_path}")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[mod_name] = mod
+        spec.loader.exec_module(mod)
+        return mod
+
+    model_mod = _load("_egofreereg_oareg_model", oareg_dir / "model" / "model.py")
+    llr_mod = _load("_egofreereg_oareg_llr", oareg_dir / "utils2" / "LLR.py")
+    _OAREG_MOD_CACHE = (model_mod.Siren, llr_mod.barycenter_kneighbors_graph, llr_mod)
+    return _OAREG_MOD_CACHE
 
 
 @dataclass
@@ -148,16 +172,15 @@ def _correntropy_chamfer_l1_cdist(x: torch.Tensor, y: torch.Tensor, sigma2: floa
     """Exact torch.cdist equivalent of OAReg `utils2/loss_functions.py::correntropy_chamfer_distance`.
 
     OAReg computes one-sided L1 nearest-neighbor distances via `pytorch3d.ops.knn_points(..., norm=1, K=1)`,
-    applies truncation `trunc_x = trunc_y = 0.2` and kernel `exp(-d / sigma2)`, and returns `-(mean_x + mean_y)`.
+    zeros out entries with `d >= trunc` (0.2), applies `exp(-d / sigma2)` inside the mask (0.0 outside),
+    divides each side by its full point count (`x_lengths` / `y_lengths`), and returns `-(mx + my)`.
     """
     dmat = torch.cdist(x, y, p=1.0)
     dx = dmat.min(dim=1).values
     dy = dmat.min(dim=0).values
-    wx = dx < trunc
-    wy = dy < trunc
-    mx = torch.exp(-dx[wx] / sigma2).mean() if wx.any() else torch.tensor(0.0, device=x.device, dtype=x.dtype)
-    my = torch.exp(-dy[wy] / sigma2).mean() if wy.any() else torch.tensor(0.0, device=y.device, dtype=y.dtype)
-    return -(mx + my)
+    ex = torch.where(dx < trunc, torch.exp(-dx / sigma2), torch.zeros_like(dx))
+    ey = torch.where(dy < trunc, torch.exp(-dy / sigma2), torch.zeros_like(dy))
+    return -(ex.mean() + ey.mean())
 
 
 def run_oareg_official_step(
@@ -189,11 +212,8 @@ def run_oareg_official_step(
     oareg_dir = _THIRD_PARTY_ROOT / "OAReg"
     if not oareg_dir.exists():
         raise FileNotFoundError(f"Official OAReg repository not found at {oareg_dir}")
-    if str(oareg_dir) not in sys.path:
-        sys.path.insert(0, str(oareg_dir))
 
-    from model.model import Siren
-    from utils2.LLR import barycenter_kneighbors_graph
+    Siren, barycenter_kneighbors_graph, _llr_mod = _load_oareg_symbols(oareg_dir)
     from egofreereg.methods.external_sota import _rigid_prealign_world
 
     dev = torch.device(device if (device.startswith("cuda") and torch.cuda.is_available()) else "cpu")
@@ -215,10 +235,7 @@ def run_oareg_official_step(
         tgt_fit = tgt_n
 
     k_llr = min(30, max(len(src_fit) - 2, 3))
-    # Build LLR weights on CPU numpy (barycenter_kneighbors_graph uses scipy/sklearn), then move to GPU
-    # Avoid OAReg LLR.py hardcoded DEVICE='cuda' bug if running on CPU.
     if dev.type == "cuda":
-        import utils2.LLR as _llr_mod
         _llr_mod.DEVICE = str(dev)
 
     src_t = torch.from_numpy(src_fit).to(dev, dtype=torch.float32)
@@ -243,19 +260,30 @@ def run_oareg_official_step(
 
     llr_weight = 1e2
     mcc_weight = 1e4
-    for _ in range(n_steps):
+    eval_every = 100
+    loss_acc = 0.0
+    n_r = 0
+    net.train()
+    for step_i in range(n_steps):
         opt.zero_grad()
-        disp, _ = net(src_t)
+        disp = net(src_t)
         warped = src_t + disp
         loss_mcc = _correntropy_chamfer_l1_cdist(warped, tgt_t, sigma2=1.0, trunc=0.2)
-        llr_err = torch.mean((disp - W_t @ disp) ** 2)
+        # Match official utils2/LLR.py::local_linear_reconstruction (sum of L2 reconstruction residuals)
+        llr_err = torch.sum(torch.norm(warped - W_t @ warped, p=2, dim=1))
         loss = mcc_weight * loss_mcc + llr_weight * llr_err
         loss.backward()
         opt.step()
-        sched.step(loss.item())
+        loss_acc += float(loss.item())
+        n_r += 1
+        if step_i % eval_every == 0:
+            sched.step(loss_acc / max(n_r, 1))
+            loss_acc = 0.0
+            n_r = 0
 
+    net.eval()
     with torch.no_grad():
-        disp_all, _ = net(src_all_t)
+        disp_all = net(src_all_t)
         V_out = (src_all_t + disp_all).cpu().numpy().astype(np.float64) * scale + center
     return V_out
 

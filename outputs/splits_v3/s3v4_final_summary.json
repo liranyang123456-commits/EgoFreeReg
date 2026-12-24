@@ -1,0 +1,2114 @@
+{
+  "dev_clean": {
+    "all": {
+      "egofreereg_full": {
+        "n": 10,
+        "ATE": 21.51,
+        "ADD": 8.98,
+        "EPE": 10.18,
+        "Spur": 0.0,
+        "Rtr": 100.0,
+        "bBr": 0.0,
+        "bBd": 13.6,
+        "a_def": 0.321,
+        "sec": 15.49,
+        "fps": 1.24
+      },
+      "egofreereg_s1s2v4": {
+        "n": 10,
+        "ATE": 4.02,
+        "ADD": 4.92,
+        "EPE": 5.41,
+        "Spur": 0.08,
+        "Rtr": 98.2,
+        "bBr": 0.6,
+        "bBd": 13.6,
+        "a_def": 0.279,
+        "sec": 27.12,
+        "fps": 0.78
+      },
+      "egofreereg_s1s2s3v4_no_ms": {
+        "n": 10,
+        "ATE": 4.02,
+        "ADD": 3.98,
+        "EPE": 4.9,
+        "Spur": 0.08,
+        "Rtr": 98.2,
+        "bBr": 0.6,
+        "bBd": 13.6,
+        "a_def": 0.053,
+        "sec": 24.3,
+        "fps": 0.83
+      },
+      "egofreereg_s1s2s3v4": {
+        "n": 10,
+        "ATE": 4.02,
+        "ADD": 3.98,
+        "EPE": 4.83,
+        "Spur": 0.1,
+        "Rtr": 98.2,
+        "bBr": 0.6,
+        "bBd": 13.6,
+        "a_def": 0.055,
+        "sec": 20.0,
+        "fps": 0.91
+      }
+    },
+    "by_track": {
+      "TrackA_Counterfactual": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 1.92,
+          "ADD": 1.71,
+          "EPE": 3.4,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 5.7,
+          "a_def": 0.422,
+          "sec": 11.96,
+          "fps": 1.64
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 1.92,
+          "ADD": 1.71,
+          "EPE": 3.41,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 5.7,
+          "a_def": 0.398,
+          "sec": 20.94,
+          "fps": 1.06
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 1.92,
+          "ADD": 1.71,
+          "EPE": 3.28,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 5.7,
+          "a_def": 0.055,
+          "sec": 18.58,
+          "fps": 1.11
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 1.92,
+          "ADD": 1.71,
+          "EPE": 3.24,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 5.7,
+          "a_def": 0.056,
+          "sec": 18.09,
+          "fps": 1.01
+        }
+      },
+      "TrackA_General_AR": {
+        "egofreereg_full": {
+          "n": 4,
+          "ATE": 47.74,
+          "ADD": 13.34,
+          "EPE": 20.62,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 17.0,
+          "a_def": 0.364,
+          "sec": 18.26,
+          "fps": 0.99
+        },
+        "egofreereg_s1s2v4": {
+          "n": 4,
+          "ATE": 4.03,
+          "ADD": 3.36,
+          "EPE": 8.68,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 17.0,
+          "a_def": 0.3,
+          "sec": 37.2,
+          "fps": 0.48
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 4,
+          "ATE": 4.03,
+          "ADD": 3.36,
+          "EPE": 7.75,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 17.0,
+          "a_def": 0.054,
+          "sec": 32.11,
+          "fps": 0.56
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 4,
+          "ATE": 4.03,
+          "ADD": 3.36,
+          "EPE": 7.54,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 17.0,
+          "a_def": 0.057,
+          "sec": 22.03,
+          "fps": 0.82
+        }
+      },
+      "TrackB_Surgical_AR": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 6.13,
+          "ADD": 10.44,
+          "EPE": 3.03,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 17.0,
+          "a_def": 0.232,
+          "sec": 15.32,
+          "fps": 1.18
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 6.1,
+          "ADD": 10.2,
+          "EPE": 3.05,
+          "Spur": 0.26,
+          "Rtr": 94.1,
+          "bBr": 2.0,
+          "bBd": 17.0,
+          "a_def": 0.213,
+          "sec": 19.87,
+          "fps": 0.91
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 6.1,
+          "ADD": 7.07,
+          "EPE": 2.73,
+          "Spur": 0.27,
+          "Rtr": 94.1,
+          "bBr": 2.0,
+          "bBd": 17.0,
+          "a_def": 0.051,
+          "sec": 19.62,
+          "fps": 0.92
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 6.1,
+          "ADD": 7.08,
+          "EPE": 2.81,
+          "Spur": 0.32,
+          "Rtr": 94.1,
+          "bBr": 2.0,
+          "bBd": 17.0,
+          "a_def": 0.051,
+          "sec": 19.22,
+          "fps": 0.94
+        }
+      }
+    }
+  },
+  "dev_low": {
+    "all": {
+      "egofreereg_full": {
+        "n": 10,
+        "ATE": 21.85,
+        "ADD": 13.24,
+        "EPE": 15.96,
+        "Spur": 1.2,
+        "Rtr": 53.5,
+        "bBr": 12.9,
+        "bBd": 16.5,
+        "a_def": 0.408,
+        "sec": 33.04,
+        "fps": 0.58
+      },
+      "egofreereg_s1s2v4": {
+        "n": 10,
+        "ATE": 5.58,
+        "ADD": 5.13,
+        "EPE": 5.37,
+        "Spur": 0.04,
+        "Rtr": 97.9,
+        "bBr": 0.5,
+        "bBd": 13.4,
+        "a_def": 0.224,
+        "sec": 29.42,
+        "fps": 0.71
+      },
+      "egofreereg_s1s2s3v4_no_ms": {
+        "n": 10,
+        "ATE": 5.58,
+        "ADD": 4.07,
+        "EPE": 5.01,
+        "Spur": 0.06,
+        "Rtr": 97.9,
+        "bBr": 0.5,
+        "bBd": 13.4,
+        "a_def": 0.057,
+        "sec": 22.94,
+        "fps": 0.81
+      },
+      "egofreereg_s1s2s3v4": {
+        "n": 10,
+        "ATE": 5.58,
+        "ADD": 4.08,
+        "EPE": 5.0,
+        "Spur": 0.08,
+        "Rtr": 97.9,
+        "bBr": 0.5,
+        "bBd": 13.4,
+        "a_def": 0.058,
+        "sec": 20.45,
+        "fps": 0.89
+      }
+    },
+    "by_track": {
+      "TrackA_Counterfactual": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 2.82,
+          "ADD": 2.63,
+          "EPE": 3.96,
+          "Spur": 1.24,
+          "Rtr": 25.5,
+          "bBr": 15.7,
+          "bBd": 15.3,
+          "a_def": 0.636,
+          "sec": 37.62,
+          "fps": 0.48
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 2.82,
+          "ADD": 2.0,
+          "EPE": 3.55,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 5.7,
+          "a_def": 0.286,
+          "sec": 23.85,
+          "fps": 0.85
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 2.82,
+          "ADD": 2.0,
+          "EPE": 3.42,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 5.7,
+          "a_def": 0.067,
+          "sec": 21.06,
+          "fps": 0.89
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 2.82,
+          "ADD": 2.0,
+          "EPE": 3.4,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 5.7,
+          "a_def": 0.069,
+          "sec": 19.52,
+          "fps": 0.93
+        }
+      },
+      "TrackA_General_AR": {
+        "egofreereg_full": {
+          "n": 4,
+          "ATE": 46.58,
+          "ADD": 24.47,
+          "EPE": 34.63,
+          "Spur": 1.45,
+          "Rtr": 51.5,
+          "bBr": 16.5,
+          "bBd": 17.0,
+          "a_def": 0.357,
+          "sec": 38.19,
+          "fps": 0.47
+        },
+        "egofreereg_s1s2v4": {
+          "n": 4,
+          "ATE": 6.08,
+          "ADD": 3.24,
+          "EPE": 8.5,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 17.0,
+          "a_def": 0.209,
+          "sec": 40.8,
+          "fps": 0.44
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 4,
+          "ATE": 6.08,
+          "ADD": 3.24,
+          "EPE": 7.77,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 17.0,
+          "a_def": 0.057,
+          "sec": 27.05,
+          "fps": 0.67
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 4,
+          "ATE": 6.08,
+          "ADD": 3.24,
+          "EPE": 7.75,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 17.0,
+          "a_def": 0.059,
+          "sec": 22.21,
+          "fps": 0.81
+        }
+      },
+      "TrackB_Surgical_AR": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 7.91,
+          "ADD": 8.9,
+          "EPE": 3.06,
+          "Spur": 0.84,
+          "Rtr": 84.3,
+          "bBr": 5.3,
+          "bBd": 17.0,
+          "a_def": 0.248,
+          "sec": 21.61,
+          "fps": 0.83
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 7.67,
+          "ADD": 10.77,
+          "EPE": 3.03,
+          "Spur": 0.15,
+          "Rtr": 93.1,
+          "bBr": 1.7,
+          "bBd": 16.3,
+          "a_def": 0.223,
+          "sec": 19.8,
+          "fps": 0.91
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 7.67,
+          "ADD": 7.24,
+          "EPE": 2.91,
+          "Spur": 0.2,
+          "Rtr": 93.1,
+          "bBr": 1.7,
+          "bBd": 16.3,
+          "a_def": 0.053,
+          "sec": 19.36,
+          "fps": 0.93
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 7.67,
+          "ADD": 7.29,
+          "EPE": 2.92,
+          "Spur": 0.27,
+          "Rtr": 93.1,
+          "bBr": 1.7,
+          "bBd": 16.3,
+          "a_def": 0.054,
+          "sec": 19.05,
+          "fps": 0.95
+        }
+      }
+    }
+  },
+  "dev_mid": {
+    "all": {
+      "egofreereg_full": {
+        "n": 10,
+        "ATE": 19.22,
+        "ADD": 10.38,
+        "EPE": 8.81,
+        "Spur": 2.42,
+        "Rtr": 41.5,
+        "bBr": 16.5,
+        "bBd": 17.0,
+        "a_def": 0.365,
+        "sec": 43.64,
+        "fps": 0.49
+      },
+      "egofreereg_s1s2v4": {
+        "n": 10,
+        "ATE": 8.55,
+        "ADD": 6.26,
+        "EPE": 6.36,
+        "Spur": 0.02,
+        "Rtr": 97.1,
+        "bBr": 0.1,
+        "bBd": 12.7,
+        "a_def": 0.183,
+        "sec": 27.57,
+        "fps": 0.76
+      },
+      "egofreereg_s1s2s3v4_no_ms": {
+        "n": 10,
+        "ATE": 8.55,
+        "ADD": 5.91,
+        "EPE": 5.96,
+        "Spur": 0.02,
+        "Rtr": 97.1,
+        "bBr": 0.1,
+        "bBd": 12.7,
+        "a_def": 0.059,
+        "sec": 24.77,
+        "fps": 0.8
+      },
+      "egofreereg_s1s2s3v4": {
+        "n": 10,
+        "ATE": 8.55,
+        "ADD": 5.91,
+        "EPE": 6.01,
+        "Spur": 0.02,
+        "Rtr": 97.1,
+        "bBr": 0.1,
+        "bBd": 12.7,
+        "a_def": 0.06,
+        "sec": 20.42,
+        "fps": 0.9
+      }
+    },
+    "by_track": {
+      "TrackA_Counterfactual": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 4.84,
+          "ADD": 3.95,
+          "EPE": 4.88,
+          "Spur": 2.5,
+          "Rtr": 16.7,
+          "bBr": 17.0,
+          "bBd": 17.0,
+          "a_def": 0.567,
+          "sec": 51.48,
+          "fps": 0.35
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 4.84,
+          "ADD": 3.76,
+          "EPE": 4.2,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 5.7,
+          "a_def": 0.188,
+          "sec": 22.87,
+          "fps": 0.92
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 4.84,
+          "ADD": 3.76,
+          "EPE": 4.03,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 5.7,
+          "a_def": 0.064,
+          "sec": 22.01,
+          "fps": 0.9
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 4.84,
+          "ADD": 3.76,
+          "EPE": 4.05,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 5.7,
+          "a_def": 0.064,
+          "sec": 19.96,
+          "fps": 0.91
+        }
+      },
+      "TrackA_General_AR": {
+        "egofreereg_full": {
+          "n": 4,
+          "ATE": 36.29,
+          "ADD": 14.23,
+          "EPE": 15.97,
+          "Spur": 2.82,
+          "Rtr": 50.0,
+          "bBr": 17.0,
+          "bBd": 17.0,
+          "a_def": 0.304,
+          "sec": 54.3,
+          "fps": 0.33
+        },
+        "egofreereg_s1s2v4": {
+          "n": 4,
+          "ATE": 9.67,
+          "ADD": 6.15,
+          "EPE": 10.18,
+          "Spur": 0.0,
+          "Rtr": 98.5,
+          "bBr": 0.0,
+          "bBd": 16.5,
+          "a_def": 0.153,
+          "sec": 38.0,
+          "fps": 0.47
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 4,
+          "ATE": 9.67,
+          "ADD": 6.15,
+          "EPE": 9.32,
+          "Spur": 0.0,
+          "Rtr": 98.5,
+          "bBr": 0.0,
+          "bBd": 16.5,
+          "a_def": 0.06,
+          "sec": 31.79,
+          "fps": 0.57
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 4,
+          "ATE": 9.67,
+          "ADD": 6.15,
+          "EPE": 9.35,
+          "Spur": 0.0,
+          "Rtr": 98.5,
+          "bBr": 0.0,
+          "bBd": 16.5,
+          "a_def": 0.062,
+          "sec": 22.7,
+          "fps": 0.79
+        }
+      },
+      "TrackB_Surgical_AR": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 10.85,
+          "ADD": 11.7,
+          "EPE": 3.21,
+          "Spur": 1.81,
+          "Rtr": 54.9,
+          "bBr": 15.3,
+          "bBd": 17.0,
+          "a_def": 0.244,
+          "sec": 21.59,
+          "fps": 0.83
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 10.77,
+          "ADD": 8.92,
+          "EPE": 3.42,
+          "Spur": 0.05,
+          "Rtr": 92.2,
+          "bBr": 0.3,
+          "bBd": 14.7,
+          "a_def": 0.222,
+          "sec": 18.36,
+          "fps": 0.99
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 10.77,
+          "ADD": 7.75,
+          "EPE": 3.41,
+          "Spur": 0.05,
+          "Rtr": 92.2,
+          "bBr": 0.3,
+          "bBd": 14.7,
+          "a_def": 0.056,
+          "sec": 18.16,
+          "fps": 1.0
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 10.77,
+          "ADD": 7.75,
+          "EPE": 3.53,
+          "Spur": 0.05,
+          "Rtr": 92.2,
+          "bBr": 0.3,
+          "bBd": 14.7,
+          "a_def": 0.057,
+          "sec": 17.85,
+          "fps": 1.02
+        }
+      }
+    }
+  },
+  "dev_high": {
+    "all": {
+      "egofreereg_full": {
+        "n": 10,
+        "ATE": 39.66,
+        "ADD": 22.02,
+        "EPE": 14.45,
+        "Spur": 4.15,
+        "Rtr": 40.0,
+        "bBr": 17.0,
+        "bBd": 17.0,
+        "a_def": 0.244,
+        "sec": 33.25,
+        "fps": 0.59
+      },
+      "egofreereg_s1s2v4": {
+        "n": 10,
+        "ATE": 12.08,
+        "ADD": 10.73,
+        "EPE": 8.06,
+        "Spur": 0.0,
+        "Rtr": 90.0,
+        "bBr": 0.0,
+        "bBd": 10.2,
+        "a_def": 0.225,
+        "sec": 26.52,
+        "fps": 0.79
+      },
+      "egofreereg_s1s2s3v4_no_ms": {
+        "n": 10,
+        "ATE": 12.08,
+        "ADD": 10.33,
+        "EPE": 8.01,
+        "Spur": 0.0,
+        "Rtr": 90.0,
+        "bBr": 0.0,
+        "bBd": 10.2,
+        "a_def": 0.199,
+        "sec": 24.85,
+        "fps": 0.81
+      },
+      "egofreereg_s1s2s3v4": {
+        "n": 10,
+        "ATE": 12.08,
+        "ADD": 10.33,
+        "EPE": 8.12,
+        "Spur": 0.0,
+        "Rtr": 90.0,
+        "bBr": 0.0,
+        "bBd": 10.2,
+        "a_def": 0.2,
+        "sec": 19.31,
+        "fps": 0.95
+      }
+    },
+    "by_track": {
+      "TrackA_Counterfactual": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 8.79,
+          "ADD": 7.82,
+          "EPE": 6.23,
+          "Spur": 4.6,
+          "Rtr": 16.7,
+          "bBr": 17.0,
+          "bBd": 17.0,
+          "a_def": 0.259,
+          "sec": 38.72,
+          "fps": 0.46
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 8.79,
+          "ADD": 8.48,
+          "EPE": 6.56,
+          "Spur": 0.0,
+          "Rtr": 98.0,
+          "bBr": 0.0,
+          "bBd": 5.0,
+          "a_def": 0.261,
+          "sec": 23.43,
+          "fps": 0.88
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 8.79,
+          "ADD": 8.48,
+          "EPE": 6.49,
+          "Spur": 0.0,
+          "Rtr": 98.0,
+          "bBr": 0.0,
+          "bBd": 5.0,
+          "a_def": 0.183,
+          "sec": 22.65,
+          "fps": 0.86
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 8.79,
+          "ADD": 8.48,
+          "EPE": 6.69,
+          "Spur": 0.0,
+          "Rtr": 98.0,
+          "bBr": 0.0,
+          "bBd": 5.0,
+          "a_def": 0.182,
+          "sec": 19.85,
+          "fps": 0.91
+        }
+      },
+      "TrackA_General_AR": {
+        "egofreereg_full": {
+          "n": 4,
+          "ATE": 82.36,
+          "ADD": 39.55,
+          "EPE": 28.37,
+          "Spur": 5.12,
+          "Rtr": 50.0,
+          "bBr": 17.0,
+          "bBd": 17.0,
+          "a_def": 0.215,
+          "sec": 38.94,
+          "fps": 0.46
+        },
+        "egofreereg_s1s2v4": {
+          "n": 4,
+          "ATE": 16.29,
+          "ADD": 13.67,
+          "EPE": 12.46,
+          "Spur": 0.0,
+          "Rtr": 90.4,
+          "bBr": 0.0,
+          "bBd": 13.8,
+          "a_def": 0.189,
+          "sec": 36.31,
+          "fps": 0.5
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 4,
+          "ATE": 16.29,
+          "ADD": 13.67,
+          "EPE": 12.33,
+          "Spur": 0.0,
+          "Rtr": 90.4,
+          "bBr": 0.0,
+          "bBd": 13.8,
+          "a_def": 0.166,
+          "sec": 32.91,
+          "fps": 0.55
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 4,
+          "ATE": 16.29,
+          "ADD": 13.67,
+          "EPE": 12.49,
+          "Spur": 0.0,
+          "Rtr": 90.4,
+          "bBr": 0.0,
+          "bBd": 13.8,
+          "a_def": 0.167,
+          "sec": 21.58,
+          "fps": 0.83
+        }
+      },
+      "TrackB_Surgical_AR": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 13.6,
+          "ADD": 12.85,
+          "EPE": 4.1,
+          "Spur": 2.41,
+          "Rtr": 50.0,
+          "bBr": 17.0,
+          "bBd": 17.0,
+          "a_def": 0.267,
+          "sec": 20.2,
+          "fps": 0.89
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 9.76,
+          "ADD": 9.07,
+          "EPE": 3.7,
+          "Spur": 0.0,
+          "Rtr": 81.4,
+          "bBr": 0.0,
+          "bBd": 10.7,
+          "a_def": 0.262,
+          "sec": 16.55,
+          "fps": 1.1
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 9.76,
+          "ADD": 7.72,
+          "EPE": 3.77,
+          "Spur": 0.0,
+          "Rtr": 81.4,
+          "bBr": 0.0,
+          "bBd": 10.7,
+          "a_def": 0.25,
+          "sec": 16.31,
+          "fps": 1.12
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 9.76,
+          "ADD": 7.72,
+          "EPE": 3.73,
+          "Spur": 0.0,
+          "Rtr": 81.4,
+          "bBr": 0.0,
+          "bBd": 10.7,
+          "a_def": 0.251,
+          "sec": 15.74,
+          "fps": 1.16
+        }
+      }
+    }
+  },
+  "stress_clean": {
+    "all": {
+      "egofreereg_full": {
+        "n": 14,
+        "ATE": 64.65,
+        "ADD": 60.6,
+        "EPE": 72.11,
+        "Spur": 0.49,
+        "Rtr": 52.9,
+        "bBr": 2.9,
+        "bBd": 1.5,
+        "a_def": 0.619,
+        "sec": 12.01,
+        "fps": 1.67
+      },
+      "egofreereg_s1s2v4": {
+        "n": 14,
+        "ATE": 30.79,
+        "ADD": 34.04,
+        "EPE": 48.32,
+        "Spur": 0.16,
+        "Rtr": 81.2,
+        "bBr": 0.7,
+        "bBd": 9.6,
+        "a_def": 0.416,
+        "sec": 33.35,
+        "fps": 0.71
+      },
+      "egofreereg_s1s2s3v4_no_ms": {
+        "n": 14,
+        "ATE": 30.79,
+        "ADD": 31.48,
+        "EPE": 47.39,
+        "Spur": 0.15,
+        "Rtr": 81.2,
+        "bBr": 0.7,
+        "bBd": 9.6,
+        "a_def": 0.097,
+        "sec": 23.67,
+        "fps": 0.85
+      },
+      "egofreereg_s1s2s3v4": {
+        "n": 14,
+        "ATE": 30.79,
+        "ADD": 31.53,
+        "EPE": 47.19,
+        "Spur": 0.21,
+        "Rtr": 81.2,
+        "bBr": 0.7,
+        "bBd": 9.6,
+        "a_def": 0.103,
+        "sec": 21.77,
+        "fps": 0.93
+      }
+    },
+    "by_track": {
+      "Stress_Coarse_Mesh": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 0.59,
+          "ADD": 12.5,
+          "EPE": 0.77,
+          "Spur": 1.41,
+          "Rtr": 20.6,
+          "bBr": 10.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 13.13,
+          "fps": 1.5
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 0.59,
+          "ADD": 13.04,
+          "EPE": 0.77,
+          "Spur": 0.0,
+          "Rtr": 50.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 17.86,
+          "fps": 1.01
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 0.59,
+          "ADD": 1.45,
+          "EPE": 0.68,
+          "Spur": 0.0,
+          "Rtr": 50.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 19.89,
+          "fps": 0.91
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 0.59,
+          "ADD": 1.45,
+          "EPE": 0.68,
+          "Spur": 0.0,
+          "Rtr": 50.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 25.06,
+          "fps": 0.72
+        }
+      },
+      "Stress_Counterfactual_Unseen": {
+        "egofreereg_full": {
+          "n": 2,
+          "ATE": 6.56,
+          "ADD": 6.11,
+          "EPE": 15.12,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 9.36,
+          "fps": 1.93
+        },
+        "egofreereg_s1s2v4": {
+          "n": 2,
+          "ATE": 6.99,
+          "ADD": 6.22,
+          "EPE": 15.33,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 16.06,
+          "fps": 1.12
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 2,
+          "ATE": 6.99,
+          "ADD": 6.22,
+          "EPE": 14.4,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 14.84,
+          "fps": 1.21
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 2,
+          "ATE": 6.99,
+          "ADD": 6.22,
+          "EPE": 14.4,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 13.47,
+          "fps": 1.34
+        }
+      },
+      "Stress_Degenerate_Plane": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 222.29,
+          "ADD": 191.55,
+          "EPE": 202.37,
+          "Spur": 0.57,
+          "Rtr": 46.1,
+          "bBr": 1.3,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 10.85,
+          "fps": 1.73
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 127.35,
+          "ADD": 124.84,
+          "EPE": 114.42,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 17.0,
+          "a_def": 0.12,
+          "sec": 49.6,
+          "fps": 0.36
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 127.35,
+          "ADD": 124.84,
+          "EPE": 114.27,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 17.0,
+          "a_def": 0.05,
+          "sec": 30.32,
+          "fps": 0.59
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 127.35,
+          "ADD": 124.84,
+          "EPE": 114.18,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 17.0,
+          "a_def": 0.05,
+          "sec": 25.38,
+          "fps": 0.71
+        }
+      },
+      "Stress_Intermittent_Deform": {
+        "egofreereg_full": {
+          "n": 2,
+          "ATE": 4.88,
+          "ADD": 11.21,
+          "EPE": 10.34,
+          "Spur": 0.0,
+          "Rtr": 50.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 12.96,
+          "fps": 1.85
+        },
+        "egofreereg_s1s2v4": {
+          "n": 2,
+          "ATE": 5.54,
+          "ADD": 11.57,
+          "EPE": 15.86,
+          "Spur": 0.0,
+          "Rtr": 89.1,
+          "bBr": 0.0,
+          "bBd": 18.0,
+          "a_def": 1.023,
+          "sec": 44.96,
+          "fps": 0.6
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 2,
+          "ATE": 5.54,
+          "ADD": 11.57,
+          "EPE": 12.35,
+          "Spur": 0.0,
+          "Rtr": 89.1,
+          "bBr": 0.0,
+          "bBd": 18.0,
+          "a_def": 0.225,
+          "sec": 26.37,
+          "fps": 0.93
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 2,
+          "ATE": 5.54,
+          "ADD": 11.57,
+          "EPE": 12.16,
+          "Spur": 0.0,
+          "Rtr": 89.1,
+          "bBr": 0.0,
+          "bBd": 18.0,
+          "a_def": 0.246,
+          "sec": 23.81,
+          "fps": 1.08
+        }
+      },
+      "Stress_Mild_vs_Large_Deform": {
+        "egofreereg_full": {
+          "n": 2,
+          "ATE": 1.09,
+          "ADD": 4.74,
+          "EPE": 5.0,
+          "Spur": 0.38,
+          "Rtr": 63.2,
+          "bBr": 2.0,
+          "bBd": 6.5,
+          "a_def": 0.967,
+          "sec": 12.18,
+          "fps": 1.73
+        },
+        "egofreereg_s1s2v4": {
+          "n": 2,
+          "ATE": 1.06,
+          "ADD": 4.85,
+          "EPE": 4.97,
+          "Spur": 1.12,
+          "Rtr": 57.4,
+          "bBr": 5.0,
+          "bBd": 7.5,
+          "a_def": 0.603,
+          "sec": 22.55,
+          "fps": 0.82
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 2,
+          "ATE": 1.06,
+          "ADD": 4.36,
+          "EPE": 4.99,
+          "Spur": 1.02,
+          "Rtr": 57.4,
+          "bBr": 5.0,
+          "bBd": 7.5,
+          "a_def": 0.057,
+          "sec": 19.22,
+          "fps": 0.96
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 2,
+          "ATE": 1.06,
+          "ADD": 4.71,
+          "EPE": 5.03,
+          "Spur": 1.48,
+          "Rtr": 57.4,
+          "bBr": 5.0,
+          "bBd": 7.5,
+          "a_def": 0.058,
+          "sec": 14.39,
+          "fps": 1.27
+        }
+      },
+      "Stress_Rapid_Recovery": {
+        "egofreereg_full": {
+          "n": 2,
+          "ATE": 105.69,
+          "ADD": 96.05,
+          "EPE": 169.6,
+          "Spur": 0.07,
+          "Rtr": 57.4,
+          "bBr": 1.5,
+          "bBd": 4.0,
+          "a_def": 0.444,
+          "sec": 13.65,
+          "fps": 1.32
+        },
+        "egofreereg_s1s2v4": {
+          "n": 2,
+          "ATE": 10.0,
+          "ADD": 8.77,
+          "EPE": 129.26,
+          "Spur": 0.0,
+          "Rtr": 97.1,
+          "bBr": 0.0,
+          "bBd": 16.0,
+          "a_def": 0.157,
+          "sec": 48.68,
+          "fps": 0.37
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 2,
+          "ATE": 10.0,
+          "ADD": 8.77,
+          "EPE": 127.57,
+          "Spur": 0.0,
+          "Rtr": 97.1,
+          "bBr": 0.0,
+          "bBd": 16.0,
+          "a_def": 0.059,
+          "sec": 29.96,
+          "fps": 0.6
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 2,
+          "ATE": 10.0,
+          "ADD": 8.77,
+          "EPE": 126.46,
+          "Spur": 0.0,
+          "Rtr": 97.1,
+          "bBr": 0.0,
+          "bBd": 16.0,
+          "a_def": 0.063,
+          "sec": 25.04,
+          "fps": 0.72
+        }
+      }
+    }
+  },
+  "stress_mid": {
+    "all": {
+      "egofreereg_full": {
+        "n": 14,
+        "ATE": 66.82,
+        "ADD": 62.41,
+        "EPE": 74.29,
+        "Spur": 1.81,
+        "Rtr": 42.6,
+        "bBr": 17.2,
+        "bBd": 16.4,
+        "a_def": 0.85,
+        "sec": 45.57,
+        "fps": 0.45
+      },
+      "egofreereg_s1s2v4": {
+        "n": 14,
+        "ATE": 29.45,
+        "ADD": 30.19,
+        "EPE": 45.39,
+        "Spur": 0.77,
+        "Rtr": 63.9,
+        "bBr": 2.6,
+        "bBd": 5.1,
+        "a_def": 0.221,
+        "sec": 31.68,
+        "fps": 0.69
+      },
+      "egofreereg_s1s2s3v4_no_ms": {
+        "n": 14,
+        "ATE": 29.45,
+        "ADD": 30.07,
+        "EPE": 45.31,
+        "Spur": 0.65,
+        "Rtr": 63.9,
+        "bBr": 2.6,
+        "bBd": 5.1,
+        "a_def": 0.077,
+        "sec": 26.44,
+        "fps": 0.81
+      },
+      "egofreereg_s1s2s3v4": {
+        "n": 14,
+        "ATE": 29.45,
+        "ADD": 30.22,
+        "EPE": 44.68,
+        "Spur": 0.73,
+        "Rtr": 63.9,
+        "bBr": 2.6,
+        "bBd": 5.1,
+        "a_def": 0.078,
+        "sec": 22.65,
+        "fps": 0.92
+      }
+    },
+    "by_track": {
+      "Stress_Coarse_Mesh": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 0.81,
+          "ADD": 12.53,
+          "EPE": 1.05,
+          "Spur": 2.78,
+          "Rtr": 50.0,
+          "bBr": 16.7,
+          "bBd": 16.7,
+          "a_def": 0.992,
+          "sec": 44.0,
+          "fps": 0.41
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 0.86,
+          "ADD": 11.18,
+          "EPE": 0.76,
+          "Spur": 2.34,
+          "Rtr": 36.3,
+          "bBr": 4.7,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 38.69,
+          "fps": 0.47
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 0.86,
+          "ADD": 11.38,
+          "EPE": 0.74,
+          "Spur": 1.94,
+          "Rtr": 36.3,
+          "bBr": 4.7,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 29.42,
+          "fps": 0.62
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 0.86,
+          "ADD": 11.47,
+          "EPE": 0.74,
+          "Spur": 2.06,
+          "Rtr": 36.3,
+          "bBr": 4.7,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 26.55,
+          "fps": 0.68
+        }
+      },
+      "Stress_Counterfactual_Unseen": {
+        "egofreereg_full": {
+          "n": 2,
+          "ATE": 5.01,
+          "ADD": 6.18,
+          "EPE": 18.32,
+          "Spur": 0.93,
+          "Rtr": 7.4,
+          "bBr": 17.0,
+          "bBd": 14.5,
+          "a_def": 1.228,
+          "sec": 34.02,
+          "fps": 0.53
+        },
+        "egofreereg_s1s2v4": {
+          "n": 2,
+          "ATE": 4.79,
+          "ADD": 4.96,
+          "EPE": 12.89,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 17.05,
+          "fps": 1.06
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 2,
+          "ATE": 4.79,
+          "ADD": 4.96,
+          "EPE": 12.31,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 14.29,
+          "fps": 1.26
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 2,
+          "ATE": 4.79,
+          "ADD": 4.96,
+          "EPE": 12.31,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 13.43,
+          "fps": 1.34
+        }
+      },
+      "Stress_Degenerate_Plane": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 228.28,
+          "ADD": 187.31,
+          "EPE": 198.36,
+          "Spur": 1.56,
+          "Rtr": 50.0,
+          "bBr": 17.0,
+          "bBd": 17.0,
+          "a_def": 0.928,
+          "sec": 53.46,
+          "fps": 0.34
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 125.08,
+          "ADD": 108.79,
+          "EPE": 105.35,
+          "Spur": 0.26,
+          "Rtr": 73.5,
+          "bBr": 3.3,
+          "bBd": 11.3,
+          "a_def": 0.12,
+          "sec": 46.63,
+          "fps": 0.39
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 125.08,
+          "ADD": 108.79,
+          "EPE": 105.55,
+          "Spur": 0.33,
+          "Rtr": 73.5,
+          "bBr": 3.3,
+          "bBd": 11.3,
+          "a_def": 0.05,
+          "sec": 37.69,
+          "fps": 0.48
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 125.08,
+          "ADD": 108.89,
+          "EPE": 106.27,
+          "Spur": 0.33,
+          "Rtr": 73.5,
+          "bBr": 3.3,
+          "bBd": 11.3,
+          "a_def": 0.05,
+          "sec": 25.8,
+          "fps": 0.7
+        }
+      },
+      "Stress_Intermittent_Deform": {
+        "egofreereg_full": {
+          "n": 2,
+          "ATE": 4.43,
+          "ADD": 22.37,
+          "EPE": 19.98,
+          "Spur": 1.96,
+          "Rtr": 50.0,
+          "bBr": 23.0,
+          "bBd": 23.0,
+          "a_def": 1.056,
+          "sec": 55.18,
+          "fps": 0.47
+        },
+        "egofreereg_s1s2v4": {
+          "n": 2,
+          "ATE": 5.49,
+          "ADD": 14.64,
+          "EPE": 14.0,
+          "Spur": 0.0,
+          "Rtr": 65.2,
+          "bBr": 0.0,
+          "bBd": 7.0,
+          "a_def": 0.286,
+          "sec": 23.4,
+          "fps": 1.03
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 2,
+          "ATE": 5.49,
+          "ADD": 14.64,
+          "EPE": 11.97,
+          "Spur": 0.0,
+          "Rtr": 65.2,
+          "bBr": 0.0,
+          "bBd": 7.0,
+          "a_def": 0.086,
+          "sec": 24.84,
+          "fps": 1.01
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 2,
+          "ATE": 5.49,
+          "ADD": 14.64,
+          "EPE": 11.38,
+          "Spur": 0.0,
+          "Rtr": 65.2,
+          "bBr": 0.0,
+          "bBd": 7.0,
+          "a_def": 0.092,
+          "sec": 24.19,
+          "fps": 1.1
+        }
+      },
+      "Stress_Mild_vs_Large_Deform": {
+        "egofreereg_full": {
+          "n": 2,
+          "ATE": 1.04,
+          "ADD": 8.49,
+          "EPE": 5.24,
+          "Spur": 2.06,
+          "Rtr": 41.2,
+          "bBr": 13.0,
+          "bBd": 10.0,
+          "a_def": 0.587,
+          "sec": 25.85,
+          "fps": 0.7
+        },
+        "egofreereg_s1s2v4": {
+          "n": 2,
+          "ATE": 1.1,
+          "ADD": 4.88,
+          "EPE": 5.0,
+          "Spur": 1.5,
+          "Rtr": 54.4,
+          "bBr": 6.0,
+          "bBd": 7.5,
+          "a_def": 0.417,
+          "sec": 19.65,
+          "fps": 0.93
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 2,
+          "ATE": 1.1,
+          "ADD": 3.74,
+          "EPE": 5.07,
+          "Spur": 1.15,
+          "Rtr": 54.4,
+          "bBr": 6.0,
+          "bBd": 7.5,
+          "a_def": 0.056,
+          "sec": 16.2,
+          "fps": 1.14
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 2,
+          "ATE": 1.1,
+          "ADD": 4.49,
+          "EPE": 5.07,
+          "Spur": 1.5,
+          "Rtr": 54.4,
+          "bBr": 6.0,
+          "bBd": 7.5,
+          "a_def": 0.056,
+          "sec": 14.33,
+          "fps": 1.28
+        }
+      },
+      "Stress_Rapid_Recovery": {
+        "egofreereg_full": {
+          "n": 2,
+          "ATE": 113.62,
+          "ADD": 100.05,
+          "EPE": 177.37,
+          "Spur": 1.18,
+          "Rtr": 50.0,
+          "bBr": 17.0,
+          "bBd": 17.0,
+          "a_def": 0.196,
+          "sec": 57.74,
+          "fps": 0.31
+        },
+        "egofreereg_s1s2v4": {
+          "n": 2,
+          "ATE": 5.89,
+          "ADD": 6.89,
+          "EPE": 126.64,
+          "Spur": 0.0,
+          "Rtr": 63.2,
+          "bBr": 0.0,
+          "bBd": 4.5,
+          "a_def": 0.242,
+          "sec": 33.65,
+          "fps": 0.54
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 2,
+          "ATE": 5.89,
+          "ADD": 6.89,
+          "EPE": 128.4,
+          "Spur": 0.0,
+          "Rtr": 63.2,
+          "bBr": 0.0,
+          "bBd": 4.5,
+          "a_def": 0.124,
+          "sec": 29.11,
+          "fps": 0.62
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 2,
+          "ATE": 5.89,
+          "ADD": 6.89,
+          "EPE": 123.49,
+          "Spur": 0.0,
+          "Rtr": 63.2,
+          "bBr": 0.0,
+          "bBd": 4.5,
+          "a_def": 0.125,
+          "sec": 28.08,
+          "fps": 0.64
+        }
+      }
+    }
+  },
+  "stress_high": {
+    "all": {
+      "egofreereg_full": {
+        "n": 14,
+        "ATE": 66.55,
+        "ADD": 64.39,
+        "EPE": 74.68,
+        "Spur": 2.26,
+        "Rtr": 42.2,
+        "bBr": 17.9,
+        "bBd": 17.6,
+        "a_def": 0.583,
+        "sec": 37.82,
+        "fps": 0.52
+      },
+      "egofreereg_s1s2v4": {
+        "n": 14,
+        "ATE": 37.9,
+        "ADD": 38.37,
+        "EPE": 47.35,
+        "Spur": 0.18,
+        "Rtr": 58.0,
+        "bBr": 1.4,
+        "bBd": 1.7,
+        "a_def": 0.203,
+        "sec": 29.17,
+        "fps": 0.83
+      },
+      "egofreereg_s1s2s3v4_no_ms": {
+        "n": 14,
+        "ATE": 37.9,
+        "ADD": 33.81,
+        "EPE": 47.45,
+        "Spur": 0.31,
+        "Rtr": 58.0,
+        "bBr": 1.4,
+        "bBd": 1.7,
+        "a_def": 0.091,
+        "sec": 19.32,
+        "fps": 1.02
+      },
+      "egofreereg_s1s2s3v4": {
+        "n": 14,
+        "ATE": 37.9,
+        "ADD": 33.9,
+        "EPE": 47.01,
+        "Spur": 0.35,
+        "Rtr": 58.0,
+        "bBr": 1.4,
+        "bBd": 1.7,
+        "a_def": 0.09,
+        "sec": 20.37,
+        "fps": 1.0
+      }
+    },
+    "by_track": {
+      "Stress_Coarse_Mesh": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 1.25,
+          "ADD": 13.4,
+          "EPE": 0.97,
+          "Spur": 2.93,
+          "Rtr": 50.0,
+          "bBr": 17.0,
+          "bBd": 17.0,
+          "a_def": 0.87,
+          "sec": 37.55,
+          "fps": 0.48
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 1.23,
+          "ADD": 17.95,
+          "EPE": 0.87,
+          "Spur": 0.0,
+          "Rtr": 50.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 23.29,
+          "fps": 0.77
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 1.23,
+          "ADD": 2.41,
+          "EPE": 0.83,
+          "Spur": 0.0,
+          "Rtr": 50.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 21.45,
+          "fps": 0.84
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 1.23,
+          "ADD": 2.41,
+          "EPE": 0.83,
+          "Spur": 0.0,
+          "Rtr": 50.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 25.3,
+          "fps": 0.71
+        }
+      },
+      "Stress_Counterfactual_Unseen": {
+        "egofreereg_full": {
+          "n": 2,
+          "ATE": 7.01,
+          "ADD": 5.37,
+          "EPE": 17.73,
+          "Spur": 1.54,
+          "Rtr": 0.0,
+          "bBr": 17.0,
+          "bBd": 17.0,
+          "a_def": 0.627,
+          "sec": 29.3,
+          "fps": 0.61
+        },
+        "egofreereg_s1s2v4": {
+          "n": 2,
+          "ATE": 5.52,
+          "ADD": 4.89,
+          "EPE": 7.24,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 14.29,
+          "fps": 1.26
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 2,
+          "ATE": 5.52,
+          "ADD": 4.89,
+          "EPE": 7.36,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 14.18,
+          "fps": 1.27
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 2,
+          "ATE": 5.52,
+          "ADD": 4.89,
+          "EPE": 7.36,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 14.33,
+          "fps": 1.26
+        }
+      },
+      "Stress_Degenerate_Plane": {
+        "egofreereg_full": {
+          "n": 3,
+          "ATE": 220.49,
+          "ADD": 182.53,
+          "EPE": 194.96,
+          "Spur": 2.31,
+          "Rtr": 50.0,
+          "bBr": 17.0,
+          "bBd": 17.0,
+          "a_def": 0.506,
+          "sec": 43.53,
+          "fps": 0.41
+        },
+        "egofreereg_s1s2v4": {
+          "n": 3,
+          "ATE": 149.79,
+          "ADD": 116.08,
+          "EPE": 119.12,
+          "Spur": 0.55,
+          "Rtr": 48.0,
+          "bBr": 3.0,
+          "bBd": 2.3,
+          "a_def": 0.12,
+          "sec": 53.33,
+          "fps": 0.44
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 3,
+          "ATE": 149.79,
+          "ADD": 116.09,
+          "EPE": 119.03,
+          "Spur": 0.55,
+          "Rtr": 48.0,
+          "bBr": 3.0,
+          "bBd": 2.3,
+          "a_def": 0.05,
+          "sec": 20.58,
+          "fps": 0.87
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 3,
+          "ATE": 149.79,
+          "ADD": 116.56,
+          "EPE": 117.62,
+          "Spur": 0.85,
+          "Rtr": 48.0,
+          "bBr": 3.0,
+          "bBd": 2.3,
+          "a_def": 0.05,
+          "sec": 20.75,
+          "fps": 0.89
+        }
+      },
+      "Stress_Intermittent_Deform": {
+        "egofreereg_full": {
+          "n": 2,
+          "ATE": 7.36,
+          "ADD": 26.3,
+          "EPE": 19.63,
+          "Spur": 2.31,
+          "Rtr": 50.0,
+          "bBr": 23.0,
+          "bBd": 23.0,
+          "a_def": 0.58,
+          "sec": 44.87,
+          "fps": 0.55
+        },
+        "egofreereg_s1s2v4": {
+          "n": 2,
+          "ATE": 7.16,
+          "ADD": 20.6,
+          "EPE": 12.81,
+          "Spur": 0.0,
+          "Rtr": 53.3,
+          "bBr": 0.0,
+          "bBd": 1.5,
+          "a_def": 0.167,
+          "sec": 21.56,
+          "fps": 1.23
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 2,
+          "ATE": 7.16,
+          "ADD": 20.6,
+          "EPE": 12.76,
+          "Spur": 0.0,
+          "Rtr": 53.3,
+          "bBr": 0.0,
+          "bBd": 1.5,
+          "a_def": 0.206,
+          "sec": 21.03,
+          "fps": 1.25
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 2,
+          "ATE": 7.16,
+          "ADD": 20.6,
+          "EPE": 11.85,
+          "Spur": 0.0,
+          "Rtr": 53.3,
+          "bBr": 0.0,
+          "bBd": 1.5,
+          "a_def": 0.204,
+          "sec": 19.37,
+          "fps": 1.37
+        }
+      },
+      "Stress_Mild_vs_Large_Deform": {
+        "egofreereg_full": {
+          "n": 2,
+          "ATE": 1.52,
+          "ADD": 8.63,
+          "EPE": 5.52,
+          "Spur": 2.37,
+          "Rtr": 45.6,
+          "bBr": 17.0,
+          "bBd": 15.5,
+          "a_def": 0.606,
+          "sec": 23.54,
+          "fps": 0.76
+        },
+        "egofreereg_s1s2v4": {
+          "n": 2,
+          "ATE": 1.57,
+          "ADD": 13.46,
+          "EPE": 5.28,
+          "Spur": 0.43,
+          "Rtr": 55.9,
+          "bBr": 5.0,
+          "bBd": 7.0,
+          "a_def": 0.405,
+          "sec": 27.7,
+          "fps": 0.81
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 2,
+          "ATE": 1.57,
+          "ADD": 4.82,
+          "EPE": 5.35,
+          "Spur": 1.36,
+          "Rtr": 55.9,
+          "bBr": 5.0,
+          "bBd": 7.0,
+          "a_def": 0.056,
+          "sec": 15.27,
+          "fps": 1.23
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 2,
+          "ATE": 1.57,
+          "ADD": 4.76,
+          "EPE": 5.24,
+          "Spur": 1.21,
+          "Rtr": 55.9,
+          "bBr": 5.0,
+          "bBd": 7.0,
+          "a_def": 0.057,
+          "sec": 14.28,
+          "fps": 1.29
+        }
+      },
+      "Stress_Rapid_Recovery": {
+        "egofreereg_full": {
+          "n": 2,
+          "ATE": 117.38,
+          "ADD": 116.53,
+          "EPE": 185.98,
+          "Spur": 1.72,
+          "Rtr": 50.0,
+          "bBr": 17.0,
+          "bBd": 17.0,
+          "a_def": 0.204,
+          "sec": 45.42,
+          "fps": 0.4
+        },
+        "egofreereg_s1s2v4": {
+          "n": 2,
+          "ATE": 24.49,
+          "ADD": 28.62,
+          "EPE": 126.14,
+          "Spur": 0.0,
+          "Rtr": 50.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 25.7,
+          "fps": 0.7
+        },
+        "egofreereg_s1s2s3v4_no_ms": {
+          "n": 2,
+          "ATE": 24.49,
+          "ADD": 28.62,
+          "EPE": 126.91,
+          "Spur": 0.0,
+          "Rtr": 50.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 21.76,
+          "fps": 0.83
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 2,
+          "ATE": 24.49,
+          "ADD": 28.62,
+          "EPE": 126.91,
+          "Spur": 0.0,
+          "Rtr": 50.0,
+          "bBr": 0.0,
+          "bBd": 0.0,
+          "a_def": null,
+          "sec": 25.55,
+          "fps": 0.7
+        }
+      }
+    }
+  },
+  "track_c_dev_qualitative": {
+    "TrackC_lungct_case001_L1": {
+      "egofreereg_full": {
+        "ATE": 5.32,
+        "ADD": 2.76,
+        "EPE": 4.11,
+        "Spur": 0.1,
+        "Rtr": 97.1,
+        "bBr": 1,
+        "bBd": 17,
+        "a_def": 0.799
+      },
+      "egofreereg_s1s2v4": {
+        "ATE": 5.32,
+        "ADD": 2.49,
+        "EPE": 4.1,
+        "Spur": 0.68,
+        "Rtr": 94.1,
+        "bBr": 2,
+        "bBd": 17,
+        "a_def": 0.635
+      },
+      "egofreereg_s1s2s3v4_no_ms": {
+        "ATE": 5.32,
+        "ADD": 2.18,
+        "EPE": 4.04,
+        "Spur": 0.61,
+        "Rtr": 94.1,
+        "bBr": 2,
+        "bBd": 17,
+        "a_def": 0.05
+      },
+      "egofreereg_s1s2s3v4": {
+        "ATE": 5.32,
+        "ADD": 2.18,
+        "EPE": 4.08,
+        "Spur": 0.61,
+        "Rtr": 94.1,
+        "bBr": 2,
+        "bBd": 17,
+        "a_def": 0.051
+      }
+    },
+    "TrackC_simple_muscle_L1": {
+      "egofreereg_full": {
+        "ATE": 4.46,
+        "ADD": 3.17,
+        "EPE": 7.1,
+        "Spur": 0.0,
+        "Rtr": 100.0,
+        "bBr": 0,
+        "bBd": 17,
+        "a_def": 0.238
+      },
+      "egofreereg_s1s2v4": {
+        "ATE": 4.46,
+        "ADD": 2.83,
+        "EPE": 7.06,
+        "Spur": 0.8,
+        "Rtr": 88.2,
+        "bBr": 4,
+        "bBd": 17,
+        "a_def": 0.241
+      },
+      "egofreereg_s1s2s3v4_no_ms": {
+        "ATE": 4.46,
+        "ADD": 2.15,
+        "EPE": 6.85,
+        "Spur": 0.68,
+        "Rtr": 88.2,
+        "bBr": 4,
+        "bBd": 17,
+        "a_def": 0.05
+      },
+      "egofreereg_s1s2s3v4": {
+        "ATE": 4.46,
+        "ADD": 2.11,
+        "EPE": 7.0,
+        "Spur": 0.65,
+        "Rtr": 88.2,
+        "bBr": 4,
+        "bBd": 17,
+        "a_def": 0.05
+      }
+    }
+  }
+}

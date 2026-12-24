@@ -35,14 +35,68 @@ def compute_vertex_normals(verts: np.ndarray, faces: np.ndarray) -> np.ndarray:
     return vn / np.maximum(nrm, 1e-12)
 
 
+def _sample_surface_points_and_normals(
+    verts: np.ndarray,
+    faces: np.ndarray,
+    target_count: int = 1000,
+    seed: int = 7,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Area-weighted surface sampling returning (points [M, 3], unit face normals [M, 3]).
+
+    Eliminates coarse-mesh vertex discretization bias in Branch A when a rigid template has
+    sparse vertices over large faces (e.g., 50-vertex cylindrical instrument).
+    """
+    v0 = verts[faces[:, 0]]
+    v1 = verts[faces[:, 1]]
+    v2 = verts[faces[:, 2]]
+    fn_raw = np.cross(v1 - v0, v2 - v0)
+    fn_len = np.linalg.norm(fn_raw, axis=-1, keepdims=True)
+    areas = 0.5 * fn_len[:, 0]
+    f_nrm = fn_raw / np.maximum(fn_len, 1e-12)
+    vn = compute_vertex_normals(verts, faces)
+    total_area = float(areas.sum())
+    if total_area <= 1e-18 or len(faces) == 0:
+        return verts.copy(), vn
+    n_samp = max(target_count - len(verts), 0)
+    if n_samp == 0:
+        return verts.copy(), vn
+    probs = areas / total_area
+    rng = np.random.default_rng(seed)
+    f_sel = rng.choice(len(faces), size=n_samp, p=probs)
+    r1 = np.sqrt(rng.random(n_samp))
+    r2 = rng.random(n_samp)
+    b0 = 1.0 - r1
+    b1 = r1 * (1.0 - r2)
+    b2 = r1 * r2
+    S = v0[f_sel] * b0[:, None] + v1[f_sel] * b1[:, None] + v2[f_sel] * b2[:, None]
+    pts = np.concatenate([verts, S], axis=0)
+    nrms = np.concatenate([vn, f_nrm[f_sel]], axis=0)
+    return pts, nrms
+
+
 class WorldRigidFactorGraphRegistrar:
     """Branch A: World-frame SE(3) Rigid Free-View Registrar."""
 
-    def __init__(self, V_canon: np.ndarray, F_canon: np.ndarray, use_inertial_factor: bool = True):
+    def __init__(
+        self,
+        V_canon: np.ndarray,
+        F_canon: np.ndarray,
+        use_inertial_factor: bool = True,
+        use_surface_sampling: bool = False,
+        use_v5_guard: bool = False,
+    ):
         self.V_canon = V_canon.astype(np.float64)
         self.F_canon = F_canon.astype(np.int64)
         self.N_canon = compute_vertex_normals(self.V_canon, self.F_canon)
         self.use_inertial_factor = use_inertial_factor
+        self.use_surface_sampling = use_surface_sampling
+        self.use_v5_guard = use_v5_guard
+        if use_surface_sampling and len(self.V_canon) < 1200:
+            self._match_pts, self._match_nrm = _sample_surface_points_and_normals(
+                self.V_canon, self.F_canon, target_count=1200, seed=7
+            )
+        else:
+            self._match_pts, self._match_nrm = self.V_canon, self.N_canon
         self.T_hist: list[np.ndarray] = []
 
     def initialize_pose(self, T_obj0_world: np.ndarray):
@@ -66,7 +120,23 @@ class WorldRigidFactorGraphRegistrar:
         else:
             T_kin_pred = T_prev.copy()
 
-        T_flow_pred = T_rel_flow_world @ T_prev
+        obj_span = max(float(np.linalg.norm(self.V_canon.max(axis=0) - self.V_canon.min(axis=0))), 0.012)
+        T_rel_use = T_rel_flow_world
+        if self.use_v5_guard:
+            t_rel_n = float(np.linalg.norm(T_rel_flow_world[:3, 3]))
+            cos_r = float(np.clip((np.trace(T_rel_flow_world[:3, :3]) - 1.0) * 0.5, -1.0, 1.0))
+            r_rel_d = float(np.degrees(np.arccos(cos_r)))
+            if len(self.T_hist) >= 2:
+                dT_kin_g = self.T_hist[-1] @ np.linalg.inv(self.T_hist[-2])
+                t_kin_n = float(np.linalg.norm(dT_kin_g[:3, 3]))
+                cos_k = float(np.clip((np.trace(dT_kin_g[:3, :3]) - 1.0) * 0.5, -1.0, 1.0))
+                r_kin_d = float(np.degrees(np.arccos(cos_k)))
+                if t_rel_n > max(0.28 * obj_span, 2.8 * t_kin_n + 0.08 * obj_span) or r_rel_d > max(20.0, 2.5 * r_kin_d + 8.0):
+                    T_rel_use = dT_kin_g
+            elif t_rel_n > 0.30 * obj_span or r_rel_d > 22.0:
+                T_rel_use = np.eye(4, dtype=np.float64)
+
+        T_flow_pred = T_rel_use @ T_prev
         # Blend flow seed with inertial seed based on ego uncertainty
         ego_var = float(np.trace(Sigma_ego[:3, :3]))
         alpha_kin = float(np.clip(ego_var / (ego_var + 4e-4), 0.10, 0.80)) if self.use_inertial_factor else 0.0
@@ -80,7 +150,6 @@ class WorldRigidFactorGraphRegistrar:
 
         rng = np.random.default_rng(17)
         pts_obs = obs_pts_world if len(obs_pts_world) <= 1500 else obs_pts_world[rng.choice(len(obs_pts_world), 1500, replace=False)]
-        obj_span = max(float(np.linalg.norm(self.V_canon.max(axis=0) - self.V_canon.min(axis=0))), 0.012)
         cauchy_s = 0.06 * obj_span
         rot_scale2 = max((0.5 * obj_span) ** 2, 1e-5)
         D_scale = np.diag([1.0, 1.0, 1.0, rot_scale2, rot_scale2, rot_scale2])
@@ -88,8 +157,8 @@ class WorldRigidFactorGraphRegistrar:
         for _ in range(max_iters):
             R = T_cur[:3, :3]
             t = T_cur[:3, 3]
-            V_model_w = self.V_canon @ R.T + t[None, :]
-            N_model_w = self.N_canon @ R.T
+            V_model_w = self._match_pts @ R.T + t[None, :]
+            N_model_w = self._match_nrm @ R.T
 
             # Front-facing visibility filter: only match observed points to model vertices facing the camera.
             view_vecs = cam_center_world[None, :] - V_model_w
@@ -153,6 +222,13 @@ class WorldRigidFactorGraphRegistrar:
                 g = g + (D_scale * lam_kin) @ xi_kin_err
 
             delta = -np.linalg.solve(H, g)
+            if self.use_v5_guard:
+                rn = float(np.linalg.norm(delta[3:]))
+                if rn > 0.22:
+                    delta[3:] *= 0.22 / rn
+                tn = float(np.linalg.norm(delta[:3]))
+                if tn > 0.14 * obj_span:
+                    delta[:3] *= (0.14 * obj_span) / tn
             if np.linalg.norm(delta) < 1e-7:
                 break
             d_se3 = se3_exp(torch.from_numpy(delta)).numpy()
@@ -164,6 +240,48 @@ class WorldRigidFactorGraphRegistrar:
         self.T_hist.append(T_cur)
         Vw_final = self.V_canon @ T_cur[:3, :3].T + T_cur[:3, 3][None, :]
         return T_cur, Vw_final
+
+
+def _select_matching_subset(
+    Vw: np.ndarray,
+    Nw: np.ndarray,
+    pts_obs: np.ndarray,
+    cam_center_world: np.ndarray,
+    obj_span: float,
+    use_adaptive_twosided: bool = False,
+    dot_thresh: float = -0.15,
+    gate_frac: float = 0.34,
+) -> tuple[np.ndarray, bool]:
+    """Select front-facing vertices, falling back to two-sided matching on concave open shells.
+
+    When an outward-normal open shell (e.g. a respiratory 4D-CT surface) is viewed from inside,
+    front-face culling removes most genuinely visible vertices. Adaptive fallback triggers only
+    when >45% of nearby observations match back-facing vertices and front-only residuals are
+    >1.35x worse than two-sided residuals.
+    """
+    view_vecs = cam_center_world[None, :] - Vw
+    view_vecs /= np.maximum(np.linalg.norm(view_vecs, axis=-1, keepdims=True), 1e-9)
+    dots = np.sum(Nw * view_vecs, axis=-1)
+    fidx = np.nonzero(dots > dot_thresh)[0]
+    if len(fidx) < 25:
+        return np.arange(len(Vw)), True
+    if not use_adaptive_twosided or len(pts_obs) < 10:
+        return fidx, False
+    d_all, nn_all = cKDTree(Vw).query(pts_obs, k=1)
+    ok_a = d_all < (gate_frac * obj_span)
+    if ok_a.sum() < 10:
+        return fidx, False
+    q_all = float(np.quantile(d_all[ok_a], 0.68))
+    if q_all > (0.15 * obj_span):
+        return fidx, False
+    neg_frac = float(np.mean(dots[nn_all[ok_a]] < dot_thresh))
+    if neg_frac <= 0.45:
+        return fidx, False
+    d_fr, _ = cKDTree(Vw[fidx]).query(pts_obs[ok_a], k=1)
+    q_fr = float(np.quantile(d_fr, 0.68))
+    if q_fr > 1.35 * max(q_all, 0.005 * obj_span):
+        return np.arange(len(Vw)), True
+    return fidx, False
 
 
 class SoftAnchoredPolyrigidRegistrar:
@@ -185,6 +303,12 @@ class SoftAnchoredPolyrigidRegistrar:
         device: str = "cuda",
         anchor_value: float | None = None,
         reg_scale: float = 1.0,
+        use_v4_controls: bool = False,
+        use_model_select: bool = False,
+        ms_rel_gain: float = 0.005,
+        ms_abs_frac: float = 0.0,
+        use_v5_guard: bool = False,
+        use_adaptive_twosided: bool = False,
     ):
         self.device = torch.device(device if torch.cuda.is_available() else "cpu")
         self.V_canon_np = V_canon.astype(np.float64)
@@ -197,7 +321,17 @@ class SoftAnchoredPolyrigidRegistrar:
         self.anchoring_mode = anchoring_mode
         self.anchor_value = anchor_value
         self.reg_scale = float(reg_scale)
+        self.use_v4_controls = use_v4_controls
+        self.use_model_select = use_model_select
+        self.ms_rel_gain = float(ms_rel_gain)
+        self.ms_abs_frac = float(ms_abs_frac)
+        self.use_v5_guard = use_v5_guard
+        self.use_adaptive_twosided = use_adaptive_twosided
+        self.last_used_twosided = False
         self.last_a_star = float("nan")   # anchor weight used in the most recent frame (diagnostic)
+        self.last_ms_rejected = False     # True if model-selection guard fell back to rigid base
+        self.last_ms_gain_rel = 0.0       # (r_base - r_deform) / r_base in last frame
+        self.last_flow_kept = 0           # filtered flow correspondences kept in last frame
 
         self.V_canon = torch.from_numpy(self.V_canon_np).to(self.device, dtype=torch.float64)
         self.F_canon = torch.from_numpy(self.F_canon_np).to(self.device, dtype=torch.int64)
@@ -291,22 +425,36 @@ class SoftAnchoredPolyrigidRegistrar:
         rot_scale2 = max((0.5 * self.obj_span) ** 2, 1e-5)
         D_scale = np.diag([1.0, 1.0, 1.0, rot_scale2, rot_scale2, rot_scale2])
 
+        two_sided_base: bool | None = None
         for _ in range(max_iters):
             R = T_cur[:3, :3]
             t = T_cur[:3, 3]
             Vw = V_loc_np @ R.T + t[None, :]
             Nw = N_loc_np @ R.T
-            view_vecs = cam_center_world[None, :] - Vw
-            view_vecs /= np.maximum(np.linalg.norm(view_vecs, axis=-1, keepdims=True), 1e-9)
-            front_mask = np.sum(Nw * view_vecs, axis=-1) > -0.15
-            if front_mask.sum() < 20:
-                front_mask = np.ones(len(Vw), dtype=bool)
-            Vf, Nf = Vw[front_mask], Nw[front_mask]
+            if two_sided_base is None:
+                fidx_b, two_sided_base = _select_matching_subset(
+                    Vw, Nw, pts_obs_np, cam_center_world, self.obj_span,
+                    use_adaptive_twosided=self.use_adaptive_twosided,
+                    gate_frac=0.38,
+                )
+                Vf, Nf = Vw[fidx_b], Nw[fidx_b]
+            elif two_sided_base:
+                Vf, Nf = Vw, Nw
+            else:
+                view_vecs = cam_center_world[None, :] - Vw
+                view_vecs /= np.maximum(np.linalg.norm(view_vecs, axis=-1, keepdims=True), 1e-9)
+                front_mask = np.sum(Nw * view_vecs, axis=-1) > -0.15
+                if front_mask.sum() < 20:
+                    front_mask = np.ones(len(Vw), dtype=bool)
+                Vf, Nf = Vw[front_mask], Nw[front_mask]
             dists, nn = cKDTree(Vf).query(pts_obs_np, k=1)
             gate = dists < (0.38 * self.obj_span)
             if gate.sum() < 8:
                 break
             p_o, v_m, n_m = pts_obs_np[gate], Vf[nn[gate]], Nf[nn[gate]]
+            if two_sided_base:
+                n_m = n_m.copy()
+                n_m[np.sum(n_m * (cam_center_world[None, :] - v_m), axis=-1) < 0.0] *= -1
             v_rel = v_m - t[None, :]
             diff = v_m - p_o
             r_plane = np.sum(diff * n_m, axis=-1)
@@ -360,11 +508,18 @@ class SoftAnchoredPolyrigidRegistrar:
         opt_steps: int = 27,
         freeze_twists: bool = False,
         sigma_z_rel: float = 0.0,
+        deform_prob: float = 1.0,
+        noise_sigma_m: float = 0.0,
+        excess_def_pct: float = 0.0,
     ) -> tuple[np.ndarray, np.ndarray]:
         """Coarse-to-fine Branch B: Step B1 solves global SE(3) via 2nd-order Gauss-Newton on the current
         deformed shape; Step B2 refines the K-node Log-Euclidean polyrigid twists with visibility-gated
         correspondences and the closed-form soft anchor of Theorem 4.
         """
+        self.last_deform_prob = float(np.clip(deform_prob, 0.0, 1.0))
+        self.last_ms_rejected = False
+        self.last_ms_gain_rel = 0.0
+        self.last_flow_kept = 0
         with torch.no_grad():
             xis_m0 = self.node_xis_norm * self.twist_scale[None, :]
             V_loc_init = (polyrigid_blend_se3(xis_m0, self.W_skin, self.V_canon_centered) + self.v_center).cpu().numpy()
@@ -382,8 +537,16 @@ class SoftAnchoredPolyrigidRegistrar:
         pts_obs = torch.from_numpy(pts_obs_np).to(self.device, dtype=torch.float64)
 
         # Step B1: exact 2nd-order SE(3) Gauss-Newton rigid base alignment
+        T_rel_use = T_rel_flow_world
+        if self.use_v4_controls and len(self.T_hist) >= 2:
+            # Guard against single-frame optical-flow jumps dragging the base pose seed
+            dT_kin = self.T_hist[-1] @ np.linalg.inv(self.T_hist[-2])
+            t_rel_norm = float(np.linalg.norm(T_rel_flow_world[:3, 3]))
+            t_kin_norm = float(np.linalg.norm(dT_kin[:3, 3]))
+            if t_rel_norm > max(0.28 * self.obj_span, 3.5 * t_kin_norm + 0.08 * self.obj_span):
+                T_rel_use = dT_kin
         T_base = self._solve_rigid_base_gn(
-            V_loc_init, N_loc_init, pts_obs_np, cam_center_world, T_rel_flow_world, Sigma_ego, max_iters=6
+            V_loc_init, N_loc_init, pts_obs_np, cam_center_world, T_rel_use, Sigma_ego, max_iters=6
         )
         self.T_global = T_base
 
@@ -396,56 +559,122 @@ class SoftAnchoredPolyrigidRegistrar:
 
         V_w_init = V_loc_init @ T_base[:3, :3].T + T_base[:3, 3][None, :]
         N_w_init = N_loc_init @ T_base[:3, :3].T
-        vdir = cam_center_world[None, :] - V_w_init
-        vdir /= np.maximum(np.linalg.norm(vdir, axis=-1, keepdims=True), 1e-9)
-        front_idx = np.nonzero(np.sum(N_w_init * vdir, axis=-1) > -0.15)[0]
-        if len(front_idx) < 25:
-            front_idx = np.arange(len(V_w_init))
+        front_idx, use_twosided = _select_matching_subset(
+            V_w_init, N_w_init, pts_obs_np, cam_center_world, self.obj_span,
+            use_adaptive_twosided=self.use_adaptive_twosided,
+            gate_frac=0.34,
+        )
+        self.last_used_twosided = use_twosided
 
-        dists0, _ = cKDTree(V_w_init[front_idx]).query(pts_obs_np, k=1)
+        dists0, nn0 = cKDTree(V_w_init[front_idx]).query(pts_obs_np, k=1)
         valid0 = dists0 < (0.34 * self.obj_span)
         if valid0.sum() < 10:
             self.T_hist.append(T_base.copy())
             self.V_prev_world = V_w_init
             return T_base.copy(), V_w_init
 
+        # Robustly filter flow correspondences in v4 mode so DIS burst outliers cannot warp the mesh.
+        flow_clean: tuple[np.ndarray, np.ndarray] | None = flow_corr_world
+        local_disp = None
+        if self.use_v4_controls and flow_corr_world is not None and len(flow_corr_world[0]) >= 8:
+            p_prev_f, p_curr_f = flow_corr_world
+            T_prev_b = self.T_hist[-1] if self.T_hist else T_base
+            T_d_base = T_base @ np.linalg.inv(T_prev_b)
+            p_prev_proj = p_prev_f @ T_d_base[:3, :3].T + T_d_base[:3, 3][None, :]
+            disp_vec = p_curr_f - p_prev_proj
+            disp_mag = np.linalg.norm(disp_vec, axis=-1)
+            med_d = float(np.median(disp_mag))
+            mad_d = float(np.median(np.abs(disp_mag - med_d))) * 1.4826
+            # Also check that target endpoints actually lie near the observed surface & reject huge bursts
+            d_obs_f, _ = cKDTree(pts_obs_np).query(p_curr_f, k=1)
+            disp_cap = min(0.095 * self.obj_span, max(med_d + 3.0 * mad_d, 0.03 * self.obj_span))
+            if med_d > 0.075 * self.obj_span:
+                # Whole batch looks like a catastrophic flow burst (e.g. occlusion / rapid zoom jump)
+                flow_clean = None
+            else:
+                keep_fl = (disp_mag <= disp_cap) & (d_obs_f < 0.08 * self.obj_span)
+                if keep_fl.sum() >= 12 and float(keep_fl.mean()) >= 0.40:
+                    flow_clean = (p_prev_f[keep_fl], p_curr_f[keep_fl])
+                    local_disp = disp_mag[keep_fl]
+                    self.last_flow_kept = int(keep_fl.sum())
+                else:
+                    flow_clean = None
+
         flow_vids = None
         flow_targets = None
-        if flow_corr_world is not None and len(flow_corr_world[0]) >= 10:
-            p_prev_f, p_curr_f = flow_corr_world
+        if flow_clean is not None and len(flow_clean[0]) >= 10:
+            p_prev_f, p_curr_f = flow_clean
             df, nn_f = cKDTree(self.V_prev_world).query(p_prev_f, k=1)
             ok_f = df < (0.12 * self.obj_span)
             if ok_f.sum() >= 8:
                 flow_vids = torch.from_numpy(nn_f[ok_f]).to(self.device, dtype=torch.int64)
                 flow_targets = torch.from_numpy(p_curr_f[ok_f]).to(self.device, dtype=torch.float64)
 
-        # Theorem 4: closed-form soft-anchoring weight a* = v_corr / (sigma_ego^2 + rho * d_bar^2)
-        # Estimate non-rigid deformation energy from BOTH incremental flow residuals and
-        # cumulative front-shell surface residual after rigid base alignment (crucial for
-        # cyclic medical breathing where per-frame increments are smooth but cumulative strain is large).
+        # Theorem 4: closed-form soft-anchoring weight a*
         span2 = self.obj_span ** 2
-        v_blind = 0.0
-        if sigma_z_rel > 0.0:
-            z_med_obj = float(np.median(np.linalg.norm(pts_obs_np - cam_center_world[None, :], axis=-1)))
-            v_blind = (sigma_z_rel * z_med_obj) ** 2 / span2
-        v_corr = max(float(np.median(dists0[valid0]) ** 2) / span2, v_blind) + 1e-5
         sigma_ego2 = float(np.trace(Sigma_ego[:3, :3])) / span2
-        # Canonical-to-observed residual after rigid base alignment measures true cumulative strain energy
         V_can_w = self.V_canon_np @ T_base[:3, :3].T + T_base[:3, 3][None, :]
         d_can, _ = cKDTree(V_can_w[front_idx]).query(pts_obs_np, k=1)
         d_can_v = d_can[d_can < (0.34 * self.obj_span)]
         cum_rho = float(np.mean(d_can_v > (0.018 * self.obj_span))) if len(d_can_v) >= 8 else 0.0
         cum_d_bar2 = float(np.mean(d_can_v ** 2)) / span2 if len(d_can_v) >= 8 else 0.0
-        if flow_corr_world is not None and len(flow_corr_world[0]) >= 8:
-            p_prev_f, p_curr_f = flow_corr_world
-            p_prev_trans = p_prev_f @ T_rel_flow_world[:3, :3].T + T_rel_flow_world[:3, 3][None, :]
-            local_disp = np.linalg.norm(p_curr_f - p_prev_trans, axis=-1)
-            rho = max(float(np.mean(local_disp > (0.020 * self.obj_span))), cum_rho)
-            d_bar2 = max(float(np.mean(local_disp ** 2)) / span2, cum_d_bar2)
+
+        if self.use_v4_controls:
+            # Independent observation noise variance (decoupled from unaligned fitting residual dists0).
+            if noise_sigma_m > 0.0:
+                sig_obs_rel = noise_sigma_m / self.obj_span
+            elif sigma_z_rel > 0.0:
+                z_med_obj = float(np.median(np.linalg.norm(pts_obs_np - cam_center_world[None, :], axis=-1)))
+                sig_obs_rel = (sigma_z_rel * z_med_obj) / self.obj_span
+            else:
+                sig_obs_rel = 0.0010
+            v_obs = (sig_obs_rel ** 2) + 1e-6
+            if local_disp is not None and len(local_disp) >= 8:
+                rho = max(float(np.mean(local_disp > (0.015 * self.obj_span))), cum_rho)
+                d_bar2 = max(float(np.mean(local_disp ** 2)) / span2, (excess_def_pct / 100.0) ** 2)
+            else:
+                rho = max(0.30, cum_rho)
+                d_bar2 = max((excess_def_pct / 100.0) ** 2, cum_d_bar2 * (self.last_deform_prob ** 2))
+            # Smooth probability-aware anchoring: free under high-SNR large deformation, firm on near-static.
+            p_def = self.last_deform_prob
+            exc_norm = max(excess_def_pct / 100.0, 0.0)
+            snr2 = (exc_norm ** 2) / max(v_obs + 0.15 * sigma_ego2, 1e-6)
+            if self.use_v5_guard:
+                # Decouple v5 anchoring scale from noisy optical-flow dispersion on small-residual targets;
+                # prevent a* from pinning at 0.05 when Stage-2 excess deformation is tiny or borderline.
+                d_bar2_v5 = max(exc_norm ** 2, 0.25 * (cum_d_bar2 * (p_def ** 2))) if exc_norm < 0.006 else d_bar2
+                a_cf = v_obs / max(0.35 * sigma_ego2 + 0.85 * rho * d_bar2_v5, 1e-6)
+                a_raw = a_cf * (1.0 + 45.0 * ((1.0 - p_def) ** 2)) * (1.0 + 6.0 / (1.0 + 0.08 * snr2))
+                a_floor = 0.22 if exc_norm < 0.004 else (0.14 if exc_norm < 0.010 else 0.05)
+                a_star_v4 = float(np.clip(a_raw, a_floor, 120.0))
+            else:
+                a_cf = v_obs / max(0.35 * sigma_ego2 + 0.85 * rho * d_bar2, 1e-6)
+                # Boost anchor smoothly when deformation probability or SNR is low (no 2.4 ceiling).
+                a_raw = a_cf * (1.0 + 35.0 * ((1.0 - p_def) ** 2)) * (1.0 + 4.0 / (1.0 + 0.08 * snr2))
+                a_star_v4 = float(np.clip(a_raw, 0.05, 120.0))
+            # Modulate graph/ARAP/vol stiffness smoothly by p_def and deformation magnitude.
+            reg_eff = self.reg_scale * (
+                1.0 + 3.0 * ((1.0 - p_def) ** 1.5) - 0.35 * p_def * float(np.clip(exc_norm / 0.015, 0.0, 1.0))
+            )
+            reg_eff = float(np.clip(reg_eff, 0.55 * self.reg_scale, 4.5 * self.reg_scale))
         else:
-            local_disp = None
-            rho = max(0.35, cum_rho)
-            d_bar2 = max(0.06 ** 2, cum_d_bar2)
+            v_blind = 0.0
+            if sigma_z_rel > 0.0:
+                z_med_obj = float(np.median(np.linalg.norm(pts_obs_np - cam_center_world[None, :], axis=-1)))
+                v_blind = (sigma_z_rel * z_med_obj) ** 2 / span2
+            v_corr = max(float(np.median(dists0[valid0]) ** 2) / span2, v_blind) + 1e-5
+            if flow_clean is not None and len(flow_clean[0]) >= 8:
+                p_prev_f, p_curr_f = flow_clean
+                p_prev_trans = p_prev_f @ T_rel_flow_world[:3, :3].T + T_rel_flow_world[:3, 3][None, :]
+                local_disp = np.linalg.norm(p_curr_f - p_prev_trans, axis=-1)
+                rho = max(float(np.mean(local_disp > (0.020 * self.obj_span))), cum_rho)
+                d_bar2 = max(float(np.mean(local_disp ** 2)) / span2, cum_d_bar2)
+            else:
+                local_disp = None
+                rho = max(0.35, cum_rho)
+                d_bar2 = max(0.06 ** 2, cum_d_bar2)
+            a_star_v4 = float(np.clip(v_corr / max(sigma_ego2 + 0.85 * rho * d_bar2, 1e-5), 0.12, 2.4))
+            reg_eff = self.reg_scale
 
         if self.anchoring_mode == "none":
             a_star = 0.0
@@ -454,12 +683,12 @@ class SoftAnchoredPolyrigidRegistrar:
         elif self.anchoring_mode == "fixed":
             a_star = float(self.anchor_value)
         else:
-            a_star = float(np.clip(v_corr / max(sigma_ego2 + 0.85 * rho * d_bar2, 1e-5), 0.12, 2.4))
+            a_star = a_star_v4
 
         node_w_stat = torch.ones((self.K, 1), dtype=torch.float64, device=self.device)
         self.last_a_star = a_star
-        if local_disp is not None and self.anchoring_mode in ("closed_form_optimal", "fixed"):
-            p_curr_f = flow_corr_world[1]
+        if local_disp is not None and flow_clean is not None and self.anchoring_mode in ("closed_form_optimal", "fixed"):
+            p_curr_f = flow_clean[1]
             nodes_w_cur = self.nodes_np @ T_base[:3, :3].T + T_base[:3, 3][None, :]
             d_n2f = np.linalg.norm(nodes_w_cur[:, None, :] - p_curr_f[None, :, :], axis=-1)
             near_w = np.exp(-(d_n2f ** 2) / (2.0 * (0.25 * self.obj_span) ** 2))
@@ -483,7 +712,7 @@ class SoftAnchoredPolyrigidRegistrar:
             {"params": [delta_loc_norm], "lr": lr_g0},
         ])
         cauchy_norm2 = 0.085 ** 2
-        reg_scale = self.reg_scale
+        reg_scale = reg_eff
         step_idx = 0
 
         for _outer in range(n_outer):
@@ -492,11 +721,14 @@ class SoftAnchoredPolyrigidRegistrar:
                 V_loc0 = polyrigid_blend_se3(xis_norm_param * self.twist_scale[None, :], self.W_skin, self.V_canon_centered) + self.v_center
                 Vw0 = transform_points(T_g0, V_loc0).cpu().numpy()
                 Nw0 = compute_vertex_normals(Vw0, self.F_canon_np)
-                vdir0 = cam_center_world[None, :] - Vw0
-                vdir0 /= np.maximum(np.linalg.norm(vdir0, axis=-1, keepdims=True), 1e-9)
-                fidx = np.nonzero(np.sum(Nw0 * vdir0, axis=-1) > -0.15)[0]
-                if len(fidx) < 25:
+                if use_twosided:
                     fidx = np.arange(len(Vw0))
+                else:
+                    vdir0 = cam_center_world[None, :] - Vw0
+                    vdir0 /= np.maximum(np.linalg.norm(vdir0, axis=-1, keepdims=True), 1e-9)
+                    fidx = np.nonzero(np.sum(Nw0 * vdir0, axis=-1) > -0.15)[0]
+                    if len(fidx) < 25:
+                        fidx = np.arange(len(Vw0))
                 dm, nnm = cKDTree(Vw0[fidx]).query(pts_obs_np, k=1)
                 vm = dm < (0.28 * self.obj_span)
                 if vm.sum() < 10:
@@ -563,10 +795,57 @@ class SoftAnchoredPolyrigidRegistrar:
 
         with torch.no_grad():
             T_final = (T_glob_t @ se3_exp(delta_loc_norm * self.twist_scale)).cpu().numpy()
+            xi_cand = xis_norm_param.detach().clone()
+            V_loc_f = polyrigid_blend_se3(xi_cand * self.twist_scale[None, :], self.W_skin, self.V_canon_centered) + self.v_center
+            V_w_f = transform_points(torch.from_numpy(T_final).to(self.device, dtype=torch.float64), V_loc_f).cpu().numpy()
+
+            if self.use_model_select:
+                # Model-selection guard (shape-preserving rigid base vs. 12-node polyrigid twist update):
+                # Accept the extra non-rigid DoFs only if they reduce observation residual meaningfully
+                # relative to holding the current shape rigidly at T_base.
+                N_w_f = compute_vertex_normals(V_w_f, self.F_canon_np)
+                if use_twosided:
+                    fidx_f = np.arange(len(V_w_f))
+                else:
+                    vd_f = cam_center_world[None, :] - V_w_f
+                    vd_f /= np.maximum(np.linalg.norm(vd_f, axis=-1, keepdims=True), 1e-9)
+                    fidx_f = np.nonzero(np.sum(N_w_f * vd_f, axis=-1) > -0.15)[0]
+                    if len(fidx_f) < 25:
+                        fidx_f = np.arange(len(V_w_f))
+                d_def_f, nn_def_f = cKDTree(V_w_f[fidx_f]).query(pts_obs_np, k=1)
+                v_def_f = d_def_f < (0.34 * self.obj_span)
+                if self.use_adaptive_twosided:
+                    # Align model-selection metric with the B2 point-to-plane + 0.03 p2p objective.
+                    n0_m = N_w_init[front_idx[nn0[valid0]]]
+                    r0_pl = np.sum((pts_obs_np[valid0] - V_w_init[front_idx[nn0[valid0]]]) * n0_m, axis=-1)
+                    r_base = float(np.quantile(np.sqrt(r0_pl ** 2 + 0.03 * (dists0[valid0] ** 2)), 0.68))
+                    if v_def_f.sum() >= 10:
+                        nf_m = N_w_f[fidx_f[nn_def_f[v_def_f]]]
+                        rf_pl = np.sum((pts_obs_np[v_def_f] - V_w_f[fidx_f[nn_def_f[v_def_f]]]) * nf_m, axis=-1)
+                        r_def = float(np.quantile(np.sqrt(rf_pl ** 2 + 0.03 * (d_def_f[v_def_f] ** 2)), 0.68))
+                    else:
+                        r_def = r_base
+                else:
+                    r_base = float(np.quantile(dists0[valid0], 0.68))
+                    if v_def_f.sum() >= 10:
+                        r_def = float(np.quantile(d_def_f[v_def_f], 0.68))
+                    else:
+                        r_def = r_base
+                gain_abs = r_base - r_def
+                gain_rel = gain_abs / max(r_base, 1e-6)
+                self.last_ms_gain_rel = gain_rel
+                # Probability-adaptive residual-gain threshold: permissive (0.5%) on confident
+                # deformations, stricter (up to 4.0%) when deform_prob is low or borderline.
+                req_gain = self.ms_rel_gain + 0.035 * (1.0 - self.last_deform_prob)
+                min_abs = max(self.ms_abs_frac * self.obj_span, 0.10 * max(noise_sigma_m, 0.0))
+                if (gain_rel < req_gain) or (gain_abs < min_abs):
+                    self.last_ms_rejected = True
+                    T_final = T_base.copy()
+                    xi_cand = node_prev_norm
+                    V_w_f = V_w_init.copy()
+
             self.T_global = T_final
             self.T_hist.append(T_final.copy())
-            self.node_xis_norm = xis_norm_param.detach().clone()
-            V_loc_f = polyrigid_blend_se3(self.node_xis_norm * self.twist_scale[None, :], self.W_skin, self.V_canon_centered) + self.v_center
-            V_w_f = transform_points(torch.from_numpy(T_final).to(self.device, dtype=torch.float64), V_loc_f).cpu().numpy()
+            self.node_xis_norm = xi_cand
             self.V_prev_world = V_w_f
         return T_final, V_w_f

@@ -1,0 +1,82 @@
+[
+  {
+    "sequence": "bonn_balloon_seg1",
+    "mask_mode": "semantic_comb",
+    "method": "orb_pnp",
+    "cam_ate_mm": 97.4,
+    "se3_ate_mm": 16.59,
+    "cam_are_deg": 3.65,
+    "cam_rpe_mm": 14.99,
+    "mask_cov_pct": 18.1
+  },
+  {
+    "sequence": "bonn_balloon_seg1",
+    "mask_mode": "semantic_comb",
+    "method": "sift_pnp",
+    "cam_ate_mm": 92.18,
+    "se3_ate_mm": 35.54,
+    "cam_are_deg": 3.76,
+    "cam_rpe_mm": 14.91,
+    "mask_cov_pct": 18.1
+  },
+  {
+    "sequence": "bonn_balloon_seg2",
+    "mask_mode": "semantic_comb",
+    "method": "orb_pnp",
+    "cam_ate_mm": 228.14,
+    "se3_ate_mm": 23.77,
+    "cam_are_deg": 13.2,
+    "cam_rpe_mm": 17.88,
+    "mask_cov_pct": 21.1
+  },
+  {
+    "sequence": "bonn_balloon_seg2",
+    "mask_mode": "semantic_comb",
+    "method": "sift_pnp",
+    "cam_ate_mm": 203.34,
+    "se3_ate_mm": 7.85,
+    "cam_are_deg": 13.31,
+    "cam_rpe_mm": 13.45,
+    "mask_cov_pct": 21.1
+  },
+  {
+    "sequence": "tum_walking_rpy_seg1",
+    "mask_mode": "semantic_comb",
+    "method": "orb_pnp",
+    "cam_ate_mm": 72.41,
+    "se3_ate_mm": 46.82,
+    "cam_are_deg": 2.13,
+    "cam_rpe_mm": 30.38,
+    "mask_cov_pct": 34.7
+  },
+  {
+    "sequence": "tum_walking_rpy_seg1",
+    "mask_mode": "semantic_comb",
+    "method": "sift_pnp",
+    "cam_ate_mm": 32.16,
+    "se3_ate_mm": 15.77,
+    "cam_are_deg": 1.22,
+    "cam_rpe_mm": 18.42,
+    "mask_cov_pct": 34.7
+  },
+  {
+    "sequence": "tum_walking_rpy_seg2",
+    "mask_mode": "semantic_comb",
+    "method": "orb_pnp",
+    "cam_ate_mm": 37.42,
+    "se3_ate_mm": 18.16,
+    "cam_are_deg": 1.07,
+    "cam_rpe_mm": 17.04,
+    "mask_cov_pct": 1.3
+  },
+  {
+    "sequence": "tum_walking_rpy_seg2",
+    "mask_mode": "semantic_comb",
+    "method": "sift_pnp",
+    "cam_ate_mm": 24.74,
+    "se3_ate_mm": 14.43,
+    "cam_are_deg": 0.78,
+    "cam_rpe_mm": 12.12,
+    "mask_cov_pct": 1.3
+  }
+]

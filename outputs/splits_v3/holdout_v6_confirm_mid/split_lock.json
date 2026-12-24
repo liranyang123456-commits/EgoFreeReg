@@ -1,0 +1,23 @@
+{
+  "split": "test_holdout",
+  "split_file": "configs/benchmark_splits_v3.json",
+  "sequences_file": "outputs/sequences/benchmark_v2.npz",
+  "sensor_noise": "mid",
+  "noise_params": {
+    "depth_rel_sigma": 0.005,
+    "dropout": 0.02,
+    "mask_jitter_px": 1
+  },
+  "num_total": 42,
+  "num_selected": 3,
+  "methods": [
+    "egofreereg_v6_s2only",
+    "egofreereg_v6_s3only",
+    "egofreereg_v6"
+  ],
+  "config_hashes": {
+    "egofreereg_v6_s2only": "2f3ad8042714",
+    "egofreereg_v6_s3only": "8c44dc75aed2",
+    "egofreereg_v6": "ac3732f5ac01"
+  }
+}

@@ -27,7 +27,11 @@ from egofreereg.methods.stage1_ego_decouple import (
     StaticAnchorEgoDecoupler,
     align_monocular_depth_clean_submanifold,
 )
-from egofreereg.methods.stage2_strain_router import RigiditySpectrumRouter, estimate_blind_depth_noise_rel
+from egofreereg.methods.stage2_strain_router import (
+    RigiditySpectrumRouter,
+    estimate_blind_depth_noise_rel,
+    smooth_depth_bilateral_with_std,
+)
 from egofreereg.methods.stage3_dual_reg import (
     SoftAnchoredPolyrigidRegistrar,
     WorldRigidFactorGraphRegistrar,
@@ -300,6 +304,20 @@ class MethodConfig:
     sift_recovery: bool = False       # v3: static-background SIFT+ORB2000 wide-baseline recovery
     pose_consensus: bool = False      # v3: multi-hypothesis pose consensus (flow vs. hybrid features vs. vel prior)
     blind_noise_floor: bool = False   # v3: Immerkær blind depth-noise floor in Stage 2 & noise-aware v_corr in Stage 3
+    s1_true_fisher: bool = False      # v4: pure plane-only centred Fisher damping + low-texture p2p suppression
+    s1_calibrated_cov: bool = False   # v4: empirical residual-scaled + cumulative 6x6 pose covariance
+    s1_strict_recovery: bool = False  # v4: spatial-spread, reprojection & tight-consensus keyframe recovery
+    s1_reuse_flow: bool = False       # v4: reuse Stage-1 cached bidirectional DIS flow in Stages 2-3
+    s2_p2tri_soft: bool = False       # v4: exact point-to-triangle canonical fit + propagated noise z-score + hysteresis
+    s3_v4_controls: bool = False      # v4: independent-noise a*, p_def reg modulation, flow-burst filter
+    s3_model_select: bool = False     # v4: residual-gain fallback to shape-preserving rigid base
+    s3_surf_sample: bool = False      # v4: area-weighted surface sampling in Branch A (coarse-mesh invariance)
+    s1_rec_guard: bool = False        # v5: stricter wide-baseline spread/reproj/jump guard
+    s2_v5_guard: bool = False         # v5: trust-region p2tri fit, FB-strict T_rel, calibrated disc floor
+    s2_nullspace_align: bool = False  # v5b: observability-triggered nullspace multi-start alignment (floor=0.0010)
+    s2_slender_guard: bool = False    # v6: pw_all tail scoring, axial tilt/jump guard, clipped-shaft hold
+    s3_v5_guard: bool = False         # v5: Branch A flow-jump/step guard & Branch B adaptive a* floor
+    s3_adaptive_twosided: bool = False  # v6: concave open-shell two-sided fallback + p2pl model selection
 
 
 _PLAIN_VO = dict(masking=False, fb_check=False, orb_recovery=False, fisher_gate=False, keyframe_map=False)
@@ -342,6 +360,191 @@ METHOD_CONFIGS: dict[str, MethodConfig] = {
     # --- full system, v3 decoupled upgrade, and monocular extension ---
     "egofreereg_full": MethodConfig(),
     "egofreereg_v3": MethodConfig(sift_recovery=True, pose_consensus=True, blind_noise_floor=True),
+    "egofreereg_s1v4": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+    ),
+    "egofreereg_s1v4_no_fisher": MethodConfig(
+        fisher_gate=False,
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+    ),
+    "egofreereg_s1s2v4": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+    ),
+    "egofreereg_s2v4_only": MethodConfig(
+        s2_p2tri_soft=True,
+    ),
+    "egofreereg_s1s2s3v4": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+        s3_v4_controls=True,
+        s3_model_select=True,
+        s3_surf_sample=True,
+    ),
+    "egofreereg_s1s2s3v4_no_ms": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+        s3_v4_controls=True,
+        s3_model_select=False,
+        s3_surf_sample=True,
+    ),
+    "egofreereg_v5": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+        s3_v4_controls=True,
+        s3_model_select=True,
+        s3_surf_sample=True,
+        s2_v5_guard=True,
+        s3_v5_guard=True,
+    ),
+    "egofreereg_v5_s2only": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+        s3_v4_controls=True,
+        s3_model_select=True,
+        s3_surf_sample=True,
+        s2_v5_guard=True,
+    ),
+    "egofreereg_v5_s1s2": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+        s3_v4_controls=True,
+        s3_model_select=True,
+        s3_surf_sample=True,
+        s1_rec_guard=True,
+        s2_v5_guard=True,
+    ),
+    "egofreereg_v5_s3only": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+        s3_v4_controls=True,
+        s3_model_select=True,
+        s3_surf_sample=True,
+        s3_v5_guard=True,
+    ),
+    "egofreereg_v5_bal": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+        s3_v4_controls=True,
+        s3_model_select=True,
+        s3_surf_sample=True,
+        s2_v5_guard=True,
+        s2_nullspace_align=True,
+        s3_v5_guard=True,
+    ),
+    "egofreereg_v5_bal_s2only": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+        s3_v4_controls=True,
+        s3_model_select=True,
+        s3_surf_sample=True,
+        s2_v5_guard=True,
+        s2_nullspace_align=True,
+    ),
+    "egofreereg_v6_s2only": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+        s3_v4_controls=True,
+        s3_model_select=True,
+        s3_surf_sample=True,
+        s2_v5_guard=True,
+        s2_nullspace_align=True,
+        s2_slender_guard=True,
+        s3_v5_guard=True,
+    ),
+    "egofreereg_v6_s3only": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+        s3_v4_controls=True,
+        s3_model_select=True,
+        s3_surf_sample=True,
+        s2_v5_guard=True,
+        s2_nullspace_align=True,
+        s3_v5_guard=True,
+        s3_adaptive_twosided=True,
+    ),
+    "egofreereg_v6": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+        s3_v4_controls=True,
+        s3_model_select=True,
+        s3_surf_sample=True,
+        s2_v5_guard=True,
+        s2_nullspace_align=True,
+        s2_slender_guard=True,
+        s3_v5_guard=True,
+        s3_adaptive_twosided=True,
+    ),
     "egofreereg_mono_da2": MethodConfig(mono=True, keyframe_map=False),
 }
 
@@ -384,6 +587,7 @@ def run_method_on_sequence(
     gate_flags = np.zeros(T_len, dtype=bool)
     fisher_min_eigs = np.full(T_len, np.nan)
     fisher_spectra = np.full((T_len, 6), np.nan)
+    cached_flows: list[tuple[np.ndarray | None, np.ndarray | None]] = [(None, None)] * T_len
     if cfg.ego == "frozen":
         # Camera-frame pipelines place their estimates in the world through the frame-0 camera pose.
         T_cam_est = np.repeat(T0_gt[None, :, :], T_len, axis=0)
@@ -399,6 +603,11 @@ def run_method_on_sequence(
             use_orb_recovery=cfg.orb_recovery,
             use_sift_recovery=cfg.sift_recovery,
             use_pose_consensus=cfg.pose_consensus,
+            use_true_fisher_damping=cfg.s1_true_fisher,
+            use_calibrated_cov=cfg.s1_calibrated_cov,
+            use_strict_recovery=cfg.s1_strict_recovery,
+            use_rec_guard=cfg.s1_rec_guard,
+            cache_flow=cfg.s1_reuse_flow,
         )
         ego_res = dec.track_sequence(
             rgbs, depths, K, T0_init=T0_gt, fg_candidate_masks=fg_masks if cfg.masking else None
@@ -410,6 +619,8 @@ def run_method_on_sequence(
         for t_i, r in enumerate(ego_res):
             if r.fisher_eigs is not None:
                 fisher_spectra[t_i] = r.fisher_eigs
+            if cfg.s1_reuse_flow:
+                cached_flows[t_i] = (r.flow_fwd, r.flow_bwd)
 
     sigma_ego_trans_mm = np.sqrt(np.maximum(np.trace(Sigma_egos[:, :3, :3], axis1=1, axis2=2), 0.0)) * 1000.0
 
@@ -424,21 +635,37 @@ def run_method_on_sequence(
     T_def0 = np.eye(4, dtype=np.float64)
     T_def0[:3, 3] = seq_data["V_def_world_gt"][0].mean(axis=0) - V_def_canon.mean(axis=0)
 
-    rig_rigid_head = WorldRigidFactorGraphRegistrar(V_rig_canon, F_rig, use_inertial_factor=cfg.inertial)
+    rig_rigid_head = WorldRigidFactorGraphRegistrar(
+        V_rig_canon, F_rig, use_inertial_factor=cfg.inertial, use_surface_sampling=cfg.s3_surf_sample,
+        use_v5_guard=cfg.s3_v5_guard,
+    )
     rig_rigid_head.initialize_pose(T_rig0)
     rig_deform_head = SoftAnchoredPolyrigidRegistrar(
-        V_rig_canon, F_rig, anchoring_mode=cfg.anchoring, device=device, anchor_value=cfg.anchor_value
+        V_rig_canon, F_rig, anchoring_mode=cfg.anchoring, device=device, anchor_value=cfg.anchor_value,
+        use_v4_controls=cfg.s3_v4_controls, use_model_select=cfg.s3_model_select,
+        use_v5_guard=cfg.s3_v5_guard, use_adaptive_twosided=cfg.s3_adaptive_twosided,
     )
     rig_deform_head.initialize_pose(T_rig0)
 
-    def_rigid_head = WorldRigidFactorGraphRegistrar(V_def_canon, F_def, use_inertial_factor=cfg.inertial)
+    def_rigid_head = WorldRigidFactorGraphRegistrar(
+        V_def_canon, F_def, use_inertial_factor=cfg.inertial, use_surface_sampling=cfg.s3_surf_sample,
+        use_v5_guard=cfg.s3_v5_guard,
+    )
     def_rigid_head.initialize_pose(T_def0)
     def_deform_head = SoftAnchoredPolyrigidRegistrar(
-        V_def_canon, F_def, anchoring_mode=cfg.anchoring, device=device, anchor_value=cfg.anchor_value
+        V_def_canon, F_def, anchoring_mode=cfg.anchoring, device=device, anchor_value=cfg.anchor_value,
+        use_v4_controls=cfg.s3_v4_controls, use_model_select=cfg.s3_model_select,
+        use_v5_guard=cfg.s3_v5_guard, use_adaptive_twosided=cfg.s3_adaptive_twosided,
     )
     def_deform_head.initialize_pose(T_def0)
 
-    router = RigiditySpectrumRouter(use_blind_noise_floor=cfg.blind_noise_floor)
+    router = RigiditySpectrumRouter(
+        use_blind_noise_floor=cfg.blind_noise_floor,
+        use_p2tri_soft=cfg.s2_p2tri_soft,
+        use_v5_guard=cfg.s2_v5_guard,
+        use_nullspace_align=cfg.s2_nullspace_align,
+        use_slender_guard=cfg.s2_slender_guard,
+    )
     router.set_initial_pose(1, T_rig0)
     router.set_initial_pose(2, T_def0)
 
@@ -453,6 +680,11 @@ def run_method_on_sequence(
     a_star_def = np.full(T_len, np.nan)
     score_rig = np.full(T_len, np.nan)   # smoothed non-rigidity score of Stage 2 (% of span)
     score_def = np.full(T_len, np.nan)
+    pdef_rig = np.full(T_len, np.nan)
+    pdef_def = np.full(T_len, np.nan)
+    zscore_rig = np.full(T_len, np.nan)
+    zscore_def = np.full(T_len, np.nan)
+    prev_depth_filt = None
     # Variant `shape_memory`: a target that Branch B has deformed keeps its shape when it is later judged rigid.
     keep_shape = cfg.routing == "router" and cfg.shape_memory
     rig_deformed = False
@@ -464,9 +696,24 @@ def run_method_on_sequence(
     rig_span = max(float(np.linalg.norm(V_rig_canon.max(axis=0) - V_rig_canon.min(axis=0))), 0.012)
 
     for t in range(1, T_len):
-        flow = dis.calc(grays[t - 1], grays[t], None)
-        flow_bwd = dis.calc(grays[t], grays[t - 1], None)
-        sig_z_rel = estimate_blind_depth_noise_rel(depths[t], ~fg_masks[t]) if cfg.blind_noise_floor else 0.0
+        f_fwd_c, f_bwd_c = cached_flows[t]
+        if cfg.s1_reuse_flow and f_fwd_c is not None and f_bwd_c is not None:
+            flow, flow_bwd = f_fwd_c, f_bwd_c
+        else:
+            flow = dis.calc(grays[t - 1], grays[t], None)
+            flow_bwd = dis.calc(grays[t], grays[t - 1], None)
+        sig_z_rel = (
+            estimate_blind_depth_noise_rel(depths[t], ~fg_masks[t])
+            if (cfg.blind_noise_floor or cfg.s2_p2tri_soft)
+            else 0.0
+        )
+        cur_depth_filt = None
+        cur_depth_std = None
+        if cfg.s2_p2tri_soft:
+            if prev_depth_filt is None:
+                sig_z0 = estimate_blind_depth_noise_rel(depths[t - 1], ~fg_masks[t - 1])
+                prev_depth_filt, _ = smooth_depth_bilateral_with_std(depths[t - 1], sig_z0)
+            cur_depth_filt, cur_depth_std = smooth_depth_bilateral_with_std(depths[t], sig_z_rel)
         Tc_prev = T_cam_est[t - 1]
         Tc_curr = T_cam_est[t]
         # Without covariance propagation the downstream stages see a zero pose covariance.
@@ -500,6 +747,9 @@ def run_method_on_sequence(
             flow_bwd_precomputed=flow_bwd,
             F_canon=F_rig,
             sigma_z_rel=sig_z_rel,
+            depth_prev_filt=prev_depth_filt,
+            depth_curr_filt=cur_depth_filt,
+            depth_std_curr=cur_depth_std,
         )
         dec_def = router.evaluate_target(
             target_id=2,
@@ -518,10 +768,19 @@ def run_method_on_sequence(
             flow_bwd_precomputed=flow_bwd,
             F_canon=F_def,
             sigma_z_rel=sig_z_rel,
+            depth_prev_filt=prev_depth_filt,
+            depth_curr_filt=cur_depth_filt,
+            depth_std_curr=cur_depth_std,
         )
+        if cfg.s2_p2tri_soft:
+            prev_depth_filt = cur_depth_filt
 
         score_rig[t] = dec_rig.ema_deform_score_mm
         score_def[t] = dec_def.ema_deform_score_mm
+        pdef_rig[t] = dec_rig.deform_prob
+        pdef_def[t] = dec_def.deform_prob
+        zscore_rig[t] = dec_rig.z_score
+        zscore_def[t] = dec_def.z_score
 
         if cfg.routing == "all_rigid":
             route_rig_as_rigid = True
@@ -583,10 +842,14 @@ def run_method_on_sequence(
                 Sigma_ego=Sig_curr,
                 flow_corr_world=fl_r,
                 sigma_z_rel=sig_z_rel,
+                deform_prob=float(dec_rig.deform_prob) if cfg.s2_p2tri_soft else 1.0,
+                noise_sigma_m=float(dec_rig.noise_sigma_m) if cfg.s2_p2tri_soft else 0.0,
+                excess_def_pct=float(dec_rig.excess_def_pct) if cfg.s2_p2tri_soft else 0.0,
             )
             rig_rigid_head.T_hist.append(rig_deform_head.T_global.copy())
             a_star_rig[t] = rig_deform_head.last_a_star
-            rig_deformed = True
+            if not rig_deform_head.last_ms_rejected:
+                rig_deformed = True
 
         # --- Target 2 (physically deformable) ---
         if cfg.solver == "mlp":
@@ -635,10 +898,14 @@ def run_method_on_sequence(
                 Sigma_ego=Sig_curr,
                 flow_corr_world=fl_d,
                 sigma_z_rel=sig_z_rel,
+                deform_prob=float(dec_def.deform_prob) if cfg.s2_p2tri_soft else 1.0,
+                noise_sigma_m=float(dec_def.noise_sigma_m) if cfg.s2_p2tri_soft else 0.0,
+                excess_def_pct=float(dec_def.excess_def_pct) if cfg.s2_p2tri_soft else 0.0,
             )
             def_rigid_head.T_hist.append(def_deform_head.T_global.copy())
             a_star_def[t] = def_deform_head.last_a_star
-            def_deformed = True
+            if not def_deform_head.last_ms_rejected:
+                def_deformed = True
 
     return {
         "T_cam_est": T_cam_est,
@@ -654,6 +921,10 @@ def run_method_on_sequence(
             "fisher_spectrum": fisher_spectra,
             "router_score_rig": score_rig,
             "router_score_def": score_def,
+            "router_pdef_rig": pdef_rig,
+            "router_pdef_def": pdef_def,
+            "router_z_rig": zscore_rig,
+            "router_z_def": zscore_def,
             "polyrigid_node_index_def": def_deform_head.node_index,
             "a_star_rig": a_star_rig,
             "a_star_def": a_star_def,

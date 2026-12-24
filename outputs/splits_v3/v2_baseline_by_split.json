@@ -1,0 +1,3990 @@
+{
+  "disjoint_check": {
+    "scene_id_overlap": [],
+    "bg_scene_overlap": [],
+    "rig_asset_overlap_unexpected": [],
+    "rig_asset_shared_documented": [
+      "surgical_grasper_3d"
+    ],
+    "def_entity_overlap": [],
+    "def_patient_overlap": [],
+    "ok": true,
+    "sequence_counts": {
+      "dev": 16,
+      "test_holdout": 26
+    },
+    "unassigned": []
+  },
+  "suites": {
+    "v2_clean": {
+      "all": {
+        "egofreereg_full": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 21.331,
+            "median": 3.952,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 9.353,
+            "median": 6.389,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 8.807,
+            "median": 4.889,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 12.623,
+            "median": 7.692,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 6.887,
+            "median": 5.503,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 0.097,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.718,
+            "median": 0.392,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 94.678,
+            "median": 100.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 2.801,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.571,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 14.952,
+            "median": 17.0,
+            "n": 42,
+            "n_div": 0
+          }
+        },
+        "stage1_plus_spare": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 21.331,
+            "median": 3.952,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 29.17,
+            "median": 18.401,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 12.41,
+            "median": 8.221,
+            "n": 41,
+            "n_div": 1
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 21.843,
+            "median": 19.33,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 8.988,
+            "median": 7.527,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 8.302,
+            "median": 10.66,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.838,
+            "median": 0.772,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 45.238,
+            "median": 50.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 2.801,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          }
+        },
+        "ndp_neurips22": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 35.998,
+            "median": 16.569,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 27.27,
+            "median": 13.003,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 22.104,
+            "median": 9.471,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 19.483,
+            "median": 17.35,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 11.131,
+            "median": 8.547,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 1.479,
+            "median": 0.825,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 1.957,
+            "median": 1.988,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 45.238,
+            "median": 50.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          }
+        },
+        "spare_tpami25": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 35.998,
+            "median": 16.569,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 34.636,
+            "median": 18.251,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 25.054,
+            "median": 10.641,
+            "n": 40,
+            "n_div": 2
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 24.739,
+            "median": 27.528,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 13.04,
+            "median": 10.751,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 8.198,
+            "median": 10.299,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.836,
+            "median": 0.764,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 45.238,
+            "median": 50.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          }
+        },
+        "cpd_tpami10": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 35.998,
+            "median": 16.569,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 34.661,
+            "median": 22.195,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 36.022,
+            "median": 19.943,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 26.183,
+            "median": 28.77,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 18.754,
+            "median": 16.641,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 17.917,
+            "median": 13.564,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 28.354,
+            "median": 28.808,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 45.238,
+            "median": 50.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          }
+        },
+        "naive_vo_icp_polyrigid": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 35.998,
+            "median": 16.569,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 17.695,
+            "median": 10.427,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 17.583,
+            "median": 8.445,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 16.607,
+            "median": 15.179,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 10.804,
+            "median": 10.677,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 1.43,
+            "median": 1.19,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 1.439,
+            "median": 1.297,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 45.238,
+            "median": 50.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 42,
+            "n_div": 0
+          }
+        },
+        "oareg_neural_nrr": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 35.998,
+            "median": 16.569,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 27.928,
+            "median": 16.435,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 19.951,
+            "median": 11.569,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 21.83,
+            "median": 19.996,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 11.424,
+            "median": 9.475,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 14.45,
+            "median": 9.133,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 6.773,
+            "median": 6.813,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 45.238,
+            "median": 50.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          }
+        },
+        "cam_centric_rigid_track": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 228.232,
+            "median": 73.89,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 63.569,
+            "median": 28.641,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 77.412,
+            "median": 19.223,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 37.818,
+            "median": 37.779,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 33.509,
+            "median": 27.959,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 54.762,
+            "median": 50.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          }
+        }
+      },
+      "dev": {
+        "egofreereg_full": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 15.935,
+            "median": 3.903,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 8.029,
+            "median": 3.138,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 8.675,
+            "median": 5.722,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 9.328,
+            "median": 5.686,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 5.21,
+            "median": 4.553,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 0.014,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 98.713,
+            "median": 100.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.375,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 14.812,
+            "median": 17.0,
+            "n": 16,
+            "n_div": 0
+          }
+        },
+        "stage1_plus_spare": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 15.935,
+            "median": 3.903,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 26.195,
+            "median": 13.234,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 12.087,
+            "median": 6.367,
+            "n": 15,
+            "n_div": 1
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 15.201,
+            "median": 16.819,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 6.297,
+            "median": 6.711,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 7.34,
+            "median": 9.87,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 43.75,
+            "median": 50.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          }
+        },
+        "ndp_neurips22": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 27.887,
+            "median": 19.137,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 28.655,
+            "median": 10.22,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 20.761,
+            "median": 8.692,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 13.459,
+            "median": 14.402,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 8.59,
+            "median": 4.728,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 1.738,
+            "median": 0.846,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 2.013,
+            "median": 2.013,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 43.75,
+            "median": 50.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          }
+        },
+        "spare_tpami25": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 27.887,
+            "median": 19.137,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 35.478,
+            "median": 16.976,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 24.74,
+            "median": 7.214,
+            "n": 14,
+            "n_div": 2
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 19.47,
+            "median": 23.454,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 8.875,
+            "median": 8.868,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 7.857,
+            "median": 10.739,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 43.75,
+            "median": 50.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          }
+        },
+        "cpd_tpami10": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 27.887,
+            "median": 19.137,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 37.968,
+            "median": 19.83,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 34.84,
+            "median": 16.086,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 21.096,
+            "median": 27.178,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 13.838,
+            "median": 11.537,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 18.624,
+            "median": 9.739,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 27.899,
+            "median": 27.899,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 43.75,
+            "median": 50.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          }
+        },
+        "naive_vo_icp_polyrigid": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 27.887,
+            "median": 19.137,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 21.327,
+            "median": 10.404,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 18.915,
+            "median": 7.513,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 15.72,
+            "median": 14.063,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 7.726,
+            "median": 6.096,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 1.659,
+            "median": 1.451,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 1.204,
+            "median": 1.204,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 43.75,
+            "median": 50.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 16,
+            "n_div": 0
+          }
+        },
+        "oareg_neural_nrr": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 27.887,
+            "median": 19.137,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 25.7,
+            "median": 13.125,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 21.365,
+            "median": 11.02,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 15.402,
+            "median": 18.221,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 9.863,
+            "median": 4.822,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 12.227,
+            "median": 6.793,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 2.977,
+            "median": 2.977,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 43.75,
+            "median": 50.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          }
+        },
+        "cam_centric_rigid_track": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 228.31,
+            "median": 79.059,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 63.584,
+            "median": 30.905,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 79.232,
+            "median": 19.223,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 35.203,
+            "median": 35.262,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 31.402,
+            "median": 27.565,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 56.25,
+            "median": 50.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          }
+        }
+      },
+      "test_holdout": {
+        "egofreereg_full": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 24.652,
+            "median": 3.952,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 10.167,
+            "median": 7.747,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 8.889,
+            "median": 4.813,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 14.652,
+            "median": 11.049,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 7.92,
+            "median": 5.763,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 0.148,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 1.435,
+            "median": 1.435,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 92.195,
+            "median": 95.588,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 4.525,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.692,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 15.038,
+            "median": 17.0,
+            "n": 26,
+            "n_div": 0
+          }
+        },
+        "stage1_plus_spare": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 24.652,
+            "median": 3.952,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 31.0,
+            "median": 21.56,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 12.597,
+            "median": 9.774,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 25.931,
+            "median": 26.741,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 10.644,
+            "median": 10.382,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 8.894,
+            "median": 10.66,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 1.675,
+            "median": 1.675,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 46.154,
+            "median": 50.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 4.525,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          }
+        },
+        "ndp_neurips22": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 40.989,
+            "median": 15.233,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 26.418,
+            "median": 13.445,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 22.93,
+            "median": 9.77,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 23.191,
+            "median": 22.637,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 12.695,
+            "median": 9.83,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 1.319,
+            "median": 0.777,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 1.901,
+            "median": 1.901,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 46.154,
+            "median": 50.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          }
+        },
+        "spare_tpami25": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 40.989,
+            "median": 15.233,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 34.118,
+            "median": 20.867,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 25.223,
+            "median": 11.234,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 27.981,
+            "median": 32.308,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 15.603,
+            "median": 15.374,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 8.409,
+            "median": 10.299,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 1.671,
+            "median": 1.671,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 46.154,
+            "median": 50.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          }
+        },
+        "cpd_tpami10": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 40.989,
+            "median": 15.233,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 32.626,
+            "median": 24.315,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 36.749,
+            "median": 21.433,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 29.314,
+            "median": 35.444,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 21.78,
+            "median": 23.197,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 17.482,
+            "median": 14.077,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 28.808,
+            "median": 28.808,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 46.154,
+            "median": 50.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          }
+        },
+        "naive_vo_icp_polyrigid": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 40.989,
+            "median": 15.233,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 15.461,
+            "median": 10.896,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 16.764,
+            "median": 9.443,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 17.153,
+            "median": 16.273,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 12.697,
+            "median": 11.534,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 1.289,
+            "median": 1.003,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 1.674,
+            "median": 1.674,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 46.154,
+            "median": 50.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 26,
+            "n_div": 0
+          }
+        },
+        "oareg_neural_nrr": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 40.989,
+            "median": 15.233,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 29.299,
+            "median": 18.181,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 19.08,
+            "median": 12.153,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 25.786,
+            "median": 26.905,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 12.384,
+            "median": 10.549,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 15.819,
+            "median": 10.616,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 10.569,
+            "median": 10.569,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 46.154,
+            "median": 50.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          }
+        },
+        "cam_centric_rigid_track": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 228.185,
+            "median": 66.764,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 63.559,
+            "median": 27.299,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 76.291,
+            "median": 19.868,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 39.427,
+            "median": 37.871,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 34.805,
+            "median": 31.229,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 53.846,
+            "median": 50.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          }
+        }
+      },
+      "by_split_and_track_full": {
+        "dev": {
+          "TrackA_Counterfactual": {
+            "count": 3,
+            "cam_ate_mm": {
+              "mean": 1.905,
+              "median": 0.624,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 1.736,
+              "median": 2.312,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 3.425,
+              "median": 2.655,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 0.315,
+              "median": 0.423,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 0.592,
+              "median": 0.489,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 2,
+              "n_div": 0
+            },
+            "router_acc_pct": {
+              "mean": 100.0,
+              "median": 100.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 5.667,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            }
+          },
+          "TrackA_General_AR": {
+            "count": 4,
+            "cam_ate_mm": {
+              "mean": 48.688,
+              "median": 4.115,
+              "n": 4,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 13.882,
+              "median": 2.355,
+              "n": 4,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 21.423,
+              "median": 8.57,
+              "n": 4,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 2.549,
+              "median": 0.421,
+              "n": 4,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 3.832,
+              "median": 1.484,
+              "n": 4,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 4,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": null,
+            "router_acc_pct": {
+              "mean": 99.265,
+              "median": 100.0,
+              "n": 4,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 4,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 4,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 16.75,
+              "median": 17.0,
+              "n": 4,
+              "n_div": 0
+            }
+          },
+          "TrackB_Surgical_AR": {
+            "count": 3,
+            "cam_ate_mm": {
+              "mean": 5.225,
+              "median": 3.766,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 10.339,
+              "median": 6.152,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 2.943,
+              "median": 2.131,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 23.002,
+              "median": 10.239,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 4.63,
+              "median": 3.448,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": null,
+            "router_acc_pct": {
+              "mean": 100.0,
+              "median": 100.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 17.0,
+              "median": 17.0,
+              "n": 3,
+              "n_div": 0
+            }
+          },
+          "TrackC_Medical_LargeDeform": {
+            "count": 6,
+            "cam_ate_mm": {
+              "mean": 6.471,
+              "median": 3.77,
+              "n": 6,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 6.118,
+              "median": 6.886,
+              "n": 6,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 5.668,
+              "median": 5.722,
+              "n": 6,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 11.516,
+              "median": 11.927,
+              "n": 6,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 8.726,
+              "median": 8.903,
+              "n": 6,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 0.037,
+              "median": 0.0,
+              "n": 6,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": null,
+            "router_acc_pct": {
+              "mean": 97.059,
+              "median": 100.0,
+              "n": 6,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 6,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 1.0,
+              "median": 0.0,
+              "n": 6,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 17.0,
+              "median": 17.0,
+              "n": 6,
+              "n_div": 0
+            }
+          }
+        },
+        "test_holdout": {
+          "TrackA_Counterfactual": {
+            "count": 3,
+            "cam_ate_mm": {
+              "mean": 1.476,
+              "median": 0.989,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 1.587,
+              "median": 1.062,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 5.107,
+              "median": 4.264,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 0.257,
+              "median": 0.202,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 0.808,
+              "median": 0.706,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": {
+              "mean": 1.435,
+              "median": 1.435,
+              "n": 2,
+              "n_div": 0
+            },
+            "router_acc_pct": {
+              "mean": 87.255,
+              "median": 94.118,
+              "n": 3,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 10.0,
+              "median": 11.0,
+              "n": 3,
+              "n_div": 0
+            }
+          },
+          "TrackA_General_AR": {
+            "count": 8,
+            "cam_ate_mm": {
+              "mean": 52.419,
+              "median": 3.952,
+              "n": 8,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 13.648,
+              "median": 4.253,
+              "n": 8,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 14.388,
+              "median": 9.097,
+              "n": 8,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 2.451,
+              "median": 0.666,
+              "n": 8,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 2.48,
+              "median": 1.505,
+              "n": 8,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 0.107,
+              "median": 0.0,
+              "n": 8,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": null,
+            "router_acc_pct": {
+              "mean": 88.235,
+              "median": 88.235,
+              "n": 8,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.735,
+              "median": 0.0,
+              "n": 8,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 0.125,
+              "median": 0.0,
+              "n": 8,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 14.125,
+              "median": 14.0,
+              "n": 8,
+              "n_div": 0
+            }
+          },
+          "TrackB_Surgical_AR": {
+            "count": 6,
+            "cam_ate_mm": {
+              "mean": 15.153,
+              "median": 4.151,
+              "n": 6,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 9.809,
+              "median": 11.121,
+              "n": 6,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 8.486,
+              "median": 7.999,
+              "n": 6,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 22.454,
+              "median": 23.614,
+              "n": 6,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 15.563,
+              "median": 14.805,
+              "n": 6,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 0.2,
+              "median": 0.0,
+              "n": 6,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": null,
+            "router_acc_pct": {
+              "mean": 96.569,
+              "median": 100.0,
+              "n": 6,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 8.824,
+              "median": 0.0,
+              "n": 6,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 0.667,
+              "median": 0.0,
+              "n": 6,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 16.5,
+              "median": 17.0,
+              "n": 6,
+              "n_div": 0
+            }
+          },
+          "TrackC_Medical_LargeDeform": {
+            "count": 9,
+            "cam_ate_mm": {
+              "mean": 14.029,
+              "median": 5.438,
+              "n": 9,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 10.172,
+              "median": 12.351,
+              "n": 9,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 5.53,
+              "median": 4.177,
+              "n": 9,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 25.094,
+              "median": 27.607,
+              "n": 9,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 10.03,
+              "median": 7.766,
+              "n": 9,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 0.2,
+              "median": 0.0,
+              "n": 9,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": null,
+            "router_acc_pct": {
+              "mean": 94.444,
+              "median": 94.118,
+              "n": 9,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 6.536,
+              "median": 0.0,
+              "n": 9,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 1.444,
+              "median": 0.0,
+              "n": 9,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 16.556,
+              "median": 17.0,
+              "n": 9,
+              "n_div": 0
+            }
+          }
+        }
+      }
+    },
+    "v2_noisy": {
+      "all": {
+        "egofreereg_full": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 20.91,
+            "median": 6.842,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 10.498,
+            "median": 6.646,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 9.691,
+            "median": 5.724,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 13.597,
+            "median": 10.805,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 7.147,
+            "median": 6.007,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 2.015,
+            "median": 1.915,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 1.867,
+            "median": 1.797,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 50.56,
+            "median": 52.941,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.14,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 15.143,
+            "median": 16.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 42,
+            "n_div": 0
+          }
+        },
+        "stage1_plus_spare": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 20.91,
+            "median": 6.842,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 27.889,
+            "median": 18.502,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 20.481,
+            "median": 12.756,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 20.27,
+            "median": 14.932,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 12.241,
+            "median": 10.794,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 6.122,
+            "median": 5.195,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 14.201,
+            "median": 9.196,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 45.238,
+            "median": 50.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.14,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          }
+        },
+        "spare_tpami25": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 42.401,
+            "median": 16.955,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 31.272,
+            "median": 18.702,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 28.123,
+            "median": 13.736,
+            "n": 41,
+            "n_div": 1
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 23.798,
+            "median": 16.393,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 14.821,
+            "median": 14.241,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 5.487,
+            "median": 5.395,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 10.854,
+            "median": 9.531,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 45.238,
+            "median": 50.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          }
+        },
+        "naive_vo_icp_polyrigid": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 42.401,
+            "median": 16.955,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 16.447,
+            "median": 10.671,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 15.602,
+            "median": 8.541,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 15.847,
+            "median": 13.823,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 10.867,
+            "median": 10.281,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 2.067,
+            "median": 1.832,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 1.909,
+            "median": 1.744,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 45.238,
+            "median": 50.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 42,
+            "n_div": 0
+          }
+        },
+        "oareg_neural_nrr": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 42.401,
+            "median": 16.955,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 31.189,
+            "median": 16.434,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 18.9,
+            "median": 11.816,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 25.618,
+            "median": 19.394,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 12.698,
+            "median": 8.194,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 14.725,
+            "median": 9.77,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 8.205,
+            "median": 7.689,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 45.238,
+            "median": 50.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          }
+        },
+        "cam_centric_rigid_track": {
+          "count": 42,
+          "cam_ate_mm": {
+            "mean": 228.232,
+            "median": 73.89,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 62.943,
+            "median": 27.045,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 77.381,
+            "median": 19.432,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 35.219,
+            "median": 37.825,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 33.542,
+            "median": 28.469,
+            "n": 42,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 4,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 54.762,
+            "median": 50.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 42,
+            "n_div": 0
+          }
+        }
+      },
+      "dev": {
+        "egofreereg_full": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 21.076,
+            "median": 7.407,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 11.126,
+            "median": 6.261,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 10.612,
+            "median": 6.27,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 11.536,
+            "median": 8.607,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 5.863,
+            "median": 5.017,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 2.228,
+            "median": 2.16,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 1.591,
+            "median": 1.591,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 46.14,
+            "median": 52.941,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 16.062,
+            "median": 16.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 16,
+            "n_div": 0
+          }
+        },
+        "stage1_plus_spare": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 21.076,
+            "median": 7.407,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 25.186,
+            "median": 9.695,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 15.497,
+            "median": 9.284,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 12.06,
+            "median": 13.093,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 9.964,
+            "median": 8.666,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 3.775,
+            "median": 4.708,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 43.75,
+            "median": 50.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          }
+        },
+        "spare_tpami25": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 39.643,
+            "median": 17.568,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 28.748,
+            "median": 11.497,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 18.332,
+            "median": 9.799,
+            "n": 15,
+            "n_div": 1
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 14.342,
+            "median": 15.911,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 10.437,
+            "median": 10.027,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 3.873,
+            "median": 4.603,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 43.75,
+            "median": 50.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          }
+        },
+        "naive_vo_icp_polyrigid": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 39.643,
+            "median": 17.568,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 16.974,
+            "median": 10.273,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 14.813,
+            "median": 7.201,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 14.571,
+            "median": 13.077,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 7.427,
+            "median": 7.297,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 2.412,
+            "median": 2.429,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 1.622,
+            "median": 1.622,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 43.75,
+            "median": 50.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 16,
+            "n_div": 0
+          }
+        },
+        "oareg_neural_nrr": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 39.643,
+            "median": 17.568,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 29.439,
+            "median": 12.943,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 17.282,
+            "median": 11.28,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 15.353,
+            "median": 17.885,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 9.392,
+            "median": 7.485,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 12.099,
+            "median": 6.946,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 2.946,
+            "median": 2.946,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 43.75,
+            "median": 50.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          }
+        },
+        "cam_centric_rigid_track": {
+          "count": 16,
+          "cam_ate_mm": {
+            "mean": 228.31,
+            "median": 79.059,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 63.482,
+            "median": 30.884,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 79.514,
+            "median": 20.177,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 34.247,
+            "median": 35.246,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 31.732,
+            "median": 27.847,
+            "n": 16,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 56.25,
+            "median": 50.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16,
+            "n_div": 0
+          }
+        }
+      },
+      "test_holdout": {
+        "egofreereg_full": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 20.808,
+            "median": 6.309,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 10.111,
+            "median": 7.179,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 9.124,
+            "median": 5.643,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 14.865,
+            "median": 13.354,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 7.937,
+            "median": 6.439,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 1.885,
+            "median": 1.769,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 2.143,
+            "median": 2.143,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 53.281,
+            "median": 54.412,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.226,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 14.577,
+            "median": 15.5,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 26,
+            "n_div": 0
+          }
+        },
+        "stage1_plus_spare": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 20.808,
+            "median": 6.309,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 29.552,
+            "median": 20.407,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 23.548,
+            "median": 14.813,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 25.322,
+            "median": 23.701,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 13.643,
+            "median": 12.381,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 7.566,
+            "median": 5.535,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 28.403,
+            "median": 28.403,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 46.154,
+            "median": 50.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.226,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          }
+        },
+        "spare_tpami25": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 44.099,
+            "median": 15.783,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 32.825,
+            "median": 21.109,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 33.771,
+            "median": 16.594,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 29.618,
+            "median": 27.886,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 17.519,
+            "median": 15.126,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 6.481,
+            "median": 5.666,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 21.707,
+            "median": 21.707,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 46.154,
+            "median": 50.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          }
+        },
+        "naive_vo_icp_polyrigid": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 44.099,
+            "median": 15.783,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 16.123,
+            "median": 10.878,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 16.088,
+            "median": 9.185,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 16.632,
+            "median": 16.504,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 12.983,
+            "median": 11.554,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 1.854,
+            "median": 1.633,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 2.196,
+            "median": 2.196,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 46.154,
+            "median": 50.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 17.0,
+            "median": 17.0,
+            "n": 26,
+            "n_div": 0
+          }
+        },
+        "oareg_neural_nrr": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 44.099,
+            "median": 15.783,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 32.266,
+            "median": 21.576,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 19.895,
+            "median": 13.114,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 31.935,
+            "median": 24.346,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 14.732,
+            "median": 11.107,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 16.34,
+            "median": 11.448,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 13.464,
+            "median": 13.464,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 46.154,
+            "median": 50.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          }
+        },
+        "cam_centric_rigid_track": {
+          "count": 26,
+          "cam_ate_mm": {
+            "mean": 228.185,
+            "median": 66.764,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_world_add_mm": {
+            "mean": 62.612,
+            "median": 26.393,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_epe_all_mm": {
+            "mean": 76.068,
+            "median": 19.138,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_freeview_overlay_px": {
+            "mean": 35.817,
+            "median": 37.899,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_freeview_overlay_px": {
+            "mean": 34.655,
+            "median": 30.2,
+            "n": 26,
+            "n_div": 0
+          },
+          "rig_spurious_deform_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "def_spurious_static_mm": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 2,
+            "n_div": 0
+          },
+          "router_acc_pct": {
+            "mean": 53.846,
+            "median": 50.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "fisher_gate_pct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_rig": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          },
+          "branch_b_def": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 26,
+            "n_div": 0
+          }
+        }
+      },
+      "by_split_and_track_full": {
+        "dev": {
+          "TrackA_Counterfactual": {
+            "count": 3,
+            "cam_ate_mm": {
+              "mean": 4.886,
+              "median": 2.211,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 4.003,
+              "median": 4.628,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 5.01,
+              "median": 5.002,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 0.7,
+              "median": 0.847,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 0.834,
+              "median": 0.837,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 2.495,
+              "median": 2.659,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": {
+              "mean": 1.591,
+              "median": 1.591,
+              "n": 2,
+              "n_div": 0
+            },
+            "router_acc_pct": {
+              "mean": 16.667,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 17.0,
+              "median": 17.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 17.0,
+              "median": 17.0,
+              "n": 3,
+              "n_div": 0
+            }
+          },
+          "TrackA_General_AR": {
+            "count": 4,
+            "cam_ate_mm": {
+              "mean": 58.159,
+              "median": 10.843,
+              "n": 4,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 20.378,
+              "median": 6.29,
+              "n": 4,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 27.131,
+              "median": 10.255,
+              "n": 4,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 3.984,
+              "median": 1.086,
+              "n": 4,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 4.916,
+              "median": 1.795,
+              "n": 4,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 2.694,
+              "median": 2.485,
+              "n": 4,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": null,
+            "router_acc_pct": {
+              "mean": 50.0,
+              "median": 50.0,
+              "n": 4,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 4,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 17.0,
+              "median": 17.0,
+              "n": 4,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 17.0,
+              "median": 17.0,
+              "n": 4,
+              "n_div": 0
+            }
+          },
+          "TrackB_Surgical_AR": {
+            "count": 3,
+            "cam_ate_mm": {
+              "mean": 9.228,
+              "median": 8.266,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 11.805,
+              "median": 6.473,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 3.54,
+              "median": 2.544,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 25.406,
+              "median": 10.944,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 5.633,
+              "median": 4.082,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 1.854,
+              "median": 1.905,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": null,
+            "router_acc_pct": {
+              "mean": 54.902,
+              "median": 55.882,
+              "n": 3,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 14.667,
+              "median": 15.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 17.0,
+              "median": 17.0,
+              "n": 3,
+              "n_div": 0
+            }
+          },
+          "TrackC_Medical_LargeDeform": {
+            "count": 6,
+            "cam_ate_mm": {
+              "mean": 10.372,
+              "median": 7.059,
+              "n": 6,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 8.181,
+              "median": 8.423,
+              "n": 6,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 5.938,
+              "median": 6.055,
+              "n": 6,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 15.053,
+              "median": 14.509,
+              "n": 6,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 9.123,
+              "median": 9.309,
+              "n": 6,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 1.97,
+              "median": 1.763,
+              "n": 6,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": null,
+            "router_acc_pct": {
+              "mean": 53.922,
+              "median": 52.941,
+              "n": 6,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 6,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 15.667,
+              "median": 16.0,
+              "n": 6,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 17.0,
+              "median": 17.0,
+              "n": 6,
+              "n_div": 0
+            }
+          }
+        },
+        "test_holdout": {
+          "TrackA_Counterfactual": {
+            "count": 3,
+            "cam_ate_mm": {
+              "mean": 2.868,
+              "median": 2.612,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 4.258,
+              "median": 4.571,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 6.824,
+              "median": 5.748,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 0.735,
+              "median": 0.851,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 1.125,
+              "median": 0.998,
+              "n": 3,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 2.043,
+              "median": 1.544,
+              "n": 3,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": {
+              "mean": 2.143,
+              "median": 2.143,
+              "n": 2,
+              "n_div": 0
+            },
+            "router_acc_pct": {
+              "mean": 16.667,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 17.0,
+              "median": 17.0,
+              "n": 3,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 17.0,
+              "median": 17.0,
+              "n": 3,
+              "n_div": 0
+            }
+          },
+          "TrackA_General_AR": {
+            "count": 8,
+            "cam_ate_mm": {
+              "mean": 36.675,
+              "median": 5.83,
+              "n": 8,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 12.173,
+              "median": 6.928,
+              "n": 8,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 14.697,
+              "median": 11.741,
+              "n": 8,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 2.156,
+              "median": 1.164,
+              "n": 8,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 2.705,
+              "median": 1.94,
+              "n": 8,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 1.948,
+              "median": 1.96,
+              "n": 8,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": null,
+            "router_acc_pct": {
+              "mean": 51.838,
+              "median": 50.0,
+              "n": 8,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.735,
+              "median": 0.0,
+              "n": 8,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 16.375,
+              "median": 17.0,
+              "n": 8,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 17.0,
+              "median": 17.0,
+              "n": 8,
+              "n_div": 0
+            }
+          },
+          "TrackB_Surgical_AR": {
+            "count": 6,
+            "cam_ate_mm": {
+              "mean": 16.792,
+              "median": 7.148,
+              "n": 6,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 10.181,
+              "median": 11.361,
+              "n": 6,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 7.786,
+              "median": 7.818,
+              "n": 6,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 22.936,
+              "median": 24.942,
+              "n": 6,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 14.276,
+              "median": 14.699,
+              "n": 6,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 1.571,
+              "median": 1.468,
+              "n": 6,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": null,
+            "router_acc_pct": {
+              "mean": 62.745,
+              "median": 64.706,
+              "n": 6,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 6,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 12.667,
+              "median": 12.0,
+              "n": 6,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 17.0,
+              "median": 17.0,
+              "n": 6,
+              "n_div": 0
+            }
+          },
+          "TrackC_Medical_LargeDeform": {
+            "count": 9,
+            "cam_ate_mm": {
+              "mean": 15.361,
+              "median": 8.189,
+              "n": 9,
+              "n_div": 0
+            },
+            "rig_world_add_mm": {
+              "mean": 10.183,
+              "median": 10.29,
+              "n": 9,
+              "n_div": 0
+            },
+            "def_epe_all_mm": {
+              "mean": 5.828,
+              "median": 4.963,
+              "n": 9,
+              "n_div": 0
+            },
+            "rig_freeview_overlay_px": {
+              "mean": 25.49,
+              "median": 24.403,
+              "n": 9,
+              "n_div": 0
+            },
+            "def_freeview_overlay_px": {
+              "mean": 10.631,
+              "median": 8.877,
+              "n": 9,
+              "n_div": 0
+            },
+            "rig_spurious_deform_mm": {
+              "mean": 1.985,
+              "median": 1.872,
+              "n": 9,
+              "n_div": 0
+            },
+            "def_spurious_static_mm": null,
+            "router_acc_pct": {
+              "mean": 60.458,
+              "median": 61.765,
+              "n": 9,
+              "n_div": 0
+            },
+            "fisher_gate_pct": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 9,
+              "n_div": 0
+            },
+            "branch_b_rig": {
+              "mean": 13.444,
+              "median": 13.0,
+              "n": 9,
+              "n_div": 0
+            },
+            "branch_b_def": {
+              "mean": 17.0,
+              "median": 17.0,
+              "n": 9,
+              "n_div": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}
