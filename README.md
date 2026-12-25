@@ -15,7 +15,36 @@ The currently adopted public configuration is **`egofreereg_v7`** (`config_hash:
 
 ## Key Results (`egofreereg_v7`)
 
-### Retrospective `test_holdout` (n = 26, Frozen Local CPU)
+### Same-Machine Remote A100 `test_holdout` Comparisons (n = 26)
+
+Logged in `outputs/real_world_eval/remote_holdout_sota_v7_summary.json` and `sota_holdout_{clean,mid}_{cpd,spare,gpu,ego}.jsonl` (official `OAReg` via `extended_sota.py` with `n_steps=80`, `max_pts=1024`; mean over sequences, median in parentheses; lower is better except `Rtr`). Pipelines sharing `stage1_v4` (`stage1v4_plus_*`, `egofreereg_s1s2s3v4`, `egofreereg_v6_s3only`, `egofreereg_v7`) report identical camera `ATE` by construction. `‡` indicates `stage1v4_plus_spare` reports `0.00 mm` rigid warp on all 11 Track-A and twin sequences (`<= 2.55e-13 mm`, consistent with rigid pre-alignment fallback or zero non-rigid warp; per-frame exit codes were not logged) and `3.90–21.81 mm` on Track-B/C.
+
+| Noise | Method | ATE (mm) | Rigid ADD (mm) | Deform. EPE (mm) | Spur (n) | Rtr (%) | Ratio vs. `v7` (ADD / EPE) | s/seq |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| clean | `stage1v4_plus_cpd` | 15.98 | 25.97 (23.43) | 23.35 (18.65) | 17.57 (26) | 46.2 | 4.60x (26/26) / 4.07x (25/26) | 5.3 |
+| clean | `stage1v4_plus_ndp` | 15.98 | 18.08 (12.39) | 8.31 (6.65) | 1.31 (26) | 46.2 | 2.79x (26/26) / 1.35x (21/26) | 107.2 |
+| clean | `stage1v4_plus_spare`‡ | 15.98 | 29.82 (22.38) | 13.08 (9.84) | 8.83 (15) | 46.2 | 4.00x (24/26) / 2.10x (24/26) | 25.2 |
+| clean | `oareg_official_plainvo` | 40.99 | 28.45 (18.33) | 28.83 (17.23) | 12.68 (26) | 46.2 | 4.33x (25/26) / 3.72x (24/26) | 43.9 |
+| clean | `stage1v4_plus_oareg_official` | 15.98 | 22.95 (18.95) | 15.04 (14.09) | 12.54 (26) | 46.2 | 3.87x (25/26) / 2.65x (25/26) | 64.6 |
+| clean | `egofreereg_full` (v2) | 24.65 | 10.17 (7.75) | 8.89 (4.81) | 0.15 (7) | 92.2 | 1.18x (19/26) / 1.34x (18/26) | 17.6 |
+| clean | `egofreereg_s1s2s3v4` | 15.98 | 9.05 (6.56) | 7.74 (5.28) | 0.48 (11) | 89.5 | 1.02x (9/26) / 1.27x (11/26) | 27.8 |
+| clean | `egofreereg_v6_s3only` (prior) | 15.98 | 8.81 (6.98) | **6.93 (4.36)** | 0.032 (2) | 97.5 | 1.01x (1/26) / 1.00x (0/26) | 27.8 |
+| clean | **`egofreereg_v7`** | **15.98** | **8.76 (6.98)** | **6.93 (4.36)** | **0.003 (1)** | **98.9** | 1.00 (ref) | 44.8 |
+| mid | `stage1v4_plus_cpd` | 18.41 | 58.52 (25.83) | 56.69 (19.99) | 39.51 (26) | 46.2 | 5.75x (26/26) / 5.95x (26/26) | 5.4 |
+| mid | `stage1v4_plus_ndp` | 18.41 | 19.93 (13.08) | 11.83 (8.51) | 1.38 (26) | 46.2 | 2.39x (26/26) / 1.43x (25/26) | 42.2 |
+| mid | `stage1v4_plus_spare`‡ | 18.41 | 29.37 (19.33) | 25.48 (16.80) | 6.91 (15) | 46.2 | 3.08x (24/26) / 3.18x (26/26) | 25.4 |
+| mid | `oareg_official_plainvo` | 44.10 | 26.66 (23.01) | 31.02 (19.77) | 12.39 (26) | 46.2 | 3.37x (26/26) / 3.90x (25/26) | 30.2 |
+| mid | `stage1v4_plus_oareg_official` | 18.41 | 23.93 (22.01) | 21.02 (17.17) | 12.49 (26) | 46.2 | 3.14x (26/26) / 3.09x (26/26) | 36.0 |
+| mid | `egofreereg_full` (v2) | 20.93 | 10.19 (7.18) | 9.16 (5.64) | 1.88 (26) | 53.1 | 1.24x (18/26) / 1.33x (16/26) | 25.2 |
+| mid | `egofreereg_s1s2s3v4` | 18.41 | 9.82 (6.51) | 9.49 (6.46) | 0.43 (11) | 81.8 | 1.05x (7/26) / 1.34x (22/26) | 28.6 |
+| mid | `egofreereg_v6_s3only` (prior) | 18.41 | **9.35 (6.94)** | **7.53 (5.14)** | 0.174 (4) | 86.4 | 0.99x (2/26) / 1.00x (0/26) | 27.8 |
+| mid | **`egofreereg_v7`** | **18.41** | 9.42 (**6.94**) | **7.53 (5.14)** | **0.081 (3)** | **90.2** | 1.00 (ref) | 49.1 |
+
+- All external baseline geometric-mean error ratios satisfy two-sided paired Wilcoxon `p < .001` except `stage1v4_plus_ndp` clean EPE (`p = 0.007`). Witness-view overlay errors (`Wit. R / D`) for `egofreereg_v7` are `11.59 / 6.52 px` (`clean`) and `11.99 / 6.38 px` (`mid`), with `0.47` and `0.46 FPS` respectively (run times reflect fluctuating concurrent load on the shared A100 host).
+- **Per-track comparison vs. `stage1v4_plus_ndp`:** on `mid` `TrackB_Surgical_AR` (n = 6), `egofreereg_v7` outperforms `stage1v4_plus_ndp` on mean/median EPE (`4.41 (2.53)` vs. `5.29 (3.09) mm`), ADD (`9.28` vs. `15.81 mm`), `Spur` (`0.324` vs. `0.793 mm`), and `Rtr` (`89.7%` vs. `50.0%`). On `clean` `TrackB_Surgical_AR`, `v7` achieves lower median EPE (`2.09` vs. `2.79 mm`) and `Spur` (`0.000` vs. `0.679 mm`) with slightly higher mean EPE (`5.67` vs. `5.17 mm`). On `clean` `TrackC_Medical_LargeDeform` (n = 9), mean EPE is comparable (`5.92` vs. `5.89 mm`) with lower median (`4.30` vs. `4.64 mm`); on `mid`, `v7` leads on both (`6.12 (4.89)` vs. `6.74 (5.30) mm`).
+- Remote A100 and local CPU shard runs show minor cross-platform numerical differences (e.g., `clean` `egofreereg_v7` ADD `8.76` vs. `8.58 mm`, EPE `6.93` vs. `7.60 mm`), so all paired comparisons are computed strictly within the same machine and batch.
+
+### Retrospective `test_holdout` Four-Noise Ladder (n = 26, Frozen Local CPU)
 
 Logged in `outputs/splits_v3/holdout_v7_confirm_summary.json` and `holdout_v6_confirm_summary.json` (mean over sequences, median in parentheses; lower is better except `Rtr`).
 
@@ -102,12 +131,12 @@ Mean per-regime errors (`egofreereg_full` -> `egofreereg_v7` for `stress_v3`, `v
 Logged in `outputs/real_world_eval/{c3vd_real_v4,extended_real_sem_v4,bonn_rx_check_local,real_sem_pnp_local}.json` (camera-tracking only; no 3D deformable ground truth exists on these streams):
 
 - **C3VD (3 sequences, strides 1/2/3).** `stage1_v4` yields mean ATE `0.34 / 0.71 / 0.76 mm` (vs. `plain_vo` `0.45 / 0.72 / 1.72 mm`) and reduces median Mahalanobis residuals vs. `stage1_full` from `15.26 -> 2.37` (`s=1`), `26.46 -> 4.06` (`s=2`), and `24.58 -> 2.77` (`s=3`).
-- **6 dynamic RGB-D segments (`tum_walking_xyz`, `tum_walking_rpy`, `bonn_balloon`).** With `semantic_comb` masks vs. unmasked `plain_vo`, `stage1_v4` lowers mean ATE `180.63 -> 70.20 mm`, mean SE(3) ATE `62.22 -> 26.25 mm`, mean held-out reprojection `14.50 -> 13.43 px`, and mean median Mahalanobis residual `325.70 -> 16.98` (`stage1_full` `semantic_comb`: `305.96`). Against local `sift_pnp` (`semantic_comb`, raw ATE), `stage1_v4` is lower on 3/4 non-`xyz` segments (`rpy_seg1` `26.03 vs. 32.16`, `rpy_seg2` `19.08 vs. 24.74`, `bonn_seg2` `129.54 vs. 203.34`; `bonn_seg1` `124.57 vs. 92.18`).
+- **6 dynamic RGB-D segments (`tum_walking_xyz`, `tum_walking_rpy`, `bonn_balloon`).** With `semantic_comb` masks vs. unmasked `plain_vo`, `stage1_v4` lowers mean ATE `180.63 -> 70.20 mm`, mean SE(3) ATE `62.22 -> 26.25 mm`, mean held-out reprojection `14.50 -> 13.43 px`, and mean median Mahalanobis residual `325.70 -> 16.98` (median across the 6 segments: `87.32 -> 4.26` vs. `stage1_full` `semantic_comb`; mean `305.96`). Because the observability gate fired on `0.0%` of frames and all frame transitions succeeded via optical flow without wide-baseline recovery on these C3VD and dynamic RGB-D sequences, `stage1_full` and `stage1_v4` yield identical trajectories (save `0.01 mm/°/px` rounding differences on C3VD `trans_t2_a`), and the gain appears in covariance calibration. Against local `sift_pnp` (`semantic_comb`, raw ATE), `stage1_v4` is lower on 3/4 non-`xyz` segments (`rpy_seg1` `26.03 vs. 32.16`, `rpy_seg2` `19.08 vs. 24.74`, `bonn_seg2` `129.54 vs. 203.34`; `bonn_seg1` `124.57 vs. 92.18`).
 - **Bonn `balloon` out-of-sample `R_x` alignment.** Using a rigid frame alignment fitted on frames `300–430` and evaluated on disjoint segments, `stage1_v4` drops `seg1` ATE `124.64 -> 23.41 mm` (ARE `0.53°`; `plain_vo` `72.82 mm`) and `seg2` ATE `129.34 -> 85.54 mm` (ARE `0.55°`; `plain_vo` `98.28 mm`).
 
 ## Archived v2 Reference Numbers (Full 42 Sequences)
 
-Preserved from `outputs/benchmark_suite_v2/` (mean, median in parentheses; `†` excludes finite SPARE divergences `>=1000 mm` on non-watertight `simple_muscle`).
+Preserved from `outputs/benchmark_suite_v2/` (mean, median in parentheses; `†` excludes finite SPARE divergences `>=1000 mm` on non-watertight `simple_muscle`). Pipelines sharing a front-end have identical camera `ATE` by construction (`PlainVO-Poly`, `CPD`, `NDP`, and `SPARE` share unmasked odometry; `Stage 1+SPARE` shares `EgoFreeReg`'s poses); on Track-A and the counterfactual twins, `SPARE` reports `0.00 mm` rigid warp (consistent with rigid pre-alignment fallback or zero non-rigid warp; per-frame exit codes were not logged).
 
 | Track | Metric | CamFrame-Rigid | PlainVO-Poly | CPD | NDP | SPARE | Stage 1+SPARE | EgoFreeReg (v2) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -123,11 +152,11 @@ Preserved from `outputs/benchmark_suite_v2/` (mean, median in parentheses; `†`
 
 ## Known Limitations
 
-- On `test_holdout`, external baselines are still from the archived v2 batch (same-machine official SOTA runs cover `dev` `clean`/`mid` only); recent 3D trackers/estimators such as FoundationPose and MegaSaM are not yet evaluated.
+- Same-machine external baselines on `test_holdout` and `dev` cover `clean` and `mid` sensing; the `low`/`high` `test_holdout` noise levels compare internal EgoFreeReg configurations only. Recent 3D trackers/estimators such as FoundationPose and MegaSaM are not yet evaluated.
 - Real-world videos lack 3D deformable object ground truth, so real-sensor validation covers camera tracking, reprojection, and covariance calibration only.
 - Multi-frame field-of-view exits of slender shafts combined with heavy sensing noise (e.g., `c3vd_sigmoid_t2_a` L2 at high noise) can still cause single-frame routing excursions, and planar low-texture degeneration still exhibits substantial drift (`Stress_Degenerate_Plane` ATE `125–127 mm`).
-- `egofreereg_v7` slightly raises clean EPE on non-`4dct_P113_deep` Track-C holdout sequences (`7.15 -> 8.59 mm`) and shows a mean-EPE gap vs. `stage1v4_plus_ndp` on `mid` `TrackB_Surgical_AR` (`4.37` vs. `2.07 mm`).
-- Monocular Depth Anything V2 inputs remain uncalibrated (v2 Track-A/B/C ADD `219/57.7/64.3 mm`), and prototype CPU throughput is ~`0.40–0.63 FPS` on the loaded remote A100 host (`dev`, `mid`/`clean`) and ~`0.44–0.49 FPS` on local CPU shards (`test_holdout`).
+- `egofreereg_v7` slightly raises clean EPE on non-`4dct_P113_deep` Track-C holdout sequences (`7.15 -> 8.59 mm`). While `v7` outperforms `stage1v4_plus_ndp` on `mid` `TrackB_Surgical_AR` in `test_holdout` (n = 6: `4.41` vs. `5.29 mm` mean EPE), the smaller `dev` split (n = 3) shows a mean-EPE gap (`4.37` vs. `2.07 mm`, driven by `4dct_P107` L3).
+- Monocular Depth Anything V2 inputs remain uncalibrated (v2 Track-A/B/C ADD `219/57.7/64.3 mm`), and prototype CPU throughput is ~`0.46–0.47 FPS` on the shared remote A100 host (`test_holdout`, `mid`/`clean`), ~`0.40–0.63 FPS` on `dev`, and ~`0.44–0.49 FPS` on local CPU shards (`test_holdout`).
 
 ## Repository Layout
 
@@ -150,6 +179,7 @@ scripts/
   run_real_world_validation.py  Stage 1 validation on TUM RGB-D and C3VD
   eval_real_v4_local.py         local Stage 1-v4 validation on TUM (xyz, rpy) and Bonn balloon
   run_remote_c3vd_sota_v4.py    remote A100 C3VD v4, semantic TUM/Bonn, and dev SOTA evaluation
+  run_remote_holdout_sota.py    remote A100 same-machine test_holdout SOTA evaluation (clean/mid)
   run_extended_datasets.py      availability probe and loader helper for extended real datasets
   export_qualitative.py, merge_qualitative_results.py, audit_simulator.py,
   check_mesh_density.py, check_mesh_discretization.py, check_polyrigid_capacity.py,
@@ -157,7 +187,7 @@ scripts/
   launch_local.py, launch_job.sh, launch_shards.sh, launch_v2_benchmark.sh,
   stop_one.sh, stop_jobs.sh     local/server shard launch and stop helpers
 outputs/      JSON/JSONL evaluation logs only: splits_v3/ (locks, dev/stress/probe/holdout runs),
-              real_world_eval/ (C3VD v4, TUM/Bonn, dev SOTA clean/mid), benchmark_suite_v3_{clean,noisy},
+              real_world_eval/ (C3VD v4, TUM/Bonn, dev and test_holdout SOTA clean/mid), benchmark_suite_v3_{clean,noisy},
               v3_local_ablation, legacy benchmark_suite_v2/noisy_v2/mono/timing, deformation_sweep,
               audit/simulator_self_audit.json, mesh_density_check.json, mesh_discretization.json,
               polyrigid_capacity.json
@@ -180,9 +210,12 @@ python scripts/run_benchmark_suite.py \
   --split test_holdout --sensor_noise mid \
   --methods egofreereg_v7 --out_dir outputs/splits_v3/repro_holdout_mid
 
-# Local real-world Stage 1-v4 validation and remote dev SOTA benchmark
+# Local real-world Stage 1-v4 validation and remote same-machine SOTA benchmarks
 python scripts/eval_real_v4_local.py
 python scripts/run_remote_c3vd_sota_v4.py --part sota_dev --noise mid
+python scripts/run_remote_holdout_sota.py --noise mid \
+  --methods stage1v4_plus_cpd,stage1v4_plus_ndp,stage1v4_plus_spare,oareg_official_plainvo,stage1v4_plus_oareg_official,egofreereg_v7 \
+  --out_name sota_holdout_mid_repro.jsonl
 ```
 
 ## External Baselines & Dataset Paths
@@ -192,7 +225,7 @@ Published external baselines are invoked via `egofreereg/methods/external_sota.p
 ## Authors & Contact
 
 - **Ranyang Li** (Corresponding author, `lry@haut.edu.cn`) — School of Artificial Intelligence and Big Data, Henan University of Technology, Zhengzhou 450001, China
-- **Nan Wei** — Henan Provincial People's Hospital, People's Hospital of Zhengzhou University, Zhengzhou 450003, China
+- **Nan Wei** — Department of Respiratory Medicine, Henan Provincial People's Hospital, Zhengzhou 450003, China
 - **Zhipeng Lin** — State Key Laboratory of Virtual Reality Technology and Systems, Beihang University, Beijing 100191, China
 - **Wufeng Liu** — School of Artificial Intelligence and Big Data, Henan University of Technology, Zhengzhou 450001, China
 - **Chao Fan** — School of Artificial Intelligence and Big Data, Henan University of Technology, Zhengzhou 450001, China
