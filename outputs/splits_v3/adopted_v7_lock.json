@@ -1,0 +1,1212 @@
+{
+  "adopted_at_utc": "2026-12-25T04:20:08.382551+00:00",
+  "adopted_method": "egofreereg_v7",
+  "config_hash": "c1efb9451581",
+  "supersedes": "egofreereg_v6_s3only (outputs/splits_v3/adopted_v6_s3only_lock.json)",
+  "git_head": "f63899d14bf2306f24483002a72edded8bb7fb35",
+  "benchmark_v2_md5": "42ed5e31a7222342d87e197f52e5daf1",
+  "disabled_flags_rationale": {
+    "s1_rec_guard": "Kept False (unchanged from v5/v5_bal/v6_s3only)."
+  },
+  "known_tradeoffs": {
+    "holdout_low_high_spur": "Vs. v6_s3only on test_holdout: clean (ADD 8.66->8.58, Spur 0.055(2)->0.044(1), Rtr 98.2->99.1%, bBr 0.31->0.04) and mid (ADD 9.20->9.19, Spur 0.224(4)->0.135(3), Rtr 86.9->88.7%, bBr 1.38->0.77) improve; low improves ADD (9.15->8.94), Rtr (92.8->94.8%), and bBr (1.54->0.85) with higher mean Spur (0.152(3)->0.208(4)); high matches ADD/Spur_n (11.71, 6) and zeros P113_deep L2 (bBr 6->0), but mean Spur (0.131->0.191), Rtr (80.9->80.0%), and bBr (0.92->1.23) regress on 4dct_P112 L2 and lungct_case002 L2.",
+    "dev_low_and_stress_clean": "1-frame bBr shift on dev_low 4dct_P107 L2 (ADD 5.88->5.31, Spur 0.000->0.847) and stress_clean organ_mild_0p4mm L2 (ADD 4.69->4.65, Spur 0.790->1.041, bBr 1->2)."
+  },
+  "enabled_key_flags": {
+    "s1_v4": [
+      "sift_recovery",
+      "pose_consensus",
+      "s1_true_fisher",
+      "s1_calibrated_cov",
+      "s1_strict_recovery",
+      "s1_reuse_flow"
+    ],
+    "s2": [
+      "s2_p2tri_soft",
+      "s2_v5_guard",
+      "s2_nullspace_align (diverse+tip, disc_floor_frac=0.0010)",
+      "s2_slender_guard",
+      "s2_slender_reacq (clip-streak PCA re-acq, relaxed jump/vel reset, plain q68 on pw_all)"
+    ],
+    "s3": [
+      "s3_v4_controls",
+      "s3_model_select",
+      "s3_surf_sample",
+      "s3_v5_guard",
+      "s3_adaptive_twosided"
+    ]
+  },
+  "config_hashes": {
+    "egofreereg_full": "86aecd9aa2dd",
+    "egofreereg_v3": "4a73fa9f52d8",
+    "egofreereg_s1s2s3v4": "8a9ff5c4b1fd",
+    "egofreereg_v5": "44dec1162a1f",
+    "egofreereg_v5_bal_s2only": "4216a4b1d9f7",
+    "egofreereg_v5_bal": "97f164d90e06",
+    "egofreereg_v6_s2only": "a915dab9fa5d",
+    "egofreereg_v6_s3only": "a877c17f1575",
+    "egofreereg_v6": "c246cba5a2d6",
+    "egofreereg_v7_s2only": "3ac01ed5d43a",
+    "egofreereg_v7": "c1efb9451581"
+  },
+  "prev_v6_lock_config_hashes": {
+    "egofreereg_full": "4bd651797444",
+    "egofreereg_v3": "a15227f86f39",
+    "egofreereg_s1s2s3v4": "c3fa50d20015",
+    "egofreereg_v5": "5a4ea7f7906a",
+    "egofreereg_v5_bal_s2only": "30eea5c4f716",
+    "egofreereg_v5_bal": "9c623052806e",
+    "egofreereg_v6_s2only": "2f3ad8042714",
+    "egofreereg_v6_s3only": "8c44dc75aed2",
+    "egofreereg_v6": "ac3732f5ac01"
+  },
+  "file_sha256_16": {
+    "configs/benchmark_splits_v3.json": "874060be9bea4918",
+    "egofreereg/eval/splits.py": "7c490b6041d0c6ae",
+    "egofreereg/eval/metrics.py": "cc7d211f36fd54b5",
+    "egofreereg/methods/pipeline.py": "4bc13001626d7379",
+    "egofreereg/methods/stage1_ego_decouple.py": "73679df8fbb428bc",
+    "egofreereg/methods/stage2_strain_router.py": "bda352ab21f4d3b6",
+    "egofreereg/methods/stage3_dual_reg.py": "6466b71e1846e17d",
+    "egofreereg/methods/extended_sota.py": "942528e8df54632c",
+    "egofreereg/methods/external_sota.py": "c8f1bcced37b7b23",
+    "scripts/run_benchmark_suite.py": "512b18f30f637823"
+  },
+  "benchmark_v2_verified_match_remote": true,
+  "preserved_snapshots": {
+    "v5_bal_blind": "outputs/splits_v3/holdout_blind_{clean,low,mid,high}",
+    "v6_confirm": "outputs/splits_v3/holdout_v6_confirm_{clean,low,mid,high}",
+    "v7_confirm": "outputs/splits_v3/holdout_v7_confirm_{clean,low,mid,high}",
+    "v5_bal_lock": "outputs/splits_v3/freeze_v5bal_holdout_lock.json",
+    "v6_lock": "outputs/splits_v3/freeze_v6_holdout_lock.json",
+    "v7_lock": "outputs/splits_v3/freeze_v7_holdout_lock.json",
+    "adopted_v6_s3only_lock": "outputs/splits_v3/adopted_v6_s3only_lock.json"
+  },
+  "dev_stress_probes_summary_note": "Pre-split logs recorded under method name egofreereg_v6 with s2_slender_reacq logic enabled (n=16 dev, n=14 stress, n=4 probes).",
+  "dev_stress_probes_summary": {
+    "dev_clean": {
+      "n": 16,
+      "ATE": 5.16,
+      "ADD": 3.43,
+      "EPE": 4.97,
+      "Spur": 0.036,
+      "Spur_n": 1,
+      "Rtr": 99.8,
+      "bBr": 0.06,
+      "bBd": 14.88,
+      "a_def": 0.131,
+      "sec": 24.07,
+      "fps": 0.79
+    },
+    "dev_low": {
+      "n": 16,
+      "ATE": 6.86,
+      "ADD": 3.61,
+      "EPE": 4.99,
+      "Spur": 0.053,
+      "Spur_n": 1,
+      "Rtr": 99.4,
+      "bBr": 0.06,
+      "bBd": 14.75,
+      "a_def": 0.141,
+      "sec": 28.43,
+      "fps": 0.65
+    },
+    "dev_mid": {
+      "n": 16,
+      "ATE": 9.5,
+      "ADD": 5.01,
+      "EPE": 5.73,
+      "Spur": 0.037,
+      "Spur_n": 1,
+      "Rtr": 98.2,
+      "bBr": 0.06,
+      "bBd": 14.31,
+      "a_def": 0.158,
+      "sec": 29.17,
+      "fps": 0.63
+    },
+    "dev_high": {
+      "n": 16,
+      "ATE": 12.66,
+      "ADD": 7.91,
+      "EPE": 7.32,
+      "Spur": 0.0,
+      "Spur_n": 0,
+      "Rtr": 93.8,
+      "bBr": 0.0,
+      "bBd": 12.75,
+      "a_def": 0.341,
+      "sec": 29.04,
+      "fps": 0.63
+    },
+    "stress_clean": {
+      "n": 14,
+      "ATE": 30.79,
+      "ADD": 31.57,
+      "EPE": 34.7,
+      "Spur": 0.074,
+      "Spur_n": 1,
+      "Rtr": 82.7,
+      "bBr": 0.14,
+      "bBd": 9.5,
+      "a_def": 0.328,
+      "sec": 29.45,
+      "fps": 0.73
+    },
+    "stress_mid": {
+      "n": 14,
+      "ATE": 29.45,
+      "ADD": 28.27,
+      "EPE": 29.43,
+      "Spur": 0.073,
+      "Spur_n": 1,
+      "Rtr": 69.4,
+      "bBr": 0.71,
+      "bBd": 5.14,
+      "a_def": 0.315,
+      "sec": 36.48,
+      "fps": 0.59
+    },
+    "stress_high": {
+      "n": 14,
+      "ATE": 37.9,
+      "ADD": 34.45,
+      "EPE": 33.74,
+      "Spur": 0.257,
+      "Spur_n": 2,
+      "Rtr": 59.9,
+      "bBr": 0.71,
+      "bBd": 1.71,
+      "a_def": 0.292,
+      "sec": 35.84,
+      "fps": 0.62
+    },
+    "probes_clean": {
+      "n": 4,
+      "ATE": 0.79,
+      "ADD": 4.48,
+      "EPE": 5.7,
+      "Spur": 0.0,
+      "Spur_n": 0,
+      "Rtr": 99.3,
+      "bBr": 0.0,
+      "bBd": 16.75,
+      "a_def": 0.13,
+      "sec": 36.47,
+      "fps": 0.49
+    },
+    "probes_mid": {
+      "n": 4,
+      "ATE": 0.94,
+      "ADD": 4.6,
+      "EPE": 6.03,
+      "Spur": 0.0,
+      "Spur_n": 0,
+      "Rtr": 99.3,
+      "bBr": 0.0,
+      "bBd": 16.75,
+      "a_def": 0.123,
+      "sec": 29.97,
+      "fps": 0.6
+    },
+    "probes_high": {
+      "n": 4,
+      "ATE": 1.19,
+      "ADD": 4.98,
+      "EPE": 5.56,
+      "Spur": 0.0,
+      "Spur_n": 0,
+      "Rtr": 97.8,
+      "bBr": 0.25,
+      "bBd": 16.5,
+      "a_def": 0.139,
+      "sec": 30.91,
+      "fps": 0.59
+    }
+  },
+  "test_holdout_26_summary": {
+    "clean": {
+      "all": {
+        "n": 26,
+        "ATE": 19.23,
+        "ATE_med": 4.06,
+        "ARE": 7.03,
+        "ADD": 8.58,
+        "ADD_med": 6.49,
+        "EPE": 7.6,
+        "EPE_med": 4.38,
+        "n_div": 0,
+        "Spur": 0.044,
+        "Spur_n": 1,
+        "Rtr": 99.1,
+        "FV_rig": 11.72,
+        "FV_def": 7.31,
+        "bBr": 0.04,
+        "bBd": 15.42,
+        "a_def": 0.196,
+        "sec": 38.7,
+        "fps": 0.49
+      },
+      "by_track": {
+        "TrackA_General_AR": {
+          "n": 8,
+          "ATE": 25.7,
+          "ATE_med": 3.67,
+          "ARE": 0.98,
+          "ADD": 11.32,
+          "ADD_med": 3.54,
+          "EPE": 11.54,
+          "EPE_med": 8.33,
+          "n_div": 0,
+          "Spur": 0.0,
+          "Spur_n": 0,
+          "Rtr": 98.2,
+          "FV_rig": 1.98,
+          "FV_def": 2.1,
+          "bBr": 0.0,
+          "bBd": 16.38,
+          "a_def": 0.249,
+          "sec": 39.37,
+          "fps": 0.46
+        },
+        "TrackA_Counterfactual": {
+          "n": 3,
+          "ATE": 1.54,
+          "ATE_med": 0.99,
+          "ARE": 0.07,
+          "ADD": 1.62,
+          "ADD_med": 1.05,
+          "EPE": 3.35,
+          "EPE_med": 4.4,
+          "n_div": 0,
+          "Spur": 0.0,
+          "Spur_n": 0,
+          "Rtr": 100.0,
+          "FV_rig": 0.26,
+          "FV_def": 0.54,
+          "bBr": 0.0,
+          "bBd": 5.67,
+          "a_def": 0.164,
+          "sec": 29.47,
+          "fps": 0.62
+        },
+        "TrackB_Surgical_AR": {
+          "n": 6,
+          "ATE": 16.52,
+          "ATE_med": 5.62,
+          "ARE": 8.6,
+          "ADD": 8.8,
+          "ADD_med": 9.36,
+          "EPE": 5.02,
+          "EPE_med": 3.49,
+          "n_div": 0,
+          "Spur": 0.189,
+          "Spur_n": 1,
+          "Rtr": 98.5,
+          "FV_rig": 19.92,
+          "FV_def": 9.04,
+          "bBr": 0.17,
+          "bBd": 16.67,
+          "a_def": 0.28,
+          "sec": 49.79,
+          "fps": 0.36
+        },
+        "TrackC_Medical_LargeDeform": {
+          "n": 9,
+          "ATE": 21.17,
+          "ATE_med": 8.08,
+          "ARE": 13.67,
+          "ADD": 8.31,
+          "ADD_med": 9.61,
+          "EPE": 7.24,
+          "EPE_med": 4.31,
+          "n_div": 0,
+          "Spur": 0.0,
+          "Spur_n": 0,
+          "Rtr": 100.0,
+          "FV_rig": 18.73,
+          "FV_def": 13.05,
+          "bBr": 0.0,
+          "bBd": 17.0,
+          "a_def": 0.096,
+          "sec": 33.78,
+          "fps": 0.57
+        }
+      },
+      "p113_deep": {
+        "L1": {
+          "EPE": 3.43,
+          "ADD": 2.93,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0
+        },
+        "L2": {
+          "EPE": 4.37,
+          "ADD": 9.63,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0
+        },
+        "L3": {
+          "EPE": 5.84,
+          "ADD": 9.17,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0
+        }
+      },
+      "trackc_ex_p113_deep": {
+        "n": 6,
+        "EPE_mean": 8.59,
+        "EPE_med": 4.13
+      },
+      "static_def_spur_max": 0.0,
+      "spur_seqs": [
+        {
+          "track": "TrackB_Surgical_AR",
+          "scene_id": "c3vd_sigmoid_t2_a__4dct_P112",
+          "ego_level": "L2_agile_zoom_sparse",
+          "Spur": 1.132,
+          "bBr": 1,
+          "ADD": 8.93,
+          "Rtr": 97.1
+        }
+      ],
+      "paired_baseline_over_v7": {
+        "egofreereg_full": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.19,
+          "add_wins": 15,
+          "epe_geo_ratio_nd": 1.28,
+          "epe_wins_nd": 17
+        },
+        "egofreereg_v3": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.2,
+          "add_wins": 16,
+          "epe_geo_ratio_nd": 1.25,
+          "epe_wins_nd": 17
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.07,
+          "add_wins": 11,
+          "epe_geo_ratio_nd": 1.21,
+          "epe_wins_nd": 15
+        },
+        "egofreereg_v5": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.01,
+          "add_wins": 5,
+          "epe_geo_ratio_nd": 1.2,
+          "epe_wins_nd": 16
+        },
+        "egofreereg_v5_bal": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.01,
+          "add_wins": 4,
+          "epe_geo_ratio_nd": 1.19,
+          "epe_wins_nd": 14
+        },
+        "egofreereg_v6_s2only": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.01,
+          "add_wins": 3,
+          "epe_geo_ratio_nd": 1.19,
+          "epe_wins_nd": 13
+        },
+        "egofreereg_v6_s3only": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.01,
+          "add_wins": 3,
+          "epe_geo_ratio_nd": 1.0,
+          "epe_wins_nd": 0
+        },
+        "egofreereg_v6": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.0,
+          "add_wins": 3,
+          "epe_geo_ratio_nd": 1.01,
+          "epe_wins_nd": 13
+        },
+        "egofreereg_v7_s2only": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.0,
+          "add_wins": 0,
+          "epe_geo_ratio_nd": 1.19,
+          "epe_wins_nd": 14
+        }
+      }
+    },
+    "low": {
+      "all": {
+        "n": 26,
+        "ATE": 18.19,
+        "ATE_med": 5.38,
+        "ARE": 5.01,
+        "ADD": 8.94,
+        "ADD_med": 7.65,
+        "EPE": 7.52,
+        "EPE_med": 4.83,
+        "n_div": 0,
+        "Spur": 0.208,
+        "Spur_n": 4,
+        "Rtr": 94.8,
+        "FV_rig": 11.82,
+        "FV_def": 6.62,
+        "bBr": 0.85,
+        "bBd": 14.77,
+        "a_def": 0.232,
+        "sec": 43.44,
+        "fps": 0.44
+      },
+      "by_track": {
+        "TrackA_General_AR": {
+          "n": 8,
+          "ATE": 27.95,
+          "ATE_med": 5.28,
+          "ARE": 1.19,
+          "ADD": 12.28,
+          "ADD_med": 4.89,
+          "EPE": 12.26,
+          "EPE_med": 8.67,
+          "n_div": 0,
+          "Spur": 0.0,
+          "Spur_n": 0,
+          "Rtr": 93.0,
+          "FV_rig": 2.18,
+          "FV_def": 2.24,
+          "bBr": 0.0,
+          "bBd": 14.62,
+          "a_def": 0.369,
+          "sec": 40.59,
+          "fps": 0.44
+        },
+        "TrackA_Counterfactual": {
+          "n": 3,
+          "ATE": 1.84,
+          "ATE_med": 1.33,
+          "ARE": 0.1,
+          "ADD": 2.07,
+          "ADD_med": 1.3,
+          "EPE": 3.74,
+          "EPE_med": 4.88,
+          "n_div": 0,
+          "Spur": 0.0,
+          "Spur_n": 0,
+          "Rtr": 100.0,
+          "FV_rig": 0.34,
+          "FV_def": 0.6,
+          "bBr": 0.0,
+          "bBd": 5.67,
+          "a_def": 0.245,
+          "sec": 35.61,
+          "fps": 0.51
+        },
+        "TrackB_Surgical_AR": {
+          "n": 6,
+          "ATE": 16.66,
+          "ATE_med": 6.89,
+          "ARE": 8.46,
+          "ADD": 8.83,
+          "ADD_med": 9.62,
+          "EPE": 4.93,
+          "EPE_med": 2.9,
+          "n_div": 0,
+          "Spur": 0.248,
+          "Spur_n": 1,
+          "Rtr": 97.1,
+          "FV_rig": 19.72,
+          "FV_def": 8.77,
+          "bBr": 0.17,
+          "bBd": 16.17,
+          "a_def": 0.253,
+          "sec": 56.86,
+          "fps": 0.32
+        },
+        "TrackC_Medical_LargeDeform": {
+          "n": 9,
+          "ATE": 15.98,
+          "ATE_med": 7.36,
+          "ARE": 7.76,
+          "ADD": 8.34,
+          "ADD_med": 9.7,
+          "EPE": 6.3,
+          "EPE_med": 4.65,
+          "n_div": 0,
+          "Spur": 0.437,
+          "Spur_n": 3,
+          "Rtr": 93.1,
+          "FV_rig": 18.96,
+          "FV_def": 11.09,
+          "bBr": 2.33,
+          "bBd": 17.0,
+          "a_def": 0.095,
+          "sec": 39.62,
+          "fps": 0.49
+        }
+      },
+      "p113_deep": {
+        "L1": {
+          "EPE": 3.35,
+          "ADD": 2.22,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0
+        },
+        "L2": {
+          "EPE": 3.54,
+          "ADD": 9.7,
+          "Spur": 1.189,
+          "Rtr": 97.1,
+          "bBr": 1
+        },
+        "L3": {
+          "EPE": 6.98,
+          "ADD": 11.51,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0
+        }
+      },
+      "trackc_ex_p113_deep": {
+        "n": 6,
+        "EPE_mean": 7.13,
+        "EPE_med": 4.72
+      },
+      "static_def_spur_max": 0.0,
+      "spur_seqs": [
+        {
+          "track": "TrackB_Surgical_AR",
+          "scene_id": "c3vd_sigmoid_t2_a__4dct_P112",
+          "ego_level": "L2_agile_zoom_sparse",
+          "Spur": 1.489,
+          "bBr": 1,
+          "ADD": 9.35,
+          "Rtr": 97.1
+        },
+        {
+          "track": "TrackC_Medical_LargeDeform",
+          "scene_id": "c3vd_sigmoid_t2_a__4dct_P113_deep",
+          "ego_level": "L2_agile_zoom_sparse",
+          "Spur": 1.189,
+          "bBr": 1,
+          "ADD": 9.7,
+          "Rtr": 97.1
+        },
+        {
+          "track": "TrackC_Medical_LargeDeform",
+          "scene_id": "c3vd_sigmoid_t2_a__lungct_case002",
+          "ego_level": "L3_rapid_headturn_jitter",
+          "Spur": 1.801,
+          "bBr": 15,
+          "ADD": 10.81,
+          "Rtr": 55.9
+        },
+        {
+          "track": "TrackC_Medical_LargeDeform",
+          "scene_id": "c3vd_trans_t2_a__lungct_case003",
+          "ego_level": "L3_rapid_headturn_jitter",
+          "Spur": 0.94,
+          "bBr": 3,
+          "ADD": 13.69,
+          "Rtr": 91.2
+        }
+      ],
+      "paired_baseline_over_v7": {
+        "egofreereg_full": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.37,
+          "add_wins": 21,
+          "epe_geo_ratio_nd": 1.3,
+          "epe_wins_nd": 17
+        },
+        "egofreereg_v3": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.25,
+          "add_wins": 21,
+          "epe_geo_ratio_nd": 1.33,
+          "epe_wins_nd": 18
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.05,
+          "add_wins": 10,
+          "epe_geo_ratio_nd": 1.26,
+          "epe_wins_nd": 14
+        },
+        "egofreereg_v5": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.02,
+          "add_wins": 6,
+          "epe_geo_ratio_nd": 1.25,
+          "epe_wins_nd": 16
+        },
+        "egofreereg_v5_bal": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.02,
+          "add_wins": 5,
+          "epe_geo_ratio_nd": 1.24,
+          "epe_wins_nd": 17
+        },
+        "egofreereg_v6_s2only": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.01,
+          "add_wins": 3,
+          "epe_geo_ratio_nd": 1.24,
+          "epe_wins_nd": 16
+        },
+        "egofreereg_v6_s3only": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.02,
+          "add_wins": 5,
+          "epe_geo_ratio_nd": 1.0,
+          "epe_wins_nd": 0
+        },
+        "egofreereg_v6": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.01,
+          "add_wins": 2,
+          "epe_geo_ratio_nd": 1.0,
+          "epe_wins_nd": 15
+        },
+        "egofreereg_v7_s2only": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.0,
+          "add_wins": 1,
+          "epe_geo_ratio_nd": 1.24,
+          "epe_wins_nd": 17
+        }
+      }
+    },
+    "mid": {
+      "all": {
+        "n": 26,
+        "ATE": 17.65,
+        "ATE_med": 6.49,
+        "ARE": 5.28,
+        "ADD": 9.19,
+        "ADD_med": 6.96,
+        "EPE": 7.75,
+        "EPE_med": 5.19,
+        "n_div": 0,
+        "Spur": 0.135,
+        "Spur_n": 3,
+        "Rtr": 88.7,
+        "FV_rig": 11.88,
+        "FV_def": 6.61,
+        "bBr": 0.77,
+        "bBd": 12.62,
+        "a_def": 0.283,
+        "sec": 42.05,
+        "fps": 0.45
+      },
+      "by_track": {
+        "TrackA_General_AR": {
+          "n": 8,
+          "ATE": 24.32,
+          "ATE_med": 5.74,
+          "ARE": 1.04,
+          "ADD": 12.22,
+          "ADD_med": 5.67,
+          "EPE": 12.82,
+          "EPE_med": 7.11,
+          "n_div": 0,
+          "Spur": 0.0,
+          "Spur_n": 0,
+          "Rtr": 79.0,
+          "FV_rig": 2.14,
+          "FV_def": 2.34,
+          "bBr": 0.0,
+          "bBd": 9.88,
+          "a_def": 0.504,
+          "sec": 37.89,
+          "fps": 0.48
+        },
+        "TrackA_Counterfactual": {
+          "n": 3,
+          "ATE": 2.94,
+          "ATE_med": 2.65,
+          "ARE": 0.15,
+          "ADD": 4.42,
+          "ADD_med": 5.69,
+          "EPE": 4.64,
+          "EPE_med": 5.88,
+          "n_div": 0,
+          "Spur": 0.0,
+          "Spur_n": 0,
+          "Rtr": 95.1,
+          "FV_rig": 0.76,
+          "FV_def": 0.76,
+          "bBr": 0.0,
+          "bBd": 4.0,
+          "a_def": 0.166,
+          "sec": 35.67,
+          "fps": 0.51
+        },
+        "TrackB_Surgical_AR": {
+          "n": 6,
+          "ATE": 18.39,
+          "ATE_med": 9.13,
+          "ARE": 9.9,
+          "ADD": 9.31,
+          "ADD_med": 10.11,
+          "EPE": 4.77,
+          "EPE_med": 2.62,
+          "n_div": 0,
+          "Spur": 0.0,
+          "Spur_n": 0,
+          "Rtr": 91.7,
+          "FV_rig": 20.88,
+          "FV_def": 8.48,
+          "bBr": 0.0,
+          "bBd": 14.17,
+          "a_def": 0.283,
+          "sec": 56.57,
+          "fps": 0.32
+        },
+        "TrackC_Medical_LargeDeform": {
+          "n": 9,
+          "ATE": 16.14,
+          "ATE_med": 10.47,
+          "ARE": 7.68,
+          "ADD": 8.01,
+          "ADD_med": 8.75,
+          "EPE": 6.28,
+          "EPE_med": 4.99,
+          "n_div": 0,
+          "Spur": 0.39,
+          "Spur_n": 3,
+          "Rtr": 93.1,
+          "FV_rig": 18.26,
+          "FV_def": 11.12,
+          "bBr": 2.22,
+          "bBd": 16.89,
+          "a_def": 0.101,
+          "sec": 38.19,
+          "fps": 0.5
+        }
+      },
+      "p113_deep": {
+        "L1": {
+          "EPE": 4.0,
+          "ADD": 3.31,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0
+        },
+        "L2": {
+          "EPE": 4.82,
+          "ADD": 8.75,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0
+        },
+        "L3": {
+          "EPE": 9.42,
+          "ADD": 10.23,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0
+        }
+      },
+      "trackc_ex_p113_deep": {
+        "n": 6,
+        "EPE_mean": 6.38,
+        "EPE_med": 5.01
+      },
+      "static_def_spur_max": 0.0,
+      "spur_seqs": [
+        {
+          "track": "TrackC_Medical_LargeDeform",
+          "scene_id": "c3vd_sigmoid_t2_a__lungct_case002",
+          "ego_level": "L2_agile_zoom_sparse",
+          "Spur": 2.315,
+          "bBr": 14,
+          "ADD": 7.53,
+          "Rtr": 58.8
+        },
+        {
+          "track": "TrackC_Medical_LargeDeform",
+          "scene_id": "c3vd_sigmoid_t2_a__lungct_case002",
+          "ego_level": "L3_rapid_headturn_jitter",
+          "Spur": 0.151,
+          "bBr": 3,
+          "ADD": 10.08,
+          "Rtr": 91.2
+        },
+        {
+          "track": "TrackC_Medical_LargeDeform",
+          "scene_id": "c3vd_trans_t2_a__lungct_case003",
+          "ego_level": "L3_rapid_headturn_jitter",
+          "Spur": 1.041,
+          "bBr": 3,
+          "ADD": 12.79,
+          "Rtr": 88.2
+        }
+      ],
+      "paired_baseline_over_v7": {
+        "egofreereg_full": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.28,
+          "add_wins": 19,
+          "epe_geo_ratio_nd": 1.37,
+          "epe_wins_nd": 17
+        },
+        "egofreereg_v3": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.13,
+          "add_wins": 17,
+          "epe_geo_ratio_nd": 1.25,
+          "epe_wins_nd": 16
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.02,
+          "add_wins": 6,
+          "epe_geo_ratio_nd": 1.32,
+          "epe_wins_nd": 19
+        },
+        "egofreereg_v5": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.01,
+          "add_wins": 3,
+          "epe_geo_ratio_nd": 1.24,
+          "epe_wins_nd": 18
+        },
+        "egofreereg_v5_bal": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 0.99,
+          "add_wins": 1,
+          "epe_geo_ratio_nd": 1.24,
+          "epe_wins_nd": 15
+        },
+        "egofreereg_v6_s2only": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.0,
+          "add_wins": 6,
+          "epe_geo_ratio_nd": 1.24,
+          "epe_wins_nd": 15
+        },
+        "egofreereg_v6_s3only": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.0,
+          "add_wins": 2,
+          "epe_geo_ratio_nd": 1.0,
+          "epe_wins_nd": 0
+        },
+        "egofreereg_v6": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.01,
+          "add_wins": 5,
+          "epe_geo_ratio_nd": 1.0,
+          "epe_wins_nd": 8
+        },
+        "egofreereg_v7_s2only": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.0,
+          "add_wins": 1,
+          "epe_geo_ratio_nd": 1.24,
+          "epe_wins_nd": 15
+        }
+      }
+    },
+    "high": {
+      "all": {
+        "n": 26,
+        "ATE": 20.29,
+        "ATE_med": 9.59,
+        "ARE": 5.79,
+        "ADD": 11.71,
+        "ADD_med": 9.99,
+        "EPE": 9.39,
+        "EPE_med": 7.13,
+        "n_div": 0,
+        "Spur": 0.191,
+        "Spur_n": 6,
+        "Rtr": 80.0,
+        "FV_rig": 13.13,
+        "FV_def": 7.35,
+        "bBr": 1.23,
+        "bBd": 10.12,
+        "a_def": 0.297,
+        "sec": 39.59,
+        "fps": 0.49
+      },
+      "by_track": {
+        "TrackA_General_AR": {
+          "n": 8,
+          "ATE": 29.19,
+          "ATE_med": 10.27,
+          "ARE": 1.35,
+          "ADD": 17.46,
+          "ADD_med": 11.01,
+          "EPE": 16.67,
+          "EPE_med": 11.3,
+          "n_div": 0,
+          "Spur": 0.0,
+          "Spur_n": 0,
+          "Rtr": 60.3,
+          "FV_rig": 3.03,
+          "FV_def": 3.08,
+          "bBr": 0.0,
+          "bBd": 3.5,
+          "a_def": 0.514,
+          "sec": 30.38,
+          "fps": 0.6
+        },
+        "TrackA_Counterfactual": {
+          "n": 3,
+          "ATE": 7.57,
+          "ATE_med": 6.52,
+          "ARE": 0.3,
+          "ADD": 9.45,
+          "ADD_med": 9.39,
+          "EPE": 6.46,
+          "EPE_med": 7.53,
+          "n_div": 0,
+          "Spur": 0.0,
+          "Spur_n": 0,
+          "Rtr": 84.3,
+          "FV_rig": 1.54,
+          "FV_def": 1.11,
+          "bBr": 0.0,
+          "bBd": 0.33,
+          "a_def": 0.523,
+          "sec": 32.32,
+          "fps": 0.56
+        },
+        "TrackB_Surgical_AR": {
+          "n": 6,
+          "ATE": 18.08,
+          "ATE_med": 10.12,
+          "ARE": 9.67,
+          "ADD": 9.68,
+          "ADD_med": 10.9,
+          "EPE": 5.49,
+          "EPE_med": 4.11,
+          "n_div": 0,
+          "Spur": 0.181,
+          "Spur_n": 2,
+          "Rtr": 85.8,
+          "FV_rig": 22.11,
+          "FV_def": 9.93,
+          "bBr": 1.83,
+          "bBd": 14.0,
+          "a_def": 0.345,
+          "sec": 55.68,
+          "fps": 0.33
+        },
+        "TrackC_Medical_LargeDeform": {
+          "n": 9,
+          "ATE": 18.09,
+          "ATE_med": 12.52,
+          "ARE": 8.97,
+          "ADD": 8.7,
+          "ADD_med": 8.07,
+          "EPE": 6.49,
+          "EPE_med": 5.19,
+          "n_div": 0,
+          "Spur": 0.429,
+          "Spur_n": 4,
+          "Rtr": 92.2,
+          "FV_rig": 19.99,
+          "FV_def": 11.51,
+          "bBr": 2.33,
+          "bBd": 16.67,
+          "a_def": 0.119,
+          "sec": 39.47,
+          "fps": 0.49
+        }
+      },
+      "p113_deep": {
+        "L1": {
+          "EPE": 5.19,
+          "ADD": 7.64,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0
+        },
+        "L2": {
+          "EPE": 5.15,
+          "ADD": 9.69,
+          "Spur": 0.0,
+          "Rtr": 100.0,
+          "bBr": 0
+        },
+        "L3": {
+          "EPE": 7.85,
+          "ADD": 8.07,
+          "Spur": 0.75,
+          "Rtr": 94.1,
+          "bBr": 2
+        }
+      },
+      "trackc_ex_p113_deep": {
+        "n": 6,
+        "EPE_mean": 6.71,
+        "EPE_med": 5.4
+      },
+      "static_def_spur_max": 0.0,
+      "spur_seqs": [
+        {
+          "track": "TrackB_Surgical_AR",
+          "scene_id": "c3vd_sigmoid_t2_a__4dct_P112",
+          "ego_level": "L2_agile_zoom_sparse",
+          "Spur": 0.882,
+          "bBr": 8,
+          "ADD": 11.53,
+          "Rtr": 76.5
+        },
+        {
+          "track": "TrackB_Surgical_AR",
+          "scene_id": "c3vd_sigmoid_t2_a__4dct_P112",
+          "ego_level": "L3_rapid_headturn_jitter",
+          "Spur": 0.207,
+          "bBr": 3,
+          "ADD": 12.51,
+          "Rtr": 91.2
+        },
+        {
+          "track": "TrackC_Medical_LargeDeform",
+          "scene_id": "c3vd_sigmoid_t2_a__4dct_P113_deep",
+          "ego_level": "L3_rapid_headturn_jitter",
+          "Spur": 0.75,
+          "bBr": 2,
+          "ADD": 8.07,
+          "Rtr": 94.1
+        },
+        {
+          "track": "TrackC_Medical_LargeDeform",
+          "scene_id": "c3vd_sigmoid_t2_a__lungct_case002",
+          "ego_level": "L2_agile_zoom_sparse",
+          "Spur": 2.639,
+          "bBr": 16,
+          "ADD": 7.16,
+          "Rtr": 52.9
+        },
+        {
+          "track": "TrackC_Medical_LargeDeform",
+          "scene_id": "c3vd_sigmoid_t2_a__lungct_case002",
+          "ego_level": "L3_rapid_headturn_jitter",
+          "Spur": 0.37,
+          "bBr": 2,
+          "ADD": 10.37,
+          "Rtr": 94.1
+        },
+        {
+          "track": "TrackC_Medical_LargeDeform",
+          "scene_id": "c3vd_trans_t2_a__lungct_case003",
+          "ego_level": "L3_rapid_headturn_jitter",
+          "Spur": 0.106,
+          "bBr": 1,
+          "ADD": 14.14,
+          "Rtr": 88.2
+        }
+      ],
+      "paired_baseline_over_v7": {
+        "egofreereg_full": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.18,
+          "add_wins": 18,
+          "epe_geo_ratio_nd": 1.27,
+          "epe_wins_nd": 14
+        },
+        "egofreereg_v3": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.13,
+          "add_wins": 15,
+          "epe_geo_ratio_nd": 1.16,
+          "epe_wins_nd": 12
+        },
+        "egofreereg_s1s2s3v4": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.01,
+          "add_wins": 4,
+          "epe_geo_ratio_nd": 1.19,
+          "epe_wins_nd": 16
+        },
+        "egofreereg_v5": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 0.99,
+          "add_wins": 4,
+          "epe_geo_ratio_nd": 1.19,
+          "epe_wins_nd": 15
+        },
+        "egofreereg_v5_bal": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.0,
+          "add_wins": 4,
+          "epe_geo_ratio_nd": 1.19,
+          "epe_wins_nd": 15
+        },
+        "egofreereg_v6_s2only": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 0.98,
+          "add_wins": 4,
+          "epe_geo_ratio_nd": 1.2,
+          "epe_wins_nd": 17
+        },
+        "egofreereg_v6_s3only": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.0,
+          "add_wins": 1,
+          "epe_geo_ratio_nd": 1.0,
+          "epe_wins_nd": 0
+        },
+        "egofreereg_v6": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 0.98,
+          "add_wins": 2,
+          "epe_geo_ratio_nd": 1.0,
+          "epe_wins_nd": 4
+        },
+        "egofreereg_v7_s2only": {
+          "n": 26,
+          "n_nd": 26,
+          "add_geo_ratio": 1.0,
+          "add_wins": 3,
+          "epe_geo_ratio_nd": 1.19,
+          "epe_wins_nd": 15
+        }
+      }
+    }
+  }
+}

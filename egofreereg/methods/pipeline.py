@@ -316,6 +316,7 @@ class MethodConfig:
     s2_v5_guard: bool = False         # v5: trust-region p2tri fit, FB-strict T_rel, calibrated disc floor
     s2_nullspace_align: bool = False  # v5b: observability-triggered nullspace multi-start alignment (floor=0.0010)
     s2_slender_guard: bool = False    # v6: pw_all tail scoring, axial tilt/jump guard, clipped-shaft hold
+    s2_slender_reacq: bool = False    # v7: clip-streak PCA re-acq, relaxed jump/vel reset, plain q68 on pw_all
     s3_v5_guard: bool = False         # v5: Branch A flow-jump/step guard & Branch B adaptive a* floor
     s3_adaptive_twosided: bool = False  # v6: concave open-shell two-sided fallback + p2pl model selection
 
@@ -545,6 +546,41 @@ METHOD_CONFIGS: dict[str, MethodConfig] = {
         s3_v5_guard=True,
         s3_adaptive_twosided=True,
     ),
+    "egofreereg_v7_s2only": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+        s3_v4_controls=True,
+        s3_model_select=True,
+        s3_surf_sample=True,
+        s2_v5_guard=True,
+        s2_nullspace_align=True,
+        s2_slender_guard=True,
+        s2_slender_reacq=True,
+        s3_v5_guard=True,
+    ),
+    "egofreereg_v7": MethodConfig(
+        sift_recovery=True,
+        pose_consensus=True,
+        s1_true_fisher=True,
+        s1_calibrated_cov=True,
+        s1_strict_recovery=True,
+        s1_reuse_flow=True,
+        s2_p2tri_soft=True,
+        s3_v4_controls=True,
+        s3_model_select=True,
+        s3_surf_sample=True,
+        s2_v5_guard=True,
+        s2_nullspace_align=True,
+        s2_slender_guard=True,
+        s2_slender_reacq=True,
+        s3_v5_guard=True,
+        s3_adaptive_twosided=True,
+    ),
     "egofreereg_mono_da2": MethodConfig(mono=True, keyframe_map=False),
 }
 
@@ -665,6 +701,7 @@ def run_method_on_sequence(
         use_v5_guard=cfg.s2_v5_guard,
         use_nullspace_align=cfg.s2_nullspace_align,
         use_slender_guard=cfg.s2_slender_guard,
+        use_slender_reacq=cfg.s2_slender_reacq,
     )
     router.set_initial_pose(1, T_rig0)
     router.set_initial_pose(2, T_def0)

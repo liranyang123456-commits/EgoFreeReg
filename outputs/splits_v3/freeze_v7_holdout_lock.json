@@ -1,0 +1,95 @@
+{
+  "frozen_at_utc": "2026-12-25T03:20:26.925890+00:00",
+  "git_head": "f63899d14bf2306f24483002a72edded8bb7fb35",
+  "target_split": "test_holdout",
+  "expected_holdout_count": 26,
+  "noise_levels": [
+    "clean",
+    "low",
+    "mid",
+    "high"
+  ],
+  "benchmark_v2_md5": "42ed5e31a7222342d87e197f52e5daf1",
+  "frozen_methods_to_run": [
+    "egofreereg_v7_s2only",
+    "egofreereg_v7"
+  ],
+  "reference_methods_from_prior_locks": [
+    "egofreereg_full",
+    "egofreereg_v3",
+    "egofreereg_s1s2s3v4",
+    "egofreereg_v5",
+    "egofreereg_v5_bal_s2only",
+    "egofreereg_v5_bal",
+    "egofreereg_v6_s2only",
+    "egofreereg_v6_s3only",
+    "egofreereg_v6"
+  ],
+  "config_hashes": {
+    "egofreereg_full": "86aecd9aa2dd",
+    "egofreereg_v3": "4a73fa9f52d8",
+    "egofreereg_s1s2s3v4": "8a9ff5c4b1fd",
+    "egofreereg_v5": "44dec1162a1f",
+    "egofreereg_v5_bal_s2only": "4216a4b1d9f7",
+    "egofreereg_v5_bal": "97f164d90e06",
+    "egofreereg_v6_s2only": "a915dab9fa5d",
+    "egofreereg_v6_s3only": "a877c17f1575",
+    "egofreereg_v6": "c246cba5a2d6",
+    "egofreereg_v7_s2only": "3ac01ed5d43a",
+    "egofreereg_v7": "c1efb9451581"
+  },
+  "prev_v6_lock_config_hashes": {
+    "egofreereg_full": "4bd651797444",
+    "egofreereg_v3": "a15227f86f39",
+    "egofreereg_s1s2s3v4": "c3fa50d20015",
+    "egofreereg_v5": "5a4ea7f7906a",
+    "egofreereg_v5_bal_s2only": "30eea5c4f716",
+    "egofreereg_v5_bal": "9c623052806e",
+    "egofreereg_v6_s2only": "2f3ad8042714",
+    "egofreereg_v6_s3only": "8c44dc75aed2",
+    "egofreereg_v6": "ac3732f5ac01"
+  },
+  "file_sha256_16": {
+    "configs/benchmark_splits_v3.json": "874060be9bea4918",
+    "egofreereg/eval/splits.py": "7c490b6041d0c6ae",
+    "egofreereg/eval/metrics.py": "cc7d211f36fd54b5",
+    "egofreereg/methods/pipeline.py": "4bc13001626d7379",
+    "egofreereg/methods/stage1_ego_decouple.py": "73679df8fbb428bc",
+    "egofreereg/methods/stage2_strain_router.py": "bda352ab21f4d3b6",
+    "egofreereg/methods/stage3_dual_reg.py": "6466b71e1846e17d",
+    "egofreereg/methods/extended_sota.py": "942528e8df54632c",
+    "egofreereg/methods/external_sota.py": "c8f1bcced37b7b23",
+    "scripts/run_benchmark_suite.py": "512b18f30f637823"
+  },
+  "file_md5": {
+    "egofreereg/methods/stage2_strain_router.py": "879b644f58efa87d99ad186dea35c661",
+    "egofreereg/methods/stage3_dual_reg.py": "e9a29f432def4015751027684a34dd7c",
+    "egofreereg/methods/pipeline.py": "e3cf51d876b9c064ad3abf416b06341c",
+    "configs/benchmark_splits_v3.json": "134350a33705a7437960b2f9f1c71d9a"
+  },
+  "v7_changes": {
+    "s2_slender_reacq": "Requires s2_slender_guard=True. Tracks consecutive clipped/low-observability frames (_slender_clip_streak, reset on unfreeze/reset); on first unfreeze frame disables velocity extrapolation, adds PCA-axis-aligned lateral/centroid/endpoint re-acquisition seeds (eig ratio > 3.0 & axis dot > 0.5), relaxes axial jump cap to 0.28*ax_len*min(clip_k+1,4) and axis dot >= 0.5 (incl. nullspace tip check), resets velocity reference _T_prev_cum_state to T_cum after re-acq, and scores slender candidates on full pw_all (k_tri=10) with plain q68 (removing the 0.5*q90 tail penalty). When False, preserves exact v6 behavior."
+  },
+  "prior_dev_stress_probes_dirs": {
+    "dev": "outputs/splits_v3/v7_dev_{clean,low,mid,high} (pre-split runs recorded as egofreereg_v6 with s2_slender_reacq behavior)",
+    "stress_v3": "outputs/splits_v3/v7_stress_{clean,mid,high}",
+    "probes": "outputs/splits_v3/v7_probes_{clean,mid,high}"
+  },
+  "disjoint_check": {
+    "scene_id_overlap": [],
+    "bg_scene_overlap": [],
+    "rig_asset_overlap_unexpected": [],
+    "rig_asset_shared_documented": [
+      "surgical_grasper_3d"
+    ],
+    "def_entity_overlap": [],
+    "def_patient_overlap": [],
+    "ok": true,
+    "sequence_counts": {
+      "dev": 16,
+      "test_holdout": 26
+    },
+    "unassigned": []
+  },
+  "note": "Post-diagnosis frozen confirmation run on v2 entity-disjoint test_holdout (26 seqs) for standalone egofreereg_v7_s2only and egofreereg_v7 (s2_slender_reacq=True). Previous snapshots (holdout_blind_* and holdout_v6_confirm_*) and adopted_v6_s3only_lock.json are preserved untouched. Config hashes of legacy methods shifted because MethodConfig gained s2_slender_reacq=False (behavioral parity verified on dev_clean P107 L2 and probes_high pan_clip_A L2)."
+}

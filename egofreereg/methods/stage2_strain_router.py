@@ -260,6 +260,7 @@ class RigiditySpectrumRouter:
         ns_cond_thresh: float = 400.0,
         ns_z_trig: float = 0.85,
         use_slender_guard: bool = False,
+        use_slender_reacq: bool = False,
         slender_el_thresh: float = 4.0,
         slender_min_ax_frac: float = 0.12,
         slender_min_px: int = 180,
@@ -276,6 +277,7 @@ class RigiditySpectrumRouter:
         self.ns_cond_thresh = ns_cond_thresh
         self.ns_z_trig = ns_z_trig
         self.use_slender_guard = use_slender_guard
+        self.use_slender_reacq = bool(use_slender_reacq)
         self.slender_el_thresh = slender_el_thresh
         self.slender_min_ax_frac = slender_min_ax_frac
         self.slender_min_px = slender_min_px
@@ -296,6 +298,7 @@ class RigiditySpectrumRouter:
         self._T_cum_state: dict[int, np.ndarray] = {}
         self._T_prev_cum_state: dict[int, np.ndarray] = {}
         self._canon_cache: dict[int, tuple[tuple[int, int, float], dict]] = {}
+        self._slender_clip_streak: dict[int, int] = {}
 
     def reset(self):
         self._ema_state.clear()
@@ -304,6 +307,7 @@ class RigiditySpectrumRouter:
         self._T_cum_state.clear()
         self._T_prev_cum_state.clear()
         self._canon_cache.clear()
+        self._slender_clip_streak.clear()
 
     def set_initial_pose(self, target_id: int, T_obj0_world: np.ndarray):
         self._T_cum_state[target_id] = T_obj0_world.astype(np.float64).copy()
@@ -600,6 +604,8 @@ class RigiditySpectrumRouter:
                         slender_clipped = True
 
                 if slender_clipped:
+                    if self.use_slender_reacq:
+                        self._slender_clip_streak[target_id] = self._slender_clip_streak.get(target_id, 0) + 1
                     T_cum = T_prev_seed.copy()
                     self._T_prev_cum_state[target_id] = T_prev_seed.copy()
                     self._T_cum_state[target_id] = T_cum
@@ -611,23 +617,81 @@ class RigiditySpectrumRouter:
                     T_flow_seed = T_rel @ T_prev_seed
                     T_fit_flow = _fit_canonical_p2tri(T_flow_seed, n_it=15)
                     T_fit_prev = _fit_canonical_p2tri(T_prev_seed, n_it=15)
-                    if self.use_slender_guard:
+                    clip_k = 0
+                    if is_slender:
+                        if self.use_slender_reacq:
+                            clip_k = self._slender_clip_streak.get(target_id, 0)
+                            self._slender_clip_streak[target_id] = 0
                         seed_cands = [T_fit_prev, T_fit_flow]
-                        if self.use_v5_guard and target_id in self._T_prev_cum_state:
+                        if self.use_v5_guard and target_id in self._T_prev_cum_state and clip_k == 0:
                             dT_vel = T_prev_seed @ np.linalg.inv(self._T_prev_cum_state[target_id])
                             seed_cands.append(_fit_canonical_p2tri(dT_vel @ T_prev_seed, n_it=15))
-                        valid_cands = [Tc_i for Tc_i in seed_cands if _slender_ok(Tc_i)]
+                        if self.use_slender_reacq and clip_k > 0 and len(pw_all) >= 25:
+                            # Re-acquisition after low-observability hold: align canonical principal axis
+                            # to observed PCA axis (sign matched to ax_prev_w) and propose lateral/axial seeds.
+                            c_loc = cache["c_loc"]
+                            pw_med = np.median(pw_all, axis=0)
+                            pw_c = pw_all - pw_all.mean(axis=0, keepdims=True)
+                            ev_p, evec_p = np.linalg.eigh((pw_c.T @ pw_c) / max(len(pw_c), 1))
+                            ax_obs = evec_p[:, 2]
+                            if float(np.dot(ax_obs, ax_prev_w)) < 0.0:
+                                ax_obs = -ax_obs
+                            v_crs = np.cross(ax_prev_w, ax_obs)
+                            s_crs = float(np.linalg.norm(v_crs))
+                            c_dot = float(np.clip(np.dot(ax_prev_w, ax_obs), -1.0, 1.0))
+                            if s_crs > 1e-6 and (ev_p[2] / max(ev_p[1], 1e-9)) > 3.0 and c_dot > 0.5:
+                                R_al = _rot_axis_angle(v_crs / s_crs, float(np.arctan2(s_crs, c_dot)))
+                            else:
+                                R_al = np.eye(3, dtype=np.float64)
+                            R_re = R_al @ T_prev_seed[:3, :3]
+                            ax_re = R_re @ ax_c
+                            c_p_w = T_prev_seed[:3, 3] + T_prev_seed[:3, :3] @ c_loc
+                            d_p0 = pw_med - c_p_w
+                            T_lat = T_prev_seed.copy()
+                            T_lat[:3, 3] = T_prev_seed[:3, 3] + (d_p0 - float(np.dot(d_p0, ax_prev_w)) * ax_prev_w)
+                            seed_cands.append(_fit_canonical_p2tri(T_lat, n_it=18, damp_override=1e-3, clip_r_override=0.25, clip_t_override=0.20))
+                            c_re_w = T_prev_seed[:3, 3] + R_re @ c_loc
+                            t_re_base = pw_med - R_re @ c_loc
+                            T_pca_c = np.eye(4, dtype=np.float64)
+                            T_pca_c[:3, :3] = R_re
+                            T_pca_c[:3, 3] = t_re_base
+                            seed_cands.append(_fit_canonical_p2tri(T_pca_c, n_it=18, damp_override=1e-3, clip_r_override=0.25, clip_t_override=0.20))
+                            d_r0 = pw_med - c_re_w
+                            T_pca_lat = np.eye(4, dtype=np.float64)
+                            T_pca_lat[:3, :3] = R_re
+                            T_pca_lat[:3, 3] = T_prev_seed[:3, 3] + (T_prev_seed[:3, :3] @ c_loc - R_re @ c_loc) + (d_r0 - float(np.dot(d_r0, ax_re)) * ax_re)
+                            seed_cands.append(_fit_canonical_p2tri(T_pca_lat, n_it=18, damp_override=1e-3, clip_r_override=0.25, clip_t_override=0.20))
+                            proj_re = ((pw_all - t_re_base[None, :]) @ R_re) @ ax_c
+                            for sh_v in (
+                                float(np.quantile(proj_re, 0.99) - cache["ax_max"]),
+                                float(np.quantile(proj_re, 0.01) - cache["ax_min"]),
+                            ):
+                                T_ep = np.eye(4, dtype=np.float64)
+                                T_ep[:3, :3] = R_re
+                                T_ep[:3, 3] = t_re_base + R_re @ (sh_v * ax_c)
+                                seed_cands.append(_fit_canonical_p2tri(T_ep, n_it=16, damp_override=1e-3, clip_r_override=0.25, clip_t_override=0.20))
+                            ax_jump_lim = self.slender_max_ax_jump_frac * ax_len * min(clip_k + 1, 4)
+                            valid_cands = [
+                                Tc_i for Tc_i in seed_cands
+                                if (float(np.dot(ax_prev_w, Tc_i[:3, :3] @ ax_c)) >= 0.5
+                                    and abs(float(np.dot(Tc_i[:3, 3] - T_prev_seed[:3, 3], ax_prev_w))) <= ax_jump_lim)
+                            ]
+                        else:
+                            ax_jump_lim = self.slender_max_ax_jump_frac * ax_len
+                            valid_cands = [Tc_i for Tc_i in seed_cands if _slender_ok(Tc_i)]
                         if not valid_cands:
                             best_T = T_prev_seed.copy()
                         else:
-                            # Score all seed candidates on full pw_all with tail penalty (q68 + 0.5*q90)
-                            # to avoid subsampling-induced lateral slips on narrow shafts.
+                            # v7 (`use_slender_reacq=True`): plain q68 on full pw_all (no q90 tail penalty).
+                            # v6 (`use_slender_reacq=False`): q68 + 0.5*q90 tail penalty preserved for compatibility.
                             best_T, best_q = valid_cands[0], float("inf")
                             for Tc_i in valid_cands:
                                 di_c, _, _ = _point_to_triangle_canon(
                                     (pw_all - Tc_i[:3, 3][None, :]) @ Tc_i[:3, :3], cache, k_tri=10
                                 )
-                                qi_c = float(np.quantile(di_c, 0.68)) + 0.5 * float(np.quantile(di_c, 0.90))
+                                qi_c = float(np.quantile(di_c, 0.68))
+                                if not self.use_slender_reacq:
+                                    qi_c += 0.5 * float(np.quantile(di_c, 0.90))
                                 if qi_c < best_q:
                                     best_q = qi_c
                                     best_T = Tc_i
@@ -692,7 +756,7 @@ class RigiditySpectrumRouter:
                                 float(np.quantile(proj_obs, 0.99) - cache["ax_max"]),
                                 float(np.quantile(proj_obs, 0.01) - cache["ax_min"]),
                             ):
-                                if is_slender and abs(sh_v) > (self.slender_max_ax_jump_frac * ax_len):
+                                if is_slender and abs(sh_v) > (ax_jump_lim if clip_k > 0 else self.slender_max_ax_jump_frac * ax_len):
                                     continue
                                 Ts_tip = T_cum.copy()
                                 Ts_tip[:3, 3] = T_cum[:3, 3] + T_cum[:3, :3] @ (sh_v * ax_c)
@@ -702,7 +766,11 @@ class RigiditySpectrumRouter:
                                 Tr = _fit_canonical_p2tri(
                                     Ts, n_it=14, damp_override=1e-3, clip_r_override=0.25, clip_t_override=0.16
                                 )
-                                if not _slender_ok(Tr):
+                                if is_slender and clip_k > 0:
+                                    if (float(np.dot(ax_prev_w, Tr[:3, :3] @ ax_c)) < 0.5
+                                        or abs(float(np.dot(Tr[:3, 3] - T_prev_seed[:3, 3], ax_prev_w))) > ax_jump_lim):
+                                        continue
+                                elif not _slender_ok(Tr):
                                     continue
                                 dr_ns, _, _ = _point_to_triangle_canon((pw_all - Tr[:3, 3][None, :]) @ Tr[:3, :3], cache, k_tri=10)
                                 qsc_r = float(np.quantile(dr_ns, 0.68)) + 0.5 * float(np.quantile(dr_ns, 0.90))
@@ -721,7 +789,8 @@ class RigiditySpectrumRouter:
                                 sig_can_i = np.hypot(cos_i * sig_z_all, self.disc_floor_frac * obj_span_m)
                                 z_amp = float(np.quantile(dtri / sig_can_i, 0.68))
 
-                    self._T_prev_cum_state[target_id] = T_prev_seed.copy()
+                    # Reset velocity reference after a hold re-acquisition so multi-frame jumps are not extrapolated.
+                    self._T_prev_cum_state[target_id] = T_cum.copy() if clip_k > 0 else T_prev_seed.copy()
                     self._T_cum_state[target_id] = T_cum
 
                     canon_mismatch_mm = float(np.quantile(dtri, 0.68) * 1000.0)
@@ -792,6 +861,9 @@ class RigiditySpectrumRouter:
 
                     # Joint evidence: requires BOTH amplitude above noise budget AND coherent spatial structure
                     z_score_cur = min(z_amp, max(z_coh, 0.0) / max(self.coh_z_scale, 1e-3))
+            elif self.use_slender_reacq and self.use_slender_guard and F_canon is not None and len(F_canon) > 0:
+                if self._get_surface_cache(target_id, V_canon, F_canon)["el_mid"] >= self.slender_el_thresh:
+                    self._slender_clip_streak[target_id] = self._slender_clip_streak.get(target_id, 0) + 1
 
             canon_pct = (canon_mismatch_mm / obj_span_mm) * 100.0
             raw_deform_mm = (canon_pct / 100.0) * obj_span_mm

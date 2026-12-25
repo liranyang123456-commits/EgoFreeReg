@@ -1,0 +1,19 @@
+{
+  "split": "all",
+  "split_file": "configs/benchmark_splits_v3.json",
+  "sequences_file": "outputs/sequences/stress_v6_probes.npz",
+  "sensor_noise": "high",
+  "noise_params": {
+    "depth_rel_sigma": 0.01,
+    "dropout": 0.05,
+    "mask_jitter_px": 2
+  },
+  "num_total": 4,
+  "num_selected": 1,
+  "methods": [
+    "egofreereg_v6"
+  ],
+  "config_hashes": {
+    "egofreereg_v6": "ac3732f5ac01"
+  }
+}
